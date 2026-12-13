@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { SignatureStudio } from '@/components/signatures/signature-studio';
+import { Footer } from '@/components/layout/footer';
+export const metadata={title:'Signature Studio',description:'Sign exact messages with local Ed25519 keys. Verify signatures, detect altered text and compare signer fingerprints in your browser.'};
+export default function SignaturesPage(){return <><main className="shell py-8 sm:py-12"><div className="mx-auto max-w-6xl"><p className="eyebrow">Signature Studio · Cryptographic authenticity</p><h1 className="mt-3 text-4xl tracking-tight sm:text-5xl">Put a signature<br/>behind your words.</h1><p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">Sign announcements, instructions and messages with a local signing key. Anyone can check the signature and detect changes to the signed text. Compare fingerprints to identify the key you trust.</p><Link href="/toolkit" className="button-secondary mt-5">New · Sealed signatures, file receipts & batch checks ↗</Link><SignatureStudio/></div></main><Footer/></>}

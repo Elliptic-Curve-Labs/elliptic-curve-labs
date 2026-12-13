@@ -1,0 +1,21 @@
+import {it,expect} from 'vitest';
+import {quantumKeys,encode,fingerprint} from './quantum-capsule';
+import {quantumSigningKeys,signQuantum} from './quantum-signatures';
+import {sealSignedQuantum} from './quantum-sealed';
+import {acknowledgeQuantum,verifyQuantumAck} from './quantum-ack';
+it('binds acknowledgements to the exact encrypted package and trusted acknowledgement key',async()=>{
+ const receiver=quantumKeys(),sender=quantumSigningKeys(),ack=quantumSigningKeys();
+ const senderId=await fingerprint(sender.publicKey), ackId=await fingerprint(ack.publicKey);
+ const capsule=await sealSignedQuantum(encode(receiver.publicKey),'Receipt test',sender);
+ const receipt=await acknowledgeQuantum(capsule,receiver,senderId,ack);
+ expect((await verifyQuantumAck(receipt,capsule,ackId)).recipient).toBe(await fingerprint(receiver.publicKey));
+ await expect(verifyQuantumAck(receipt,capsule,'0'.repeat(64))).rejects.toThrow();
+ await expect(verifyQuantumAck(receipt,capsule+' ',ackId)).rejects.toThrow('exact original');
+ const other=await sealSignedQuantum(encode(receiver.publicKey),'Receipt test',sender);
+ await expect(verifyQuantumAck(receipt,other,ackId)).rejects.toThrow();
+ const tampered=JSON.parse(receipt);tampered.message+=' ';
+ await expect(verifyQuantumAck(JSON.stringify(tampered),capsule,ackId)).rejects.toThrow();
+ await expect(acknowledgeQuantum(capsule,quantumKeys(),senderId,ack)).rejects.toThrow();
+ await expect(acknowledgeQuantum(capsule,receiver,'0'.repeat(64),ack)).rejects.toThrow();
+ await expect(verifyQuantumAck(signQuantum('{}',ack),capsule,ackId)).rejects.toThrow();
+});

@@ -1,0 +1,4 @@
+import { NitoConnectionCard } from "@/components/nito/connection";
+import Link from "next/link";
+export const metadata = {title: "Connect inference provider", description: "Add a provider API key for confidential text inference across your workspace."};
+export default function Connections(){return <main className="shell max-w-3xl py-12"><p className="eyebrow">Private inference access</p><h1 className="my-5 text-4xl">One connection. Your workspace.</h1><NitoConnectionCard/><div className="mt-6 flex flex-wrap gap-3"><Link className="button-primary" href="/playground">Open confidential console</Link><Link className="button-secondary" href="/studio">Open Studio</Link></div><p className="mt-6 text-sm leading-7 text-[var(--muted)]">A dedicated inference provider processes confidential text sessions. Image and voice generation use an OpenAI key entered separately in Studio. Your provider key is only sent to the provider, never to another model provider.</p></main>}

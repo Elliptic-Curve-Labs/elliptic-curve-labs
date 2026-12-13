@@ -1,0 +1,4 @@
+import { ResearchConsole } from '@/components/research/console';
+import { Footer } from '@/components/layout/footer';
+export const metadata={title:'Cryptographic Research Lab',description:'Run Elliptic Curve Labs capability, homomorphic inference, zero-knowledge verification, encrypted memory and security benchmark experiments.'};
+export default function Research(){return <><main><section className="page-hero border-b border-[var(--line)]"><div className="shell py-16"><p className="eyebrow">Elliptic Curve Labs research</p><h1 className="research-hero-title mt-5 max-w-4xl">Cryptographically<br/>enforced intelligence.</h1><p className="mt-6 max-w-2xl text-[var(--muted)] leading-7">Externally enforced permissions. Homomorphic encryption. Verifiable execution. Inspect every boundary and run every supported experiment.</p></div></section><ResearchConsole/></main><Footer/></>}

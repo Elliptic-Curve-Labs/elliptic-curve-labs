@@ -1,0 +1,15 @@
+import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { mkdirSync, copyFileSync, rmSync } from 'node:fs';
+mkdirSync('research/build',{recursive:true});
+const run=(...args)=>execFileSync('pnpm',args,{stdio:'inherit'});
+run('exec','circom2','research/inference.circom','--r1cs','--wasm','--sym','-o','research/build');
+run('exec','snarkjs','powersoftau','new','bn128','8','research/build/pot0.ptau');
+run('exec','snarkjs','powersoftau','contribute','research/build/pot0.ptau','research/build/pot1.ptau','--name=Elliptic Curve Labs experimental setup','-e='+randomBytes(64).toString('hex'));
+run('exec','snarkjs','powersoftau','prepare','phase2','research/build/pot1.ptau','research/build/pot2.ptau');
+run('exec','snarkjs','groth16','setup','research/build/inference.r1cs','research/build/pot2.ptau','research/build/initial.zkey');
+run('exec','snarkjs','zkey','contribute','research/build/initial.zkey','public/research/inference.zkey','--name=Elliptic Curve Labs research key','-e='+randomBytes(64).toString('hex'));
+run('exec','snarkjs','zkey','export','verificationkey','public/research/inference.zkey','public/research/verification-key.json');
+copyFileSync('research/build/inference_js/inference.wasm','public/research/inference.wasm');
+rmSync('research/build',{recursive:true});
+console.log('Experimental single-party setup. No production ceremony claim.');
