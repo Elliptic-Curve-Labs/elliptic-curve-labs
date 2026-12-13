@@ -1,5 +1,3460 @@
-(()=>{var Oe=BigInt(4294967295),Dn=BigInt(32);function co(t,e=!1){return e?{h:Number(t&Oe),l:Number(t>>Dn&Oe)}:{h:Number(t>>Dn&Oe)|0,l:Number(t&Oe)|0}}function Ae(t,e=!1){let n=t.length,o=new Uint32Array(n),r=new Uint32Array(n);for(let s=0;s<n;s++){let{h:i,l:c}=co(t[s],e);[o[s],r[s]]=[i,c]}return[o,r]}var fo=t=>t/2**32|0,ao=t=>t>>>0;function qn(t,e,n,o){let r=fo(n),s=ao(n);t.setUint32(e,o?s:r,o),t.setUint32(e+4,o?r:s,o)}var Ve=(t,e,n)=>t>>>n,We=(t,e,n)=>t<<32-n|e>>>n,Zt=(t,e,n)=>t>>>n|e<<32-n,Yt=(t,e,n)=>t<<32-n|e>>>n,ae=(t,e,n)=>t<<64-n|e>>>n-32,ue=(t,e,n)=>t>>>n-32|e<<64-n;function Et(t,e,n,o){let r=(e>>>0)+(o>>>0);return{h:t+n+(r/2**32|0)|0,l:r|0}}var Hn=(t,e,n)=>(t>>>0)+(e>>>0)+(n>>>0),jn=(t,e,n,o)=>e+n+o+(t/2**32|0)|0,Pn=(t,e,n,o)=>(t>>>0)+(e>>>0)+(n>>>0)+(o>>>0),zn=(t,e,n,o,r)=>e+n+o+r+(t/2**32|0)|0,$n=(t,e,n,o,r)=>(t>>>0)+(e>>>0)+(n>>>0)+(o>>>0)+(r>>>0),Zn=(t,e,n,o,r,s)=>e+n+o+r+s+(t/2**32|0)|0;function te(t){return t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in t&&t.BYTES_PER_ELEMENT===1}var Se=t=>t?`"${t}" `:"";function rt(t,e=""){if(typeof t!="number")throw new TypeError(Se(e)+"expected number, got "+typeof t);if(!Number.isSafeInteger(t)||t<0)throw new RangeError(Se(e)+"expected integer >= 0, got "+t);return t}function Gn(t,e=""){if(typeof t!="boolean")throw new TypeError(Se(e)+"expected boolean, got type="+typeof t);return t}function q(t,e,n=""){if(te(t)&&(e===void 0||t.length===e))return t;e!==void 0&&rt(e,"length");let o=te(t),r=e!==void 0?` of length ${e}`:"",s=o?`length=${t.length}`:`type=${typeof t}`,i=Se(n)+"expected Uint8Array"+r+", got "+s;throw o?new RangeError(i):new TypeError(i)}function Xn(t){if(typeof t!="function"||typeof t.create!="function")throw new TypeError("expected hash wrapped by utils.createHasher");if(rt(t.outputLen),rt(t.blockLen),t.outputLen<1||t.blockLen<1)throw new Error("hash blockLen / outputLen must be >= 1")}var lo=(t,e)=>{if(t===null||typeof t!="object"||Array.isArray(t))throw new TypeError((e==="object"?"":`"${e}" `)+"expected object, got type="+typeof t)},Yn=(t,e)=>{lo(t,e);let n=Object.getPrototypeOf(t);if(n!==Object.prototype&&n!==null)throw new TypeError(`"${e}" expected plain object`);if(Object.hasOwn(t,"__proto__"))throw new TypeError(`"${e}.__proto__" is not allowed`)};function ee(t,e=!0){if(t.destroyed)throw new Error("hash was destroyed");if(e&&t.finished)throw new Error("digest() was already called")}function _e(t,e){q(t,void 0,"output");let n=e.outputLen;if(!(t.length>=n))throw new RangeError('"output" expected length >= '+n)}function Qe(t){return new Uint32Array(t.buffer,t.byteOffset,Math.floor(t.byteLength/4))}function ne(...t){for(let e=0;e<t.length;e++)t[e].fill(0)}function ve(t){return new DataView(t.buffer,t.byteOffset,t.byteLength)}var Vn=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;function ho(t){return t<<24&4278190080|t<<8&16711680|t>>>8&65280|t>>>24&255}function po(t){for(let e=0;e<t.length;e++)t[e]=ho(t[e]);return t}var Je=Vn?t=>t:po,Wn=typeof Uint8Array.from([]).toHex=="function"&&typeof Uint8Array.fromHex=="function",xo=Array.from({length:256},(t,e)=>e.toString(16).padStart(2,"0"));function re(t){if(q(t),Wn)return t.toHex();let e="";for(let n=0;n<t.length;n++)e+=xo[t[n]];return e}function Kn(t){return t>=48&&t<=57?t-48:t>=65&&t<=70?t-55:t>=97&&t<=102?t-87:void 0}function Re(t){if(typeof t!="string")throw new TypeError("hex string expected, got "+typeof t);if(Wn)try{return Uint8Array.fromHex(t)}catch(r){throw r instanceof SyntaxError?new RangeError(r.message):r}let e=t.length,n=e/2;if(e%2)throw new RangeError("hex string expected, got unpadded hex of length "+e);let o=new Uint8Array(n);for(let r=0,s=0;r<n;r++,s+=2){let i=Kn(t.charCodeAt(s)),c=Kn(t.charCodeAt(s+1));if(i===void 0||c===void 0){let f=t[s]+t[s+1];throw new RangeError('hex string expected, got non-hex character "'+f+'" at index '+s)}o[r]=i*16+c}return o}function oe(...t){let e=0;for(let o=0;o<t.length;o++){let r=t[o];q(r),e+=r.length}let n=new Uint8Array(e);for(let o=0,r=0;o<t.length;o++){let s=t[o];n.set(s,r),r+=s.length}return n}function tn(t,e,n="opts"){return Yn(t,"defaults"),e!==void 0&&Yn(e,n),Object.assign(Object.create(null),t,e)}function Le(t,e={}){if(typeof t!="function")throw new TypeError('"hashCons" expected function, got type='+typeof t);e=tn({},e,"info");let n=(r,s)=>t(s).update(r).digest(),o=t(void 0);return n.outputLen=o.outputLen,n.blockLen=o.blockLen,n.canXOF=o.canXOF,n.create=r=>t(r),Object.assign(n,e),Object.freeze(n)}function Ie(t=32){rt(t,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof e?.getRandomValues!="function")throw new Error("crypto.getRandomValues must be defined");if(t>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${t}`);return e.getRandomValues(new Uint8Array(t))}var le=t=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,t])});var Ne=class{blockLen;outputLen;canXOF=!1;padOffset;isLE;buffer;view;finished=!1;length=0;pos=0;destroyed=!1;constructor(e,n,o,r){this.blockLen=e,this.outputLen=n,this.padOffset=o,this.isLE=r,this.buffer=new Uint8Array(e),this.view=ve(this.buffer)}update(e){ee(this),q(e);let{view:n,buffer:o,blockLen:r}=this,s=e.length,i=!1;for(let c=0;c<s;){let f=Math.min(r-this.pos,s-c);if(f===r){let a=ve(e);for(;r<=s-c;c+=r)this.process(a,c);i=!0;continue}o.set(c===0&&f===s?e:e.subarray(c,c+f),this.pos),this.pos+=f,c+=f,this.pos===r&&(this.process(n,0),this.pos=0,i=!0)}return this.length+=e.length,i&&this.roundClean(),this}digestInto(e){ee(this),_e(e,this),this.finished=!0;let{buffer:n,view:o,blockLen:r,isLE:s}=this,{pos:i}=this;n[i++]=128,n.fill(0,i),this.padOffset>r-i&&(this.process(o,0),n.fill(0)),qn(o,r-8,this.length*8,s),this.process(o,0),this.roundClean();let c=e===n?o:ve(e),f=this.outputLen,a=f/4,l=this.get();if(f%4||a>l.length)throw new Error("invalid outputLen");for(let d=0;d<a;d++)c.setUint32(4*d,l[d],s)}digest(){let{buffer:e,outputLen:n}=this;this.digestInto(e);let o=e.slice(0,n);return this.destroy(),o}_cloneIntoMeta(e){let{buffer:n,length:o,finished:r,destroyed:s,pos:i}=this;return e.destroyed=s,e.finished=r,e.length=o,e.pos=i,i&&e.buffer.set(n),e}clone(){return this._cloneInto()}};var Qn=Uint32Array.from([1779033703,4089235720,3144134277,2227873595,1013904242,4271175723,2773480762,1595750129,1359893119,2917565137,2600822924,725511199,528734635,4215389547,1541459225,327033209]);var Jn=Ae(["0x428a2f98d728ae22","0x7137449123ef65cd","0xb5c0fbcfec4d3b2f","0xe9b5dba58189dbbc","0x3956c25bf348b538","0x59f111f1b605d019","0x923f82a4af194f9b","0xab1c5ed5da6d8118","0xd807aa98a3030242","0x12835b0145706fbe","0x243185be4ee4b28c","0x550c7dc3d5ffb4e2","0x72be5d74f27b896f","0x80deb1fe3b1696b1","0x9bdc06a725c71235","0xc19bf174cf692694","0xe49b69c19ef14ad2","0xefbe4786384f25e3","0x0fc19dc68b8cd5b5","0x240ca1cc77ac9c65","0x2de92c6f592b0275","0x4a7484aa6ea6e483","0x5cb0a9dcbd41fbd4","0x76f988da831153b5","0x983e5152ee66dfab","0xa831c66d2db43210","0xb00327c898fb213f","0xbf597fc7beef0ee4","0xc6e00bf33da88fc2","0xd5a79147930aa725","0x06ca6351e003826f","0x142929670a0e6e70","0x27b70a8546d22ffc","0x2e1b21385c26c926","0x4d2c6dfc5ac42aed","0x53380d139d95b3df","0x650a73548baf63de","0x766a0abb3c77b2a8","0x81c2c92e47edaee6","0x92722c851482353b","0xa2bfe8a14cf10364","0xa81a664bbc423001","0xc24b8b70d0f89791","0xc76c51a30654be30","0xd192e819d6ef5218","0xd69906245565a910","0xf40e35855771202a","0x106aa07032bbd1b8","0x19a4c116b8d2d0c8","0x1e376c085141ab53","0x2748774cdf8eeb99","0x34b0bcb5e19b48a8","0x391c0cb3c5c95a63","0x4ed8aa4ae3418acb","0x5b9cca4f7763e373","0x682e6ff3d6b2b8a3","0x748f82ee5defb2fc","0x78a5636f43172f60","0x84c87814a1f0ab72","0x8cc702081a6439ec","0x90befffa23631e28","0xa4506cebde82bde9","0xbef9a3f7b2c67915","0xc67178f2e372532b","0xca273eceea26619c","0xd186b8c721c0c207","0xeada7dd6cde0eb1e","0xf57d4f7fee6ed178","0x06f067aa72176fba","0x0a637dc5a2c898a6","0x113f9804bef90dae","0x1b710b35131c471b","0x28db77f523047d84","0x32caab7b40c72493","0x3c9ebe0a15c9bebc","0x431d67c49c100d4c","0x4cc5d4becb3e42b6","0x597f299cfc657e2a","0x5fcb6fab3ad6faec","0x6c44198c4a475817"].map(t=>BigInt(t))),go=Jn[0],yo=Jn[1],Lt=new Uint32Array(80),It=new Uint32Array(80),en=class extends Ne{Ah=0;Al=0;Bh=0;Bl=0;Ch=0;Cl=0;Dh=0;Dl=0;Eh=0;El=0;Fh=0;Fl=0;Gh=0;Gl=0;Hh=0;Hl=0;constructor(e,n){super(128,e,16,!1),this.Ah=n[0]|0,this.Al=n[1]|0,this.Bh=n[2]|0,this.Bl=n[3]|0,this.Ch=n[4]|0,this.Cl=n[5]|0,this.Dh=n[6]|0,this.Dl=n[7]|0,this.Eh=n[8]|0,this.El=n[9]|0,this.Fh=n[10]|0,this.Fl=n[11]|0,this.Gh=n[12]|0,this.Gl=n[13]|0,this.Hh=n[14]|0,this.Hl=n[15]|0}get(){let{Ah:e,Al:n,Bh:o,Bl:r,Ch:s,Cl:i,Dh:c,Dl:f,Eh:a,El:l,Fh:d,Fl:x,Gh:w,Gl:v,Hh:y,Hl:O}=this;return[e,n,o,r,s,i,c,f,a,l,d,x,w,v,y,O]}set(e,n,o,r,s,i,c,f,a,l,d,x,w,v,y,O){this.Ah=e|0,this.Al=n|0,this.Bh=o|0,this.Bl=r|0,this.Ch=s|0,this.Cl=i|0,this.Dh=c|0,this.Dl=f|0,this.Eh=a|0,this.El=l|0,this.Fh=d|0,this.Fl=x|0,this.Gh=w|0,this.Gl=v|0,this.Hh=y|0,this.Hl=O|0}_cloneInto(e){return(e||=new this.constructor).set(...this.get()),this._cloneIntoMeta(e)}process(e,n){for(let u=0;u<16;u++,n+=4)Lt[u]=e.getUint32(n),It[u]=e.getUint32(n+=4);for(let u=16;u<80;u++){let h=Lt[u-15]|0,g=It[u-15]|0,N=Zt(h,g,1)^Zt(h,g,8)^Ve(h,g,7),C=Yt(h,g,1)^Yt(h,g,8)^We(h,g,7),S=Lt[u-2]|0,T=It[u-2]|0,R=Zt(S,T,19)^ae(S,T,61)^Ve(S,T,6),F=Yt(S,T,19)^ue(S,T,61)^We(S,T,6),U=Pn(C,F,It[u-7],It[u-16]),G=zn(U,N,R,Lt[u-7],Lt[u-16]);Lt[u]=G|0,It[u]=U|0}let{Ah:o,Al:r,Bh:s,Bl:i,Ch:c,Cl:f,Dh:a,Dl:l,Eh:d,El:x,Fh:w,Fl:v,Gh:y,Gl:O,Hh:j,Hl:k}=this;for(let u=0;u<80;u++){let h=Zt(d,x,14)^Zt(d,x,18)^ae(d,x,41),g=Yt(d,x,14)^Yt(d,x,18)^ue(d,x,41),N=d&w^~d&y,C=x&v^~x&O,S=$n(k,g,C,yo[u],It[u]),T=Zn(S,j,h,N,go[u],Lt[u]),R=S|0,F=Zt(o,r,28)^ae(o,r,34)^ae(o,r,39),U=Yt(o,r,28)^ue(o,r,34)^ue(o,r,39),G=o&s^o&c^s&c,E=r&i^r&f^i&f;j=y|0,k=O|0,y=w|0,O=v|0,w=d|0,v=x|0,{h:d,l:x}=Et(a|0,l|0,T|0,R|0),a=c|0,l=f|0,c=s|0,f=i|0,s=o|0,i=r|0;let I=Hn(R,U,E);o=jn(I,T,F,G),r=I|0}({h:o,l:r}=Et(this.Ah|0,this.Al|0,o|0,r|0)),{h:s,l:i}=Et(this.Bh|0,this.Bl|0,s|0,i|0),{h:c,l:f}=Et(this.Ch|0,this.Cl|0,c|0,f|0),{h:a,l}=Et(this.Dh|0,this.Dl|0,a|0,l|0),{h:d,l:x}=Et(this.Eh|0,this.El|0,d|0,x|0),{h:w,l:v}=Et(this.Fh|0,this.Fl|0,w|0,v|0),{h:y,l:O}=Et(this.Gh|0,this.Gl|0,y|0,O|0),{h:j,l:k}=Et(this.Hh|0,this.Hl|0,j|0,k|0),this.set(o,r,s,i,c,f,a,l,d,x,w,v,y,O,j,k)}roundClean(){ne(Lt,It)}destroy(){this.destroyed=!0,ne(this.buffer),this.set(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)}},nn=class extends en{constructor(){super(64,Qn)}};var rn=Le(()=>new nn,le(3));function de(t,e,n=()=>{}){if(!Array.isArray(t))throw new TypeError(`"${e}" expected array, got type=${typeof t}`);for(let o=0;o<t.length;o++)n(t[o],`${e}[${o}]`);return t}var ut=(t,e,n)=>q(t,e,n),on=rt;function Nt(t,e="object"){if(t===null||typeof t!="object"||Array.isArray(t))throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof t}`);return t}function Kt(t,e){if(typeof t!="function")throw new TypeError(`"${e}" is invalid: expected function, got ${typeof t}`);return t}var er=re,sn=(...t)=>oe(...t),nr=t=>Re(t),he=te,cn=t=>Ie(t),Me=BigInt(0),tr=BigInt(1),bo=t=>t?`"${t}" `:"";function xt(t,e=""){if(typeof t!="boolean")throw new TypeError(bo(e)+"expected boolean, got type="+typeof t);return t}function mo(t){if(typeof t=="bigint"){if(!Mt(t))throw new RangeError("positive bigint expected, got "+t)}else on(t);return t}function se(t,e=""){if(typeof t!="number"){let n=e&&`"${e}" `;throw new TypeError(n+"expected number, got type="+typeof t)}if(!Number.isSafeInteger(t)){let n=e&&`"${e}" `;throw new RangeError(n+"expected safe integer, got "+t)}}function rr(t){if(typeof t!="string")throw new TypeError("hex string expected, got "+typeof t);return t===""?Me:BigInt("0x"+t)}function ke(t){return rr(re(t))}function ie(t){return rr(re(pe(q(t)).reverse()))}function fn(t,e){if(rt(e),e===0)throw new Error("zero output length is invalid");t=mo(t);let n=e*2,o=t.toString(16);if(o.length>n)throw new RangeError("number is too large");return Re(o.padStart(n,"0"))}function or(t,e){return fn(t,e).reverse()}function pe(t){return Uint8Array.from(ut(t))}function Mt(t){return typeof t=="bigint"&&Me<=t}function an(t,e,n){return Mt(t)&&Mt(e)&&Mt(n)&&e<=t&&t<n}function un(t,e,n,o){if(!an(e,n,o))throw new RangeError("expected valid "+t+": "+n+" <= n < "+o+", got "+e)}function ln(t){if(t<Me)throw new Error("expected non-negative bigint, got "+t);return t===Me?0:t.toString(2).length}var sr=t=>(se(t,"n"),(tr<<BigInt(t))-tr);function Bt(t,e={},n={},o="object"){Nt(t,o),Nt(e,"fields"),Nt(n,"optFields");function r(i,c,f){let a=o==="object"?`param "${String(i)}"`:`"${o}.${String(i)}"`,l=t[i];if(!Object.hasOwn(t,i)&&(f?l!==void 0:c!=="function"))throw new TypeError(`${a} is invalid: expected own property`);if(f&&l===void 0)return;let d=typeof l;if(d!==c||l===null)throw new TypeError(`${a} is invalid: expected ${c}, got ${d}`)}let s=(i,c)=>Object.entries(i).forEach(([f,a])=>r(f,a,c));s(e,!1),s(n,!0)}var J=BigInt(0),Y=BigInt(1),Gt=BigInt(2),fr=BigInt(3),dn=BigInt(4),ar=BigInt(5),wo=BigInt(7),ur=BigInt(8),Eo=BigInt(9),Bo=BigInt(15),lr=BigInt(16),To=BigInt("0x10000000000000000");function Q(t,e){if(e<=J)throw new Error("mod: expected positive modulus, got "+e);let n=t%e;return n>=J?n:e+n}function Oo(t,e,n){if(n<=Y)throw new Error("pow: expected modulus > 1, got "+n);if(typeof e!="bigint")throw new TypeError("invalid exponent: expected bigint, got "+typeof e);if(e<J)throw new Error("invalid exponent, negatives unsupported");if(e===J)return Y;if(e===Y)return t;let o=t%n;if(o<J&&(o+=n),e<To){let c=Y;for(;e>J;)e&Y&&(c=c*o%n),o=o*o%n,e>>=Y;return c}let r=[];for(;e>J;)r.push(Number(e&Bo)),e>>=dn;let s=new Array(16);s[0]=Y,s[1]=o;for(let c=2;c<16;c++)s[c]=s[c-1]*o%n;let i=s[r[r.length-1]];for(let c=r.length-2;c>=0;c--){i=i*i%n,i=i*i%n,i=i*i%n,i=i*i%n;let f=r[c];f!==0&&(i=i*s[f]%n)}return i}function gt(t,e,n){if(n<=Y)throw new Error("pow2: expected modulus > 1, got "+n);if(e<J)throw new Error("pow2: expected non-negative exponent, got "+e);let o=t;for(;e-- >J;)o*=o,o%=n;return o}function ir(t,e){if(t===J)throw new Error("invert: expected non-zero number");if(e<=Y)throw new Error("invert: expected modulus > 1, got "+e);let n=Q(t,e),o=e,r=J,s=Y;for(;n!==J;){let c=o/n,f=o-n*c,a=r-s*c;o=n,n=f,r=s,s=a}if(o!==Y)throw new Error("invert: does not exist");return Q(r,e)}function hn(t,e,n){let o=t;if(!o.eql(o.sqr(e),n))throw new Error("Cannot find square root")}function pn(t,e){if((t&Y)===J)throw new Error(e+": expected odd modulus, got "+t)}function dr(t,e){let n=t,o=(n.ORDER+Y)/dn,r=n.pow(e,o);return hn(n,r,e),r}function Ao(t,e){let n=t,o=(n.ORDER-ar)/ur,r=n.mul(e,Gt),s=n.pow(r,o),i=n.mul(e,s),c=n.mul(n.mul(i,Gt),s),f=n.mul(i,n.sub(c,n.ONE));return hn(n,f,e),f}function So(t){let e=Ue(t),n=hr(t),o=n(e,e.neg(e.ONE)),r=n(e,o),s=n(e,e.neg(o)),i=(t+wo)/lr;return((c,f)=>{let a=c,l=a.pow(f,i),d=a.mul(l,o),x=a.mul(l,r),w=a.mul(l,s),v=a.eql(a.sqr(d),f),y=a.eql(a.sqr(x),f);l=a.cmov(l,d,v),d=a.cmov(w,x,y);let O=a.eql(a.sqr(d),f),j=a.cmov(l,d,O);return hn(a,j,f),j})}function hr(t){if(t<fr)throw new Error("sqrt is not defined for small field");pn(t,"tonelliShanks");let e=t-Y,n=0;for(;e%Gt===J;)e/=Gt,n++;let o=Gt,r=Ue(t);for(;xe(r,o)===1;)if(o++>1e3)throw new Error("Cannot find square root: probably non-prime P");if(n===1)return dr;let s=r.pow(o,e),i=(e+Y)/Gt;return function(f,a){let l=f;if(l.is0(a))return a;if(xe(l,a)!==1)throw new Error("Cannot find square root");let d=n,x=l.mul(l.ONE,s),w=l.pow(a,e),v=l.pow(a,i);for(;!l.eql(w,l.ONE);){if(l.is0(w))throw new Error("Cannot find square root: probably non-prime P");let y=1,O=l.sqr(w);for(;!l.eql(O,l.ONE);)if(y++,O=l.sqr(O),y===d)throw new Error("Cannot find square root");let j=Y<<BigInt(d-y-1),k=l.pow(x,j);d=y,x=l.sqr(k),w=l.mul(w,x),v=l.mul(v,k)}return v}}function _o(t){return pn(t,"Fp.sqrt"),t%dn===fr?dr:t%ur===ar?Ao:t%lr===Eo?So(t):hr(t)}var pr=(t,e)=>(Q(t,e)&Y)===Y,vo=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function ce(t){if(Nt(t,"field"),typeof t.ORDER!="bigint")throw new TypeError('param "ORDER" is invalid: expected bigint, got '+typeof t.ORDER);se(t.BYTES,"BYTES"),se(t.BITS,"BITS");for(let e of vo)Kt(t[e],"field."+e);if(t.BYTES<1||t.BITS<1)throw new Error("invalid field: expected BYTES/BITS > 0");if(t.ORDER<=Y)throw new Error("invalid field: expected ORDER > 1, got "+t.ORDER);return t}function Fe(t,e,n=!1){ce(t),de(e,"nums"),xt(n,"passZero");let o=t,r=new Array(e.length).fill(n?o.ZERO:void 0),s=e.reduce((c,f,a)=>o.is0(f)?c:(r[a]=c,o.mul(c,f)),o.ONE),i=o.inv(s);return e.reduceRight((c,f,a)=>o.is0(f)?c:(r[a]=o.mul(c,r[a]),o.mul(c,f)),i),r}function xe(t,e){ce(t);let n=t;pn(n.ORDER,"FpLegendre");let o=(n.ORDER-Y)/Gt,r=n.pow(e,o),s=n.eql(r,n.ONE),i=n.eql(r,n.ZERO),c=n.eql(r,n.neg(n.ONE));if(!s&&!i&&!c)throw new Error("invalid Legendre symbol result");return s?1:i?0:-1}function Ro(t,e){if(e!==void 0&&on(e),t<=J)throw new Error("invalid n length: expected positive n, got "+t);if(e!==void 0&&e<1)throw new Error("invalid n length: expected positive bit length, got "+e);let n=ln(t);if(e!==void 0&&e<n)throw new Error(`invalid n length: expected nBitLength (${e}) >= bitLen(n) (${n})`);let o=e!==void 0?e:n,r=Math.ceil(o/8);return{nBitLength:o,nByteLength:r}}var cr=new WeakMap,Ce=class{ORDER;BITS;BYTES;isLE;ZERO=J;ONE=Y;_lengths;_mod;constructor(e,n={}){if(e<=Y)throw new Error("invalid field: expected ORDER > 1, got "+e);let o;this.isLE=!1,n!=null&&typeof n=="object"&&(typeof n.BITS=="number"&&(o=n.BITS),typeof n.sqrt=="function"&&Object.defineProperty(this,"sqrt",{value:n.sqrt,enumerable:!0}),typeof n.isLE=="boolean"&&(this.isLE=n.isLE),n.allowedLengths&&(this._lengths=Object.freeze(n.allowedLengths.slice())),typeof n.modFromBytes=="boolean"&&(this._mod=n.modFromBytes));let{nBitLength:r,nByteLength:s}=Ro(e,o);if(s>2048)throw new Error("invalid field: expected ORDER of <= 2048 bytes");this.ORDER=e,this.BITS=r,this.BYTES=s,Object.freeze(this)}create(e){return Q(e,this.ORDER)}isValid(e){if(typeof e!="bigint")throw new TypeError("invalid field element: expected bigint, got "+typeof e);return J<=e&&e<this.ORDER}is0(e){return e===J}isValidNot0(e){return!this.is0(e)&&this.isValid(e)}isOdd(e){return(e&Y)===Y}neg(e){return Q(-e,this.ORDER)}eql(e,n){return e===n}sqr(e){return Q(e*e,this.ORDER)}add(e,n){return Q(e+n,this.ORDER)}sub(e,n){return Q(e-n,this.ORDER)}mul(e,n){return Q(e*n,this.ORDER)}pow(e,n){return Oo(e,n,this.ORDER)}div(e,n){return Q(e*ir(n,this.ORDER),this.ORDER)}sqrN(e){return e*e}addN(e,n){return e+n}subN(e,n){return e-n}mulN(e,n){return e*n}inv(e){return ir(e,this.ORDER)}sqrt(e){let n=cr.get(this);return n||cr.set(this,n=_o(this.ORDER)),n(this,e)}toBytes(e){return this.isLE?or(e,this.BYTES):fn(e,this.BYTES)}fromBytes(e,n=!1){ut(e);let{_lengths:o,BYTES:r,isLE:s,ORDER:i,_mod:c}=this;if(o){if(e.length<1||!o.includes(e.length)||e.length>r)throw new Error("Field.fromBytes: expected "+o+" bytes, got "+e.length);let a=new Uint8Array(r);a.set(e,s?0:a.length-e.length),e=a}if(e.length!==r)throw new Error("Field.fromBytes: expected "+r+" bytes, got "+e.length);let f=s?ie(e):ke(e);if(c&&(f=Q(f,i)),!n&&!this.isValid(f))throw new Error("invalid field element: outside of range 0..ORDER");return f}invertBatch(e){return Fe(this,e,!0)}cmov(e,n,o){return xt(o,"condition"),o?n:e}};function Ue(t,e={}){return Object.freeze(Ce.prototype),new Ce(t,e)}var yn=BigInt(0),ge=BigInt(1),Lo=BigInt(4),xn=16,xr=128,Io=5,gr=2**31;function ye(t){let e=t;if(typeof e!="function")throw new TypeError('"Point" expected constructor, got type='+typeof t);Kt(e.fromAffine,"Point.fromAffine"),Kt(e.fromBytes,"Point.fromBytes"),Kt(e.fromHex,"Point.fromHex"),Nt(e.BASE,"Point.BASE"),Nt(e.ZERO,"Point.ZERO"),ce(e.Fp),ce(e.Fn)}function br(t,e){ye(t),mr(e,t);let n=Fe(t.Fp,e.map(o=>o.Z));return e.map((o,r)=>t.fromAffine(o.toAffine(n[r])))}function No(t,e,n=1){if(!Number.isSafeInteger(t)||t<n||t>e)throw new Error("invalid window size, expected ["+n+".."+e+"], got W="+t)}function Mo(t,e){let n=t*(4*e+128);if(n>gr)throw new Error("invalid window size: table would need ~"+Math.ceil(n/2**20)+" MiB, max "+gr/2**20+" MiB")}function ko(t,e){if(t!==void 0){Kt(t,"randomBytes");try{let n=t(e);if(!he(n)||n.length!==e)return}catch{return}return t}}function mr(t,e){de(t,"points"),t.forEach((n,o)=>{if(!(n instanceof e))throw new Error("invalid point at index "+o)})}function Co(t,e,n){if(!Array.isArray(t))throw new Error("array of scalars expected");t.forEach((o,r)=>{if(!(n===void 0?e.isValid(o):Mt(o)&&o<n))throw new Error("invalid scalar at index "+r)})}var wr=new WeakMap;function gn(t){return wr.get(t)||1}function Fo(t,e){let n=t.double(),o=[t];for(let r=1;r<e;r++)o.push(o[r-1].add(n));return o}function Uo(t,e){let n=2**e,o=n/2,r=BigInt(n-1),s=[];for(;t>yn;){let i=0;t&ge&&(i=Number(t&r),i>=o&&(i-=n),t-=BigInt(i)),s.push(i),t>>=ge}return s}function Do(t,e,n){let o=2**e,r=o/2,s=BigInt(o-1),i=BigInt(e),c=[];for(let f=0;f<n;f++){let a=Number(t&s);t>>=i,a>r&&(a-=o,t+=ge),c.push(a)}if(t!==yn)throw new Error("invalid wnaf");return c}function qo(t,e,n){let o=0;for(let s of n)o=Math.max(o,s.length);let r=t;for(let s=o-1;s>=0;s--){s!==o-1&&(r=r.double());for(let i=0;i<n.length;i++){let c=n[i][s];if(c){let f=e[i][Math.abs(c)-1>>1];r=r.add(c<0?f.negate():f)}}}return r}var De=class{Point;BASE;ZERO;randomBytes;wnafPrecomputes=new WeakMap;baseCanBeBlinded;bits;constructor(e,n){ye(e),this.randomBytes=ko(n,xn),this.Point=e,this.BASE=e.BASE,this.ZERO=e.ZERO,this.bits=e.Fn.BITS}buildWnafTable(e,n,o){let r=Math.ceil(o/n)+1,s=2**(n-1),i=[],c=e;for(let f=0;f<r;f++){let a=c;for(let l=0;l<s;l++)i.push(a),a=a.add(c);c=i[i.length-1].double()}return{W:n,bits:o,windows:r,comp:i}}wnafCachedCT(e,n){let{W:o,windows:r,comp:s}=e,i=2**(o-1),c=Do(n,o,r),f=this.ZERO,a=this.BASE;for(let l=0;l<r;l++){let d=c[l],x=l*i,w=Math.abs(d)-1,v=s[x];for(let O=1;O<i;O++)v=O===w?s[x+O]:v;let y=v.negate();d===0?a=a.add(s[x]):f=f.add(d<0?y:v)}return{p:f,f:a}}getWnafPrecomputes(e,n,o,r){let s=this.wnafPrecomputes.get(n),i=s?.find(c=>c.W===e&&c.bits===o);return i||(i=this.buildWnafTable(n,e,o),typeof r=="function"&&(i={...i,comp:r(i.comp)}),s||(s=[],this.wnafPrecomputes.set(n,s)),s.push(i)),i}assertPoint(e){if(!(e instanceof this.Point))throw new TypeError('"point" expected Point instance, got type='+typeof e)}validateMulInput(e,n){if(this.assertPoint(e),!an(n,ge,this.Point.Fn.ORDER))throw new Error("invalid scalar")}runCT(e,n,o,r){let s=gn(e);return s===1?this.fixedWindowCT(e,n,o):this.wnafCachedCT(this.getWnafPrecomputes(s,e,o,r),n)}mulCT(e,n,o){return this.validateMulInput(e,n),this.runCT(e,n,this.bits,o)}mulCTBlinded(e,n,o){if(this.validateMulInput(e,n),this.randomBytes===void 0)throw new Error("randomBytes is required for scalar blinding");let r=this.Point.Fn.BITS+xr,s=this.randomBytes(xn);if(!he(s)||s.length!==xn)throw new Error("randomBytes returned invalid byte array");s[0]=s[0]&63|128;let i=n+ke(s)*this.Point.Fn.ORDER;return this.runCT(e,i,r,o)}fixedWindowCT(e,n,o){let r=Io,s=1<<r,i=sr(r),c=new Array(s);c[0]=this.ZERO;for(let l=1;l<s;l++)c[l]=c[l-1].add(e);let f=Math.ceil(o/r),a=this.ZERO;for(let l=f-1;l>=0;l--){if(l!==f-1)for(let w=0;w<r;w++)a=a.double();let d=Number(n>>BigInt(l*r)&i),x=c[0];for(let w=1;w<s;w++)x=w===d?c[w]:x;a=a.add(x)}return{p:a,f:a}}shouldBlind(e,n){return this.randomBytes===void 0?!1:n===ge?!0:e!==this.BASE?!1:(this.baseCanBeBlinded===void 0&&(this.baseCanBeBlinded=this.mulUnsafe(this.BASE,this.Point.Fn.ORDER).is0()),this.baseCanBeBlinded)}mulSecret(e,n,o,r){return this.shouldBlind(e,o)?this.mulCTBlinded(e,n,r):this.mulCT(e,n,r)}mulUnsafe(e,n,o){if(this.assertPoint(e),!Mt(n))throw new Error("invalid scalar");let r=gn(e);if(r===1||n>=this.Point.Fn.ORDER)return Ho(this.Point,[e],[n],!0);let s=this.getWnafPrecomputes(r,e,this.bits,o);return this.wnafCachedCT(s,n).p}setWindowSize(e,n){this.assertPoint(e),No(n,this.bits);let o=Math.ceil((this.bits+xr)/n)+1;Mo(o*2**(n-1),this.Point.Fp.BYTES),wr.set(e,n),this.wnafPrecomputes.delete(e)}hasWindowSize(e){return gn(e)!==1}};function Ho(t,e,n,o=!1){if(ye(t),mr(e,t),xt(o,"allowOversized"),Co(n,t.Fn,o?t.Fn.ORDER**Lo:void 0),e.length!==n.length)throw new Error("arrays of points and scalars must have equal length");let r=e.map(i=>Fo(i,4)),s=n.map(i=>Uo(i,4));return qo(t.ZERO,r,s)}function yr(t,e,n){if(e){if(e.ORDER!==t)throw new Error("Field.ORDER must match order: Fp == p, Fn == n");return ce(e),e}else return Ue(t,{isLE:n})}function Er(t,e,n={},o){if(t!=="weierstrass"&&t!=="edwards")throw new Error('expected curve type "weierstrass" or "edwards"');if(o===void 0&&(o=t==="edwards"),!e||typeof e!="object")throw new Error(`expected valid ${t} CURVE object`);Bt(n);for(let f of["p","n","h"]){let a=e[f];if(!(Mt(a)&&a!==yn))throw new Error(`CURVE.${f} must be positive bigint`)}let r=yr(e.p,n.Fp,o),s=yr(e.n,n.Fn,o),c=["Gx","Gy","a",t==="weierstrass"?"b":"d"];for(let f of c)if(!r.isValid(e[f]))throw new Error(`CURVE.${f} must be valid field element of CURVE.Fp`);return e=Object.freeze(Object.assign({},e)),{CURVE:e,Fp:r,Fn:s}}function Br(t,e){return function(o){let r=t(o);return{secretKey:r,publicKey:e(r)}}}var qe=BigInt(0),He=BigInt(1),je=BigInt(2),jo=BigInt(4),Tr=BigInt(8);function Po(t,e,n,o){let r=t.sqr(n),s=t.sqr(o),i=t.add(t.mul(e.a,r),s),c=t.add(t.ONE,t.mul(e.d,t.mul(r,s)));return t.eql(i,c)}function Or(t,e={}){Bt(e,{},{},"extraOpts");let n=e,o=Er("edwards",t,n,n.FpFnLE),{Fp:r,Fn:s}=o,i=o.CURVE,{h:c}=i;if(xe(r,i.a)!==1)throw new Error("edwards: CURVE.a must be a square in Fp for complete addition formulas");if(xe(r,i.d)!==-1)throw new Error("edwards: CURVE.d must be a non-square in Fp for complete addition formulas");Bt(n,{},{uvRatio:"function",randomBytes:"function"});let f=n.randomBytes===void 0?cn:n.randomBytes,a=je<<BigInt(r.BYTES*8)-He;function l(k){if(!r.isOdd)throw new Error("Field does not have .isOdd()");return r.isOdd(k)}let d=n.uvRatio===void 0?(k,u)=>{try{return{isValid:!0,value:r.sqrt(r.div(k,u))}}catch{return{isValid:!1,value:qe}}}:n.uvRatio;if(!Po(r,i,i.Gx,i.Gy))throw new Error("bad curve params: generator point");let x=r.eql(i.a,r.neg(r.ONE))?k=>r.neg(k):r.eql(i.a,r.ONE)?k=>k:k=>r.mul(i.a,k);function w(k,u,h=!1){let g=h?He:qe;return un("coordinate "+k,u,g,a),u}function v(k){if(!(k instanceof y))throw new Error("EdwardsPoint expected")}class y{static BASE=new y(i.Gx,i.Gy,r.ONE,r.mul(i.Gx,i.Gy));static ZERO=new y(r.ZERO,r.ONE,r.ONE,r.ZERO);static Fp=r;static Fn=s;X;Y;Z;T;constructor(u,h,g,N){this.X=w("x",u),this.Y=w("y",h),this.Z=w("z",g,!0),this.T=w("t",N),Object.freeze(this)}static CURVE(){return i}static fromAffine(u){if(u instanceof y)throw new Error("extended point not allowed");let{x:h,y:g}=u||{};return w("x",h),w("y",g),new y(h,g,r.ONE,r.mul(h,g))}static fromBytes(u,h=!1){let g=r.BYTES,{a:N,d:C}=i;u=pe(ut(u,g,"point")),xt(h,"zip215");let S=pe(u),T=u[g-1];S[g-1]=T&-129;let R=ie(S),F=h?a:r.ORDER;un("point.y",R,qe,F);let U=r.sqr(R),G=r.sub(U,r.ONE),E=r.sub(r.mulN(C,U),N),{isValid:I,value:M}=d(G,E);if(!I)throw new Error("bad point: invalid y coordinate");let Z=l(M),X=(T&128)!==0;if(!h&&r.is0(M)&&X)throw new Error("bad point: x=0 and x_0=1");return X!==Z&&(M=r.neg(M)),y.fromAffine({x:M,y:R})}static fromHex(u,h=!1){return y.fromBytes(nr(u),h)}get x(){return this.toAffine().x}get y(){return this.toAffine().y}precompute(u=6,h=!0){return j.setWindowSize(this,u),h||this.multiply(je),this}assertValidity(){let u=this,{a:h,d:g}=i;if(u.is0())throw new Error("bad point: ZERO");let{X:N,Y:C,Z:S,T}=u,R=r.sqr(N),F=r.sqr(C),U=r.sqr(S),G=r.sqr(U),E=r.mul(R,h),I=r.mul(r.add(E,F),U),M=r.add(G,r.mul(g,r.mul(R,F)));if(!r.eql(I,M))throw new Error("bad point: equation left != right (1)");let Z=r.mul(N,C),X=r.mul(S,T);if(!r.eql(Z,X))throw new Error("bad point: equation left != right (2)")}equals(u){v(u);let{X:h,Y:g,Z:N}=this,{X:C,Y:S,Z:T}=u,R=r.mul(h,T),F=r.mul(C,N),U=r.mul(g,T),G=r.mul(S,N);return r.eql(R,F)&&r.eql(U,G)}is0(){return this.equals(y.ZERO)}negate(){return new y(r.neg(this.X),this.Y,this.Z,r.neg(this.T))}double(){let{X:u,Y:h,Z:g}=this,N=r.sqr(u),C=r.sqr(h),S=r.mul(r.sqr(g),je),T=x(N),R=r.addN(u,h),F=r.sub(r.subN(r.sqr(R),N),C),U=r.addN(T,C),G=r.subN(U,S),E=r.subN(T,C),I=r.mul(F,G),M=r.mul(U,E),Z=r.mul(F,E),X=r.mul(G,U);return new y(I,M,X,Z)}add(u){v(u);let{d:h}=i,{X:g,Y:N,Z:C,T:S}=this,{X:T,Y:R,Z:F,T:U}=u,G=r.mul(g,T),E=r.mul(N,R),I=r.mul(r.mulN(S,h),U),M=r.mul(C,F),Z=r.sub(r.subN(r.mulN(r.addN(g,N),r.addN(T,R)),G),E),X=r.subN(M,I),tt=r.addN(M,I),ht=r.sub(E,x(G)),Tt=r.mul(Z,X),St=r.mul(tt,ht),Ot=r.mul(Z,ht),yt=r.mul(X,tt);return new y(Tt,St,yt,Ot)}subtract(u){return v(u),this.add(u.negate())}multiply(u){if(!s.isValidNot0(u))throw new RangeError("invalid scalar: expected 1 <= sc < curve.n");let{p:h,f:g}=j.mulSecret(this,u,c,O);return O([h,g])[0]}multiplyUnsafe(u){if(!s.isValid(u))throw new RangeError("invalid scalar: expected 0 <= sc < curve.n");return u===qe?y.ZERO:this.is0()||u===He?this:j.mulUnsafe(this,u,O)}isSmallOrder(){return this.clearCofactor().is0()}isTorsionFree(){return j.mulUnsafe(this,i.n).is0()}toAffine(u){let h=this,g=u;if(g!=null&&typeof g!="bigint")throw new TypeError('"invertedZ" expected bigint, got type='+typeof g);let{X:N,Y:C,Z:S}=h,T=h.is0();g==null&&(g=T?r.create(Tr):r.inv(S));let R=r.mul(N,g),F=r.mul(C,g),U=r.mul(S,g);if(T)return{x:r.ZERO,y:r.ONE};if(!r.eql(U,r.ONE))throw new Error("invZ was invalid");return{x:R,y:F}}clearCofactor(){return c===He?this:c===je?this.double():c===jo?this.double().double():c===Tr?this.double().double().double():this.multiplyUnsafe(c)}toBytes(){let{x:u,y:h}=this.toAffine(),g=r.toBytes(h);return g[g.length-1]|=l(u)?128:0,g}toHex(){return er(this.toBytes())}toString(){return`<Point ${this.is0()?"ZERO":this.toHex()}>`}}let O=k=>br(y,k),j=new De(y,f);return j.bits>=6&&y.BASE.precompute(6),Object.freeze(y.prototype),Object.freeze(y),y}function Ar(t,e,n={}){if(ye(t),typeof e!="function")throw new Error('"hash" function param is required');let o=e,r=n;Bt(r,{},{adjustScalarBytes:"function",randomBytes:"function",domain:"function",prehash:"function",zip215:"boolean",mapToCurve:"function",toMontgomery:"function",toMontgomerySecret:"function"});let{prehash:s}=r,{BASE:i,Fp:c,Fn:f}=t,a=o.outputLen,l=2*c.BYTES;if(a!==void 0&&(se(a,"hash.outputLen"),a!==l))throw new Error(`hash.outputLen must be ${l}, got ${a}`);let d=r.randomBytes===void 0?cn:r.randomBytes,x=r.toMontgomery,w=r.toMontgomerySecret,v=r.adjustScalarBytes===void 0?E=>E:r.adjustScalarBytes,y=r.domain===void 0?(E,I,M)=>{if(xt(M,"phflag"),I.length||M)throw new Error("Contexts/pre-hash are not supported");return E}:r.domain;function O(E){return f.create(ie(E))}function j(E){let I=T.secretKey;ut(E,T.secretKey,"secretKey");let M=ut(o(E),2*I,"hashedSecretKey"),Z=v(M.slice(0,I)),X=M.slice(I,2*I),tt=O(Z);return{head:Z,prefix:X,scalar:tt}}function k(E){let{head:I,prefix:M,scalar:Z}=j(E),X=i.multiply(Z),tt=X.toBytes();return{head:I,prefix:M,scalar:Z,point:X,pointBytes:tt}}function u(E){return k(E).pointBytes}function h(E=Uint8Array.of(),...I){let M=sn(...I);return O(o(y(M,ut(E,void 0,"context"),!!s)))}function g(E,I,M={}){Bt(M,{},{},"options"),E=pe(ut(E,void 0,"message")),s&&(E=s(E));let{prefix:Z,scalar:X,pointBytes:tt}=k(I),ht=h(M.context,Z,E),Tt=i.multiply(ht).toBytes(),St=h(M.context,Tt,tt,E),Ot=f.create(ht+St*X);if(!f.isValid(Ot))throw new Error("sign failed: invalid s");let yt=sn(Tt,f.toBytes(Ot));return ut(yt,T.signature,"result")}let N={zip215:r.zip215};function C(E,I,M,Z=N){Bt(Z);let{context:X}=Z,tt=Z.zip215===void 0?!!N.zip215:Z.zip215,ht=T.signature;E=ut(E,ht,"signature"),I=ut(I,void 0,"message"),M=ut(M,T.publicKey,"publicKey"),tt!==void 0&&xt(tt,"zip215"),s&&(I=s(I));let Tt=ht/2,St=E.subarray(0,Tt),Ot=ie(E.subarray(Tt,ht)),yt,at,p;try{yt=t.fromBytes(M,tt),at=t.fromBytes(St,tt),p=i.multiplyUnsafe(Ot)}catch{return!1}if(!tt&&yt.isSmallOrder())return!1;let B=h(X,St,M,I);return at.add(yt.multiplyUnsafe(B)).subtract(p).clearCofactor().is0()}let S=c.BYTES,T={secretKey:S,publicKey:S,signature:2*S,seed:S};function R(E){return E=E===void 0?d(T.seed):E,ut(E,T.seed,"seed")}function F(E){return he(E)&&E.length===T.secretKey}function U(E,I){try{return!!t.fromBytes(E,I===void 0?N.zip215:I)}catch{return!1}}let G={getExtendedPublicKey:k,randomSecretKey:R,isValidSecretKey:F,isValidPublicKey:U,toMontgomery(E){if(x===void 0)throw new Error("Montgomery conversion is not supported for this curve");return x(t.fromBytes(E))},toMontgomerySecret(E){if(w===void 0)throw new Error("Montgomery conversion is not supported for this curve");return w(E)}};return Object.freeze(T),Object.freeze(G),Object.freeze({keygen:Br(R,u),getPublicKey:u,sign:g,verify:C,utils:G,Point:t,lengths:T})}function be(t,e="n"){if(typeof t!="number")throw new TypeError(`wrong u32 integer "${e}": expected number, got type=${typeof t}`);if(!Number.isSafeInteger(t)||t<0||t>4294967295)throw new RangeError(`wrong u32 integer "${e}": expected 0..4294967295, got ${t}`);return t}function _r(t){return be(t,"x"),(t&t-1)===0&&t!==0}function bn(t,e){if(be(t),typeof e!="number")throw new TypeError('"bits" expected number, got type='+typeof e);if(!Number.isSafeInteger(e)||e<0||e>32)throw new Error(`expected integer 0 <= bits <= 32, got ${e}`);let n=0;for(let o=0;o<e;o++,t>>>=1)n=n<<1|t&1;return n>>>0}function vr(t){return be(t),31-Math.clz32(t)}function Sr(t){if(!t||typeof t!="object"||typeof t.length!="number")throw new TypeError('"values" expected array-like, got type='+typeof t);let e=t.length;if(!_r(e))throw new Error("expected positive power-of-two length, got "+e);let n=vr(e);for(let o=0;o<e;o++){let r=bn(o,n);if(o<r){let s=t[o];t[o]=t[r],t[r]=s}}return t}var mn=(t,e)=>{Bt(e,{N:"number",roots:"object",dit:"boolean"},{invertButterflies:"boolean",skipStages:"number",brp:"boolean"},"coreOpts");let{N:n,roots:o,dit:r,invertButterflies:s=!1,skipStages:i=0,brp:c=!0}=e;be(n,"coreOpts.N");let f=vr(n);if(!_r(n))throw new Error("FFT: Polynomial size should be power of two");be(i,"coreOpts.skipStages");let a=f===0?0:f-1;if(i>a)throw new Error(`FFT: wrong skipStages: expected 0 <= skipStages <= ${a}`);if(o.length!==n)throw new Error(`FFT: wrong roots length: expected ${n}, got ${o.length}`);let l=r!==s;return d=>{if(d.length!==n)throw new Error("FFT: wrong Polynomial length");r&&c&&Sr(d);for(let x=0,w=1;x<f-i;x++){let v=r?x+1+i:f-x,y=1<<v,O=y>>1,j=n>>v;for(let k=0;k<n;k+=y)for(let u=0,h=w++;u<O;u++){let g=s?r?n-h:h:u*j,N=k+u,C=k+u+O,S=o[g],T=d[C],R=d[N];if(l){let F=t.mul(T,S);d[N]=t.add(R,F),d[C]=t.sub(R,F)}else s?(d[N]=t.add(T,R),d[C]=t.mul(t.sub(T,R),S)):(d[N]=t.add(R,T),d[C]=t.mul(t.sub(R,T),S))}}return!r&&c&&Sr(d),d}};var wn=BigInt(1),Rr=BigInt(2);var zo=BigInt(5),$o=BigInt(8),En=BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed"),Zo={p:En,n:BigInt("0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed"),h:$o,a:BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec"),d:BigInt("0x52036cee2b6ffe738cc740797779e89800700a4d4141d8ab75eb4dca135978a3"),Gx:BigInt("0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a"),Gy:BigInt("0x6666666666666666666666666666666666666666666666666666666666666658")};function Yo(t){let e=BigInt(10),n=BigInt(20),o=BigInt(40),r=BigInt(80),s=En,c=t*t%s*t%s,f=gt(c,Rr,s)*c%s,a=gt(f,wn,s)*t%s,l=gt(a,zo,s)*a%s,d=gt(l,e,s)*l%s,x=gt(d,n,s)*d%s,w=gt(x,o,s)*x%s,v=gt(w,r,s)*w%s,y=gt(v,r,s)*w%s,O=gt(y,e,s)*l%s;return{pow_p_5_8:gt(O,Rr,s)*t%s,b2:c}}function Nr(t){return t[0]&=248,t[31]&=127,t[31]|=64,t}var Lr=BigInt("19681161376707505956807079304988542015446066515923890162744021073123829784752");function Ko(t,e){let n=En,o=Q(e*e*e,n),r=Q(o*o*e,n),s=Yo(t*r).pow_p_5_8,i=Q(t*o*s,n),c=Q(e*i*i,n),f=i,a=Q(i*Lr,n),l=c===t,d=c===Q(-t,n),x=c===Q(-t*Lr,n);return l&&(i=f),(d||x)&&(i=a),pr(i,n)&&(i=Q(-i,n)),{isValid:l||d,value:i}}var Bn=Or(Zo,{uvRatio:Ko}),Ir=Bn.Fp;function Go(t){let{y:e}=t;return Ir.toBytes(Ir.div(wn+e,wn-e))}function Xo(t){let e=Bn.Fp.BYTES;return q(t,e),Nr(rn(t.subarray(0,e))).subarray(0,e)}function Vo(t){return Ar(Bn,rn,Object.assign({adjustScalarBytes:Nr,toMontgomery:Go,toMontgomerySecret:Xo,zip215:!0},t))}var kt=Vo({});var Wo=BigInt(0),me=BigInt(1),Qo=BigInt(2),Jo=BigInt(7),ts=BigInt(256),es=BigInt(113),Cr=[],Fr=[],Ur=[];for(let t=0,e=me,n=1,o=0;t<24;t++){[n,o]=[o,(2*n+3*o)%5],Cr.push(2*(5*o+n)),Fr.push((t+1)*(t+2)/2%64);let r=Wo;for(let s=0;s<7;s++)e=(e<<me^(e>>Jo)*es)%ts,e&Qo&&(r^=me<<(me<<BigInt(s))-me);Ur.push(r)}var Dr=Ae(Ur,!0),ns=Dr[0],rs=Dr[1],os=(t,e,n)=>t<<n|e>>>32-n,ss=(t,e,n)=>e<<n|t>>>32-n,is=(t,e,n)=>e<<n-32|t>>>64-n,cs=(t,e,n)=>t<<n-32|e>>>64-n,Mr=(t,e,n)=>n>32?is(t,e,n):os(t,e,n),kr=(t,e,n)=>n>32?cs(t,e,n):ss(t,e,n),fe=new Uint32Array(10);function fs(t,e=24){if(!(t instanceof Uint32Array))throw new TypeError('"s" expected Uint32Array(50), got type='+typeof t);if(t.length!==50)throw new RangeError('"s" expected Uint32Array(50), got length='+t.length);if(rt(e,"rounds"),e<1||e>24)throw new Error('"rounds" expected integer 1..24');for(let n=24-e;n<24;n++){for(let s=0;s<10;s++)fe[s]=t[s]^t[s+10]^t[s+20]^t[s+30]^t[s+40];for(let s=0;s<10;s+=2){let i=(s+8)%10,c=(s+2)%10,f=fe[c],a=fe[c+1],l=Mr(f,a,1)^fe[i],d=kr(f,a,1)^fe[i+1];for(let x=0;x<50;x+=10)t[s+x]^=l,t[s+x+1]^=d}let o=t[2],r=t[3];for(let s=0;s<24;s++){let i=Fr[s],c=Mr(o,r,i),f=kr(o,r,i),a=Cr[s];o=t[a],r=t[a+1],t[a]=c,t[a+1]=f}for(let s=0;s<50;s+=10){let i=t[s],c=t[s+1],f=t[s+2],a=t[s+3];t[s]^=~t[s+2]&t[s+4],t[s+1]^=~t[s+3]&t[s+5],t[s+2]^=~t[s+4]&t[s+6],t[s+3]^=~t[s+5]&t[s+7],t[s+4]^=~t[s+6]&t[s+8],t[s+5]^=~t[s+7]&t[s+9],t[s+6]^=~t[s+8]&i,t[s+7]^=~t[s+9]&c,t[s+8]^=~i&f,t[s+9]^=~c&a}t[0]^=ns[n],t[1]^=rs[n]}ne(fe)}var Tn=class t{state;pos=0;posOut=0;finished=!1;state32;destroyed=!1;blockLen;suffix;outputLen;canXOF;enableXOF=!1;rounds;constructor(e,n,o,r=!1,s=24){if(rt(e,"blockLen"),rt(n,"suffix"),rt(s,"rounds"),Gn(r,"enableXOF"),this.blockLen=e,this.suffix=n,this.outputLen=o,this.enableXOF=r,this.canXOF=r,this.rounds=s,rt(o,"outputLen"),!(0<e&&e<200))throw new Error('"blockLen" must be 1..199');this.state=new Uint8Array(200),this.state32=Qe(this.state)}clone(){return this._cloneInto()}keccak(){Je(this.state32),fs(this.state32,this.rounds),Je(this.state32),this.posOut=0,this.pos=0}update(e){ee(this),q(e);let{blockLen:n,state:o,state32:r}=this,s=e.length,i=n%4===0&&e.byteOffset%4===0,c=n/4,f=i&&s>=n?Qe(e):void 0;for(let a=0;a<s;){if(f!==void 0&&this.pos===0&&a%4===0&&s-a>=n){for(let d=0,x=a/4;d<c;d++)r[d]^=f[x+d];a+=n,this.pos=n,this.keccak();continue}let l=Math.min(n-this.pos,s-a);for(let d=0;d<l;d++)o[this.pos++]^=e[a++];this.pos===n&&this.keccak()}return this}finish(){if(this.finished)return;this.finished=!0;let{state:e,suffix:n,pos:o,blockLen:r}=this;e[o]^=n,(n&128)!==0&&o===r-1&&this.keccak(),e[r-1]^=128,this.keccak()}writeInto(e){ee(this,!1),q(e),this.finish();let n=this.state,{blockLen:o}=this;for(let r=0,s=e.length;r<s;){this.posOut>=o&&this.keccak();let i=Math.min(o-this.posOut,s-r);e.set(n.subarray(this.posOut,this.posOut+i),r),this.posOut+=i,r+=i}return e}xofInto(e){if(!this.enableXOF)throw new Error("XOF is not enabled");return this.writeInto(e)}xof(e){return rt(e),this.xofInto(new Uint8Array(e))}digestInto(e){if(_e(e,this),this.finished)throw new Error("digest() was already called");this.writeInto(e.length===this.outputLen?e:e.subarray(0,this.outputLen)),this.destroy()}digest(){let e=new Uint8Array(this.outputLen);return this.digestInto(e),e}destroy(){this.destroyed=!0,ne(this.state)}_cloneInto(e){let{blockLen:n,suffix:o,outputLen:r,rounds:s,enableXOF:i}=this;return e||=new t(n,o,r,i,s),e.blockLen=n,e.state32.set(this.state32),e.pos=this.pos,e.posOut=this.posOut,e.finished=this.finished,e.rounds=s,e.suffix=o,e.outputLen=r,e.enableXOF=i,e.canXOF=this.canXOF,e.destroyed=this.destroyed,e}};var qr=(t,e,n,o={})=>Le((r={})=>(r=tn({},r),new Tn(e,t,r.dkLen===void 0?n:r.dkLen,!0)),o),Hr=qr(31,168,16,le(11)),lt=qr(31,136,32,le(12));var Ct=q;var On=Ie;function as(t,e,n=()=>{}){if(!Array.isArray(t))throw new TypeError(`"${e}" expected array, got type=${typeof t}`);for(let o=0;o<t.length;o++)n(t[o],`${e}[${o}]`);return t}function us(t,e="object"){if(t===null||typeof t!="object"||Array.isArray(t))throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof t}`);return t}function An(t,e){if(t=q(t),e=q(e),t.length!==e.length)return!1;let n=0;for(let o=0;o<t.length;o++)n|=t[o]^e[o];return n===0}function ls(t){if(te(t))throw new TypeError('"opts" expected object, got Uint8Array');us(t,"opts");let e=Object.getPrototypeOf(t);if(e!==null&&e!==Object.prototype)throw new TypeError('"opts" expected a plain object')}var ds=Object.freeze(["context"]),hs=Object.freeze(["context","extraEntropy"]);function Pe(t,e){ls(t);let n=Object.assign(Object.create(null),t);for(let[o,r]of Object.entries(n))if(r!==void 0&&!e.includes(o))throw new TypeError('unexpected option "'+String(o)+'"; expected one of: '+e.join(", "));return Object.freeze(n)}function Sn(t,e=ds){let n=Pe(t,e);return n.context!==void 0&&q(n.context,void 0,"opts.context"),n}function ze(t,e=hs){let n=Pe(t,e);return n.context!==void 0&&q(n.context,void 0,"opts.context"),n.extraEntropy!==!1&&n.extraEntropy!==void 0&&q(n.extraEntropy,void 0,"opts.extraEntropy"),n}function we(t,...e){let n=r=>typeof r=="number"?r:r.bytesLen,o=e.reduce((r,s)=>r+n(s),0);return{bytesLen:o,encode:r=>{let s=new Uint8Array(o);for(let i=0,c=0;i<e.length;i++){let f=e[i],a=n(f),l=typeof f=="number"?r[i]:f.encode(r[i]);q(l,a,t),s.set(l,c),typeof f!="number"&&l.fill(0),c+=a}return s},decode:r=>{q(r,o,t);let s=[];for(let i of e){let c=n(i),f=r.subarray(0,c);s.push(typeof i=="number"?f:i.decode(f)),r=r.subarray(c)}return s}}}function Xt(t,e){let n=t,o=e*n.bytesLen;return{bytesLen:o,encode:r=>{let s=as(r,"u");if(s.length!==e)throw new RangeError(`vecCoder.encode: wrong length=${s.length}. Expected: ${e}`);let i=new Uint8Array(o);for(let c=0,f=0;c<s.length;c++){let a=n.encode(s[c]);i.set(a,f),a.fill(0),f+=a.length}return i},decode:r=>{q(r,o);let s=[];for(let i=0;i<r.length;i+=n.bytesLen)s.push(n.decode(r.subarray(i,i+n.bytesLen)));return s}}}function ot(...t){for(let e of t)if(Array.isArray(e))for(let n of e)n.fill(0);else e.fill(0)}function _n(t){if(rt(t,"bits"),t>32)throw new RangeError('"bits" expected <= 32, got '+t);return t===32?4294967295:~(-1<<t)>>>0}var jr=Uint8Array.of();function vn(t,e=jr){if(q(t,void 0,"msg"),q(e,void 0,"ctx"),e.length>255)throw new RangeError("context should be 255 bytes or less");return oe(new Uint8Array([0,e.length]),e,t)}var ps=Uint8Array.from([6,9,96,134,72,1,101,3,4,2]),xs={"060960864801650304020b":32,"060960864801650304020c":64};function Rn(t,e=0){if(typeof t!="function"||typeof t.create!="function")throw new TypeError('"hash" expected hash function, got type='+typeof t);Xn(t),rt(e,"requiredStrength");let n=t.oid;if(q(n,void 0,"hash.oid"),!An(n.subarray(0,10),ps))throw new Error('"hash.oid" is invalid: expected NIST hash');let o=xs[re(n)];if(o!==void 0&&t.outputLen!==o)throw new Error("Pre-hash XOF output length must be "+o+" bytes for this OID, got: "+t.outputLen);let r=t.outputLen*8/2;if(e>r)throw new Error("Pre-hash security strength too low: "+r+", required: "+e)}function Ln(t,e,n=jr){if(Rn(t),q(e,void 0,"msg"),q(n,void 0,"ctx"),n.length>255)throw new RangeError("context should be 255 bytes or less");let o=t(e);return oe(new Uint8Array([1,n.length]),n,t.oid,o)}var Pr=t=>{let{newPoly:e,N:n,Q:o,F:r,ROOT_OF_UNITY:s,brvBits:i,isKyber:c}=t,f=(u,h=o)=>{let g=u%h|0;return(g>=0?g|0:h+g|0)|0},a=(u,h=o)=>{let g=f(u,h)|0;return(g>h>>1?g-h|0:g)|0};function l(){let u=e(n);for(let h=0;h<n;h++){let g=bn(h,i),N=BigInt(s)**BigInt(g)%BigInt(o);u[h]=Number(N)|0}return u}let d=l(),x=u=>{throw new Error("not implemented")},w=c?{add:(u,h)=>{let g=u+h|0;return g>=o?g-o|0:g},sub:(u,h)=>{let g=u-h|0;return g<0?g+o|0:g},mul:(u,h)=>f((u|0)*(h|0))|0,inv:x}:{add:(u,h)=>f((u|0)+(h|0))|0,sub:(u,h)=>f((u|0)-(h|0))|0,mul:(u,h)=>f((u|0)*(h|0))|0,inv:x},v={N:n,roots:d,invertButterflies:!0,skipStages:c?1:0,brp:!1},y=mn(w,{dit:!1,...v}),O=mn(w,{dit:!0,...v}),j={encode:u=>y(u),decode:u=>{O(u);for(let h=0;h<u.length;h++)u[h]=f(r*u[h]);return u}};return{mod:f,smod:a,nttZetas:d,NTT:{encode:u=>j.encode(u),decode:u=>j.decode(u)},bitsCoder:(u,h)=>{for(let C=0,S=0;C<n;C++)S+=u,S>32&&_n(S),S%=8;let g=_n(u),N=u*(n/8);return{bytesLen:N,encode:C=>{let S=C,T=new Uint8Array(N);for(let R=0,F=0,U=0,G=0;R<S.length;R++)for(F|=(h.encode(S[R])&g)<<U,U+=u;U>=8;U-=8,F>>=8)T[G++]=F&255;return T},decode:C=>{let S=e(n);for(let T=0,R=0,F=0,U=0;T<C.length;T++)for(R|=C[T]<<F,F+=8;F>=u;F-=u,R>>=u)S[U++]=h.decode(R&g);return S}}}}},zr=t=>(e,n)=>{n||(n=t.blockLen);let o=new Uint8Array(e.length+2);o.set(e);let r=e.length,s=new Uint8Array(n),i=t.create({}),c=0,f=0;return{stats:()=>({calls:c,xofs:f}),get:(a,l)=>(o[r+0]=a,o[r+1]=l,i.destroy(),i=t.create({}).update(o),c++,()=>(f++,i.xofInto(s))),clean:()=>{i.destroy(),ot(s,o)}}},$r=zr(Hr),Zr=zr(lt);var Yr=Object.freeze(["extraEntropy","externalMu"]),gs=Object.freeze(["externalMu"]);function Kr(t,e){let n=Pe(t,e);return n.externalMu!==void 0&&xt(n.externalMu,"opts.externalMu"),n}var $=256,Dt=8380417,ys=1753,bs=8347681,Vt=13,In=Math.floor((Dt-1)/88)|0,Nn=Math.floor((Dt-1)/32)|0,ms=Object.freeze({2:Object.freeze({K:4,L:4,D:Vt,GAMMA1:2**17,GAMMA2:In,TAU:39,ETA:2,OMEGA:80}),3:Object.freeze({K:6,L:5,D:Vt,GAMMA1:2**19,GAMMA2:Nn,TAU:49,ETA:4,OMEGA:55}),5:Object.freeze({K:8,L:7,D:Vt,GAMMA1:2**19,GAMMA2:Nn,TAU:60,ETA:2,OMEGA:75})}),dt=t=>new Int32Array(t),H=Pr({N:$,Q:Dt,F:bs,ROOT_OF_UNITY:ys,newPoly:dt,isKyber:!1,brvBits:8}),Gr=t=>t,Ee=(t,e=Gr,n=Gr)=>H.bitsCoder(t,{encode:o=>e(n(o)),decode:o=>n(e(o))}),Ft=(t,e)=>{let n=t,o=e;for(let r=0;r<n.length;r++)n[r]=H.mod(n[r]+o[r]);return n},Xr=(t,e)=>{let n=t,o=e;for(let r=0;r<n.length;r++)n[r]=H.mod(n[r]-o[r]);return n},ws=t=>{let e=t;for(let n=0;n<$;n++)e[n]<<=Vt;return e},Be=(t,e)=>{let n=t;for(let o=0;o<$;o++)if(Math.abs(H.smod(n[o]))>=e)return!0;return!1},Ut=(t,e)=>{let n=t,o=e,r=dt($);for(let s=0;s<n.length;s++)r[s]=H.mod(n[s]*o[s]);return r};function $e(t){let e=t,n=dt($);for(let o=0;o<$;){let r=e();if(r.length%3)throw new Error("RejNTTPoly: unaligned block");for(let s=0;o<$&&s<=r.length-3;s+=3){let i=(r[s+0]|r[s+1]<<8|r[s+2]<<16)&8388607;i<Dt&&(n[o++]=i)}}return n}function Es(t){let e=t,{K:n,L:o,GAMMA1:r,GAMMA2:s,TAU:i,ETA:c,OMEGA:f}=e,{CRH_BYTES:a,TR_BYTES:l,C_TILDE_BYTES:d,XOF128:x,XOF256:w,securityLevel:v}=e;if(![2,4].includes(c))throw new Error("Wrong ETA");if(![1<<17,1<<19].includes(r))throw new Error("Wrong GAMMA1");if(![In,Nn].includes(s))throw new Error("Wrong GAMMA2");let y=i*c,O=p=>{let B=H.mod(p),b=H.smod(B,2*s)|0;return B-b===Dt-1?{r1:0,r0:b-1|0}:{r1:Math.floor((B-b)/(2*s))|0,r0:b}},j=p=>O(p).r1,k=p=>O(p).r0,u=(p,B)=>p<=s||p>Dt-s||p===Dt-s&&B===0?0:1,h=Math.floor((Dt-1)/(2*s)),g=(p,B)=>{let{r1:b,r0:m}=O(B);return p===1?m>0?H.mod(b+1,h)|0:H.mod(b-1,h)|0:b|0},N=p=>{let B=H.mod(p),b=H.smod(B,2**Vt)|0;return{r1:Math.floor((B-b)/2**Vt)|0,r0:b}},C={bytesLen:f+n,encode:p=>{let B=p;if(B===!1)throw new Error("hint.encode: hint is false");let b=new Uint8Array(f+n);for(let m=0,A=0;m<n;m++){for(let _=0;_<$;_++)B[m][_]!==0&&(b[A++]=_);b[f+m]=A}return b},decode:p=>{let B=[],b=0;for(let m=0;m<n;m++){let A=dt($);if(p[f+m]<b||p[f+m]>f)return!1;for(let _=b;_<p[f+m];_++){if(_>b&&p[_]<=p[_-1])return!1;A[p[_]]=1}b=p[f+m],B.push(A)}for(let m=b;m<f;m++)if(p[m]!==0)return!1;return B}},S=Ee(c===2?3:4,p=>c-p,p=>{if(!(-c<=p&&p<=c))throw new Error(`malformed key s1/s3 ${p} outside of ETA range [${-c}, ${c}]`);return p}),T=Ee(13,p=>(1<<Vt-1)-p),R=Ee(10),F=Ee(r===1<<17?18:20,p=>H.smod(r-p)),U=Ee(s===In?6:4),G=Xt(U,n),E=we("publicKey",32,Xt(R,n)),I=we("secretKey",32,32,l,Xt(S,o),Xt(S,n),Xt(T,n)),M=we("signature",d,Xt(F,o),C),Z=c===2?p=>p<15?2-p%5:!1:p=>p<9?4-p:!1;function X(p){let B=p,b=dt($);for(let m=0;m<$;){let A=B();for(let _=0;m<$&&_<A.length;_+=1){let D=Z(A[_]&15),V=Z(A[_]>>4&15);D!==!1&&(b[m++]=D),m<$&&V!==!1&&(b[m++]=V)}}return b}let tt=p=>{let B=dt($),b=lt.create({}).update(p),m=new Uint8Array(lt.blockLen);b.xofInto(m);let A=m.slice(0,8);for(let _=$-i,D=8,V=0,st=0;_<$;_++){let it=_+1;for(;it>_;)it=m[D++],!(D<lt.blockLen)&&(b.xofInto(m),D=0);B[_]=B[it],B[it]=1-((A[V]>>st++&1)<<1),st>=8&&(V++,st=0)}return B},ht=p=>{let B=p,b=dt($),m=dt($);for(let A=0;A<B.length;A++){let{r0:_,r1:D}=N(B[A]);b[A]=_,m[A]=D}return{r0:b,r1:m}},Tt=(p,B)=>{let b=p,m=B;for(let A=0;A<$;A++)b[A]=g(m[A],b[A]);return b},St=(p,B)=>{let b=p,m=B,A=dt($),_=0;for(let D=0;D<$;D++){let V=u(b[D],m[D]);A[D]=V,_+=V}return{v:A,cnt:_}},Ot=32,yt=we("seed",32,64,32),at=Object.freeze({info:Object.freeze({type:"internal-ml-dsa"}),lengths:Object.freeze({secretKey:I.bytesLen,publicKey:E.bytesLen,seed:32,signature:M.bytesLen,signRand:Ot}),keygen:p=>{let B=new Uint8Array(34),b=p===void 0;b&&(p=On(32)),Ct(p,32,"seed"),B.set(p),b&&ot(p),B[32]=n,B[33]=o;let[m,A,_]=yt.decode(lt(B,{dkLen:yt.bytesLen})),D=w(A),V=[];for(let L=0;L<o;L++)V.push(X(D.get(L&255,L>>8&255)));let st=[];for(let L=o;L<o+n;L++)st.push(X(D.get(L&255,L>>8&255)));let it=V.map(L=>H.NTT.encode(L.slice())),ct=[],ft=[],bt=x(m),et=dt($);for(let L=0;L<n;L++){ot(et);for(let W=0;W<o;W++){let nt=$e(bt.get(W,L));Ft(et,Ut(nt,it[W]))}H.NTT.decode(et);let{r0:jt,r1:P}=ht(Ft(et,st[L]));ct.push(jt),ft.push(P)}let pt=E.encode([m,ft]),_t=lt(pt,{dkLen:l}),Ht=I.encode([m,_,_t,V,st,ct]);return bt.clean(),D.clean(),ot(m,A,_,V,st,it,et,ct,ft,_t,B),{publicKey:pt,secretKey:Ht}},getPublicKey:p=>{let[B,b,m,A,_,D]=I.decode(p),V=x(B),st=A.map(ft=>H.NTT.encode(ft.slice())),it=[],ct=dt($);for(let ft=0;ft<n;ft++){ct.fill(0);for(let et=0;et<o;et++){let pt=$e(V.get(et,ft));Ft(ct,Ut(pt,st[et]))}H.NTT.decode(ct),Ft(ct,_[ft]);let{r1:bt}=ht(ct);it.push(bt)}return V.clean(),ot(ct,st,D,A,_),E.encode([B,it])},sign:(p,B,b={})=>{b=ze(b,Yr),b=Kr(b,Yr);let{extraEntropy:m,externalMu:A=!1}=b;A&&Ct(p,a,"mu");let _=m===!1||m===void 0,D=m===!1?new Uint8Array(32):m===void 0?On(Ot):m;Ct(D,32,"extraEntropy");let V=(()=>{try{return I.decode(B)}catch(P){throw _&&ot(D),P}})(),[st,it,ct,ft,bt,et]=V,pt=[],_t=x(st);for(let P=0;P<n;P++){let W=[];for(let nt=0;nt<o;nt++)W.push($e(_t.get(nt,P)));pt.push(W)}_t.clean();for(let P=0;P<o;P++)H.NTT.encode(ft[P]);for(let P=0;P<n;P++)H.NTT.encode(bt[P]),H.NTT.encode(et[P]);let Ht=A?p:lt.create({dkLen:a}).update(ct).update(p).digest(),L=lt.create({dkLen:a}).update(it).update(D).update(Ht).digest();_&&ot(D),Ct(L,a);let jt=w(L,F.bytesLen);t:for(let P=0;;){let W=[];for(let z=0;z<o;z++,P++)W.push(F.decode(jt.get(P&255,P>>8)()));let nt=W.map(z=>H.NTT.encode(z.slice())),mt=[];for(let z=0;z<n;z++){let $t=dt($);for(let wt=0;wt<o;wt++)Ft($t,Ut(pt[z][wt],nt[wt]));H.NTT.decode($t),mt.push($t)}let Pt=mt.map(z=>z.map(j)),zt=lt.create({dkLen:d}).update(Ht).update(G.encode(Pt)).digest(),vt=H.NTT.encode(tt(zt)),Rt=ft.map(z=>Ut(z,vt));for(let z=0;z<o;z++)if(Ft(H.NTT.decode(Rt[z]),W[z]),Be(Rt[z],r-y)){ot(zt,Rt,vt,Pt,mt,nt,W);continue t}let Fn=0,Jt=[];for(let z=0;z<n;z++){let $t=H.NTT.decode(Ut(bt[z],vt)),wt=Xr(mt[z],$t).map(k);if(Be(wt,s-y)){ot(zt,Rt,vt,Pt,mt,nt,W,Jt,$t,wt);continue t}let Xe=H.NTT.decode(Ut(et[z],vt));if(Be(Xe,s)){ot(zt,Rt,vt,Pt,mt,nt,W,Jt,$t,wt,Xe);continue t}Ft(wt,Xe);let Un=St(wt,Pt[z]);Jt.push(Un.v),Fn+=Un.cnt}if(Fn>f){ot(zt,Rt,vt,Pt,mt,nt,W,Jt);continue}jt.clean();let io=M.encode([zt,Rt,Jt]);return ot(zt,Rt,Jt,vt,Pt,mt,nt,W,L,ft,bt,et,...pt),A||ot(Ht),io}throw new Error("Unreachable code path reached, report this error")},verify:(p,B,b,m={})=>{m=Kr(m,gs);let{externalMu:A=!1}=m;A&&Ct(B,a,"mu");let[_,D]=E.decode(b),V=lt(b,{dkLen:l});if(p.length!==M.bytesLen)return!1;let[st,it,ct]=M.decode(p);if(ct===!1)return!1;for(let L=0;L<o;L++)if(Be(it[L],r-y))return!1;let ft=A?B:lt.create({dkLen:a}).update(V).update(B).digest(),bt=H.NTT.encode(tt(st)),et=it.map(L=>L.slice());for(let L=0;L<o;L++)H.NTT.encode(et[L]);let pt=[],_t=x(_);for(let L=0;L<n;L++){let jt=Ut(H.NTT.encode(ws(D[L])),bt),P=dt($);for(let nt=0;nt<o;nt++){let mt=$e(_t.get(nt,L));Ft(P,Ut(mt,et[nt]))}let W=H.NTT.decode(Xr(P,jt));pt.push(Tt(W,ct[L]))}_t.clean();let Ht=lt.create({dkLen:d}).update(ft).update(G.encode(pt)).digest();for(let L of ct)if(!(L.reduce((P,W)=>P+W,0)<=f))return!1;for(let L of it)if(Be(L,r-y))return!1;return An(st,Ht)}});return Object.freeze({info:Object.freeze({type:"ml-dsa"}),internal:at,securityLevel:v,keygen:at.keygen,lengths:at.lengths,getPublicKey:at.getPublicKey,sign:(p,B,b={})=>{b=ze(b);let m=vn(p,b.context),A=at.sign(m,B,{extraEntropy:b.extraEntropy,externalMu:!1});return ot(m),A},verify:(p,B,b,m={})=>(m=Sn(m),Ct(p,void 0,"signature"),at.verify(p,vn(B,m.context),b,{externalMu:!1})),prehash:p=>{Rn(p,v);let B=p;return Object.freeze({info:Object.freeze({type:"hashml-dsa"}),securityLevel:v,lengths:at.lengths,keygen:at.keygen,getPublicKey:at.getPublicKey,sign:(b,m,A={})=>{A=ze(A);let _=Ln(B,b,A.context),D=at.sign(_,m,{extraEntropy:A.extraEntropy,externalMu:!1});return ot(_),D},verify:(b,m,A,_={})=>(_=Sn(_),Ct(b,void 0,"signature"),at.verify(b,Ln(B,m,_.context),A,{externalMu:!1}))})}})}var Ze=Es({...ms[2],CRH_BYTES:64,TR_BYTES:64,C_TILDE_BYTES:32,XOF128:$r,XOF256:Zr,securityLevel:128});var K=t=>document.getElementById(t);for(let t=0;t<34;t++)K("waves").innerHTML+='<ellipse cx="160" cy="115" rx="146" ry="'+(15+t*1.75)+'" transform="rotate('+(t*2-38)+' 160 115)" stroke="'+(t<17?"#23b7ae":"#65efcf")+'" opacity=".54"/>';var kn=K("raw"),qt=K("flip"),Ge=K("result"),Te=K("statusText"),Vr=K("note"),Wt=0,Qt=!1;function Wr(){Wt++,Qt=!1,qt.disabled=!0,qt.textContent="Flip one bit",Te.textContent="Ready",Ge.replaceChildren(),Vr.textContent=""}kn.oninput=Wr;function Bs(t){let e=0n,n="";for(let o of t)e=e*256n+BigInt(o);for(;e;)n="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"[Number(e%58n)]+n,e/=58n;for(let o of t){if(o)break;n="1"+n}return n}function At(t){if(!t)throw Error("Malformed or unsupported transaction. Use legacy or v0 wire bytes.")}function Ts(t){let e=0;function n(y){At(e+y<=t.length);let O=t.slice(e,e+y);return e+=y,O}let o=()=>n(1)[0];function r(){let y=o();if(y<128)return y;let O=o();return At(O>0&&O<128),(y&127)+128*O}let s=r();At(s>0&&s<=19);let i=Array.from({length:s},()=>n(64)),c=t.slice(e),f=c[0]===128;f&&o(),At(o()===s&&o()<s);let a=o(),l=r();At(l>=s+a);let d=Array.from({length:l},()=>n(32));n(32);let x=[],w=r();for(let y=0;y<w;y++){let O=o();At(O>0&&O<l),x.push(...n(r())),n(r())}let v=l;if(f){let y=r();for(;y--;)n(32),v+=n(r()).length+n(r()).length}return At(v<=256&&x.every(y=>y<v)&&e===t.length),{msg:c,signatures:i,keys:d,v:f}}function Qr(t){Te.textContent="Unable to verify",Ge.textContent=t.name==="NotSupportedError"||!globalThis.crypto?.subtle?"Open in a modern browser with Ed25519 support on HTTPS or localhost.":t.message,qt.disabled=!0}async function Cn(){let t=++Wt;Ge.replaceChildren(),Te.textContent="Checking\u2026",qt.disabled=!0;try{let e=kn.value.replace(/\s/g,"");At(e.length<=1644);let n=Uint8Array.from(atob(e),l=>l.charCodeAt(0));At(n.length<=1232);let{msg:o,signatures:r,keys:s,v:i}=Ts(n);Qt&&(o[o.length-1]^=1);let c=[],f=0;for(let[l,d]of r.entries()){let x=s[l],w=kt.verify(d,o,x,{zip215:!1});f+=Number(w),c.push([(l?"SIGNER "+(l+1):"FEE PAYER")+" \xB7 "+(w?"VALID":"INVALID"),Bs(s[l])])}let a=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",o)),l=>l.toString(16).padStart(2,"0")).join("");if(t!==Wt)return;Te.textContent=f+" / "+r.length+" verified"+(Qt?" \xB7 modified":""),Te.style.color=f===r.length?"#78efca":"#ff9d99",c.unshift(["FORMAT / MESSAGE",(i?"Version 0":"Legacy")+" \xB7 "+o.length+" bytes"]),c.push(["SHA-256",a]);for(let[l,d]of c){let x=document.createElement("small"),w=document.createElement("code");x.textContent=l,w.textContent=d,Ge.append(x,w)}qt.disabled=!1}catch(e){t===Wt&&Qr(e)}}qt.onclick=()=>{Qt=!Qt,qt.textContent=Qt?"Restore original":"Flip one bit",Cn()};K("verify").onclick=()=>{Qt=!1,qt.textContent="Flip one bit",Cn()};async function Jr(){Wr();let t=Wt;try{let e=kt.keygen(),n=e.publicKey,o=Uint8Array.of(1,0,1,3,...n,...crypto.getRandomValues(new Uint8Array(32)),...new Uint8Array(32),...crypto.getRandomValues(new Uint8Array(32)),1,2,2,0,1,12,2,0,0,0,1,0,0,0,0,0,0,0),r=kt.sign(o,e.secretKey);if(t!==Wt)return;kn.value=btoa(String.fromCharCode(1,...r,...o)),Vr.textContent="Local example \xB7 1 lamport transfer with a temporary key and synthetic blockhash.",Cn()}catch(e){t===Wt&&Qr(e)}}K("sample").onclick=Jr;Jr();var to=document.querySelector("section p"),eo=document.querySelector("h1"),no=document.querySelector("section small"),Os=[to.textContent,eo.textContent,no.textContent];function ro(t){K("inspector").hidden=t,K("hybrid").hidden=!t,K("tx").classList.toggle("active",!t),K("pq").classList.toggle("active",t),[to.textContent,eo.textContent,no.textContent]=t?["Compare Solana\u2019s elliptic curve signature scheme with lattice-based ML-DSA-44 on the same message.","One message, two keys.","02  /  POST-QUANTUM LAB"]:Os}K("tx").onclick=()=>ro(!1);K("pq").onclick=()=>ro(!0);var oo=t=>new TextEncoder().encode(t);K("connect").onclick=async()=>{let t=K("proof"),e=window.phantom?.solana;if(!e?.isPhantom){t.textContent="Open this page in the Phantom browser or enable the Phantom extension.";return}try{let{publicKey:n}=await e.connect(),o=oo("Elliptic Curve Labs local ownership test on "+location.origin+`
-No transaction. Nonce `+crypto.randomUUID()),{signature:r}=await e.signMessage(o,"utf8"),s=n.toBytes();t.textContent=kt.verify(r,o,s,{zip215:!1})?"Verified \xB7 "+n.toString():"Invalid signature"}catch{t.textContent="Challenge canceled or unavailable."}};var Mn,Ye=K("message"),Ke=K("pairs");Ye.oninput=()=>{Ke.textContent="Message changed. Verify again or sign a new pair."};async function so(t){let e=Ye.value,n=oo(e);Ye.disabled=K("sign").disabled=K("recheck").disabled=!0;try{if(t){let a=kt.keygen(),l=kt.sign(n,a.secretKey),{publicKey:d,secretKey:x}=Ze.keygen();try{Mn={ed:l,key:a.publicKey,publicKey:d,pq:Ze.sign(n,x)}}finally{x.fill(0)}}let{ed:o,key:r,publicKey:s,pq:i}=Mn,c=kt.verify(o,n,r,{zip215:!1}),f=Ze.verify(i,n,s);Ke.innerHTML="<h2>"+(c&&f?"Both verified":"Verification failed")+"</h2>";for(let[a,l,d]of[["Ed25519",o,c],["ML-DSA-44",i,f]])Ke.innerHTML+="<strong>"+a+" \xB7 "+l.length+' B</strong><meter min="0" max="'+i.length+'" value="'+l.length+'"></meter><small>'+(d?"VALID":"INVALID")+"</small>"}catch{Ke.textContent="Signing or verification failed. Try a browser with Ed25519 support."}finally{Ye.disabled=K("sign").disabled=!1,K("recheck").disabled=!Mn}}K("sign").onclick=()=>so(!0);K("recheck").onclick=()=>so(!1);})();
+"use strict";
+(() => {
+  // node_modules/@noble/hashes/_u64.js
+  var U32_MASK64 = /* @__PURE__ */ (() => BigInt(2 ** 32 - 1))();
+  var _32n = /* @__PURE__ */ BigInt(32);
+  function fromBig(n, le = false) {
+    if (le)
+      return { h: Number(n & U32_MASK64), l: Number(n >> _32n & U32_MASK64) };
+    return { h: Number(n >> _32n & U32_MASK64) | 0, l: Number(n & U32_MASK64) | 0 };
+  }
+  function split(lst, le = false) {
+    const len = lst.length;
+    let Ah = new Uint32Array(len);
+    let Al = new Uint32Array(len);
+    for (let i = 0; i < len; i++) {
+      const { h, l } = fromBig(lst[i], le);
+      [Ah[i], Al[i]] = [h, l];
+    }
+    return [Ah, Al];
+  }
+  var fromNumH = (n) => n / 2 ** 32 | 0;
+  var fromNumL = (n) => n >>> 0;
+  function setU64FromNum(view, byteOffset, n, isLE2) {
+    const h = fromNumH(n);
+    const l = fromNumL(n);
+    view.setUint32(byteOffset, isLE2 ? l : h, isLE2);
+    view.setUint32(byteOffset + 4, isLE2 ? h : l, isLE2);
+  }
+  var shrSH = (h, _l, s) => h >>> s;
+  var shrSL = (h, l, s) => h << 32 - s | l >>> s;
+  var rotrSH = (h, l, s) => h >>> s | l << 32 - s;
+  var rotrSL = (h, l, s) => h << 32 - s | l >>> s;
+  var rotrBH = (h, l, s) => h << 64 - s | l >>> s - 32;
+  var rotrBL = (h, l, s) => h >>> s - 32 | l << 64 - s;
+  function add(Ah, Al, Bh, Bl) {
+    const l = (Al >>> 0) + (Bl >>> 0);
+    return { h: Ah + Bh + (l / 2 ** 32 | 0) | 0, l: l | 0 };
+  }
+  var add3L = (Al, Bl, Cl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0);
+  var add3H = (low, Ah, Bh, Ch) => Ah + Bh + Ch + (low / 2 ** 32 | 0) | 0;
+  var add4L = (Al, Bl, Cl, Dl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0);
+  var add4H = (low, Ah, Bh, Ch, Dh) => Ah + Bh + Ch + Dh + (low / 2 ** 32 | 0) | 0;
+  var add5L = (Al, Bl, Cl, Dl, El) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0) + (El >>> 0);
+  var add5H = (low, Ah, Bh, Ch, Dh, Eh) => Ah + Bh + Ch + Dh + Eh + (low / 2 ** 32 | 0) | 0;
+
+  // node_modules/@noble/hashes/utils.js
+  function isBytes(a) {
+    return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
+  }
+  var atitle = (title2) => title2 ? `"${title2}" ` : "";
+  function anumber(n, title2 = "") {
+    if (typeof n !== "number")
+      throw new TypeError(atitle(title2) + "expected number, got " + typeof n);
+    if (!Number.isSafeInteger(n) || n < 0)
+      throw new RangeError(atitle(title2) + "expected integer >= 0, got " + n);
+    return n;
+  }
+  function abool(value, title2 = "") {
+    if (typeof value !== "boolean")
+      throw new TypeError(atitle(title2) + "expected boolean, got type=" + typeof value);
+    return value;
+  }
+  function abytes(value, length, title2 = "") {
+    if (isBytes(value) && (length === void 0 || value.length === length))
+      return value;
+    if (length !== void 0)
+      anumber(length, "length");
+    const bytes = isBytes(value);
+    const ofLen = length !== void 0 ? ` of length ${length}` : "";
+    const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+    const message2 = atitle(title2) + "expected Uint8Array" + ofLen + ", got " + got;
+    if (!bytes)
+      throw new TypeError(message2);
+    throw new RangeError(message2);
+  }
+  function ahash(h) {
+    if (typeof h !== "function" || typeof h.create !== "function")
+      throw new TypeError("expected hash wrapped by utils.createHasher");
+    anumber(h.outputLen);
+    anumber(h.blockLen);
+    if (h.outputLen < 1 || h.blockLen < 1)
+      throw new Error("hash blockLen / outputLen must be >= 1");
+  }
+  var aobject = (value, label) => {
+    if (value === null || typeof value !== "object" || Array.isArray(value))
+      throw new TypeError((label === "object" ? "" : `"${label}" `) + "expected object, got type=" + typeof value);
+  };
+  var aopts = (value, label) => {
+    aobject(value, label);
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null)
+      throw new TypeError(`"${label}" expected plain object`);
+    if (Object.hasOwn(value, "__proto__"))
+      throw new TypeError(`"${label}.__proto__" is not allowed`);
+  };
+  function aexists(instance, checkFinished = true) {
+    if (instance.destroyed)
+      throw new Error("hash was destroyed");
+    if (checkFinished && instance.finished)
+      throw new Error("digest() was already called");
+  }
+  function aoutput(out, instance) {
+    abytes(out, void 0, "output");
+    const min = instance.outputLen;
+    if (!(out.length >= min)) {
+      throw new RangeError('"output" expected length >= ' + min);
+    }
+  }
+  function u32(arr) {
+    return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
+  }
+  function clean(...arrays) {
+    for (let i = 0; i < arrays.length; i++) {
+      arrays[i].fill(0);
+    }
+  }
+  function createView(arr) {
+    return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
+  }
+  var isLE = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
+  function byteSwap(word) {
+    return word << 24 & 4278190080 | word << 8 & 16711680 | word >>> 8 & 65280 | word >>> 24 & 255;
+  }
+  function byteSwap32(arr) {
+    for (let i = 0; i < arr.length; i++) {
+      arr[i] = byteSwap(arr[i]);
+    }
+    return arr;
+  }
+  var swap32IfBE = isLE ? (u) => u : byteSwap32;
+  var hasHexBuiltin = /* @__PURE__ */ (() => (
+    // @ts-ignore
+    typeof Uint8Array.from([]).toHex === "function" && typeof Uint8Array.fromHex === "function"
+  ))();
+  var hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, "0"));
+  function bytesToHex(bytes) {
+    abytes(bytes);
+    if (hasHexBuiltin)
+      return bytes.toHex();
+    let hex = "";
+    for (let i = 0; i < bytes.length; i++) {
+      hex += hexes[bytes[i]];
+    }
+    return hex;
+  }
+  function asciiToBase16(ch) {
+    return ch >= 48 && ch <= 57 ? ch - 48 : ch >= 65 && ch <= 70 ? ch - (65 - 10) : ch >= 97 && ch <= 102 ? ch - (97 - 10) : void 0;
+  }
+  function hexToBytes(hex) {
+    if (typeof hex !== "string")
+      throw new TypeError("hex string expected, got " + typeof hex);
+    if (hasHexBuiltin) {
+      try {
+        return Uint8Array.fromHex(hex);
+      } catch (error2) {
+        if (error2 instanceof SyntaxError)
+          throw new RangeError(error2.message);
+        throw error2;
+      }
+    }
+    const hl = hex.length;
+    const al = hl / 2;
+    if (hl % 2)
+      throw new RangeError("hex string expected, got unpadded hex of length " + hl);
+    const array = new Uint8Array(al);
+    for (let ai = 0, hi = 0; ai < al; ai++, hi += 2) {
+      const n1 = asciiToBase16(hex.charCodeAt(hi));
+      const n2 = asciiToBase16(hex.charCodeAt(hi + 1));
+      if (n1 === void 0 || n2 === void 0) {
+        const char = hex[hi] + hex[hi + 1];
+        throw new RangeError('hex string expected, got non-hex character "' + char + '" at index ' + hi);
+      }
+      array[ai] = n1 * 16 + n2;
+    }
+    return array;
+  }
+  function concatBytes(...arrays) {
+    let sum = 0;
+    for (let i = 0; i < arrays.length; i++) {
+      const a = arrays[i];
+      abytes(a);
+      sum += a.length;
+    }
+    const res = new Uint8Array(sum);
+    for (let i = 0, pad = 0; i < arrays.length; i++) {
+      const a = arrays[i];
+      res.set(a, pad);
+      pad += a.length;
+    }
+    return res;
+  }
+  function checkOpts(defaults, opts, title2 = "opts") {
+    aopts(defaults, "defaults");
+    if (opts !== void 0)
+      aopts(opts, title2);
+    const merged = Object.assign(/* @__PURE__ */ Object.create(null), defaults, opts);
+    return merged;
+  }
+  function createHasher(hashCons, info = {}) {
+    if (typeof hashCons !== "function")
+      throw new TypeError('"hashCons" expected function, got type=' + typeof hashCons);
+    info = checkOpts({}, info, "info");
+    const hashC = (msg, opts) => hashCons(opts).update(msg).digest();
+    const tmp = hashCons(void 0);
+    hashC.outputLen = tmp.outputLen;
+    hashC.blockLen = tmp.blockLen;
+    hashC.canXOF = tmp.canXOF;
+    hashC.create = (opts) => hashCons(opts);
+    Object.assign(hashC, info);
+    return Object.freeze(hashC);
+  }
+  function randomBytes(bytesLength = 32) {
+    anumber(bytesLength, "bytesLength");
+    const cr = typeof globalThis === "object" ? globalThis.crypto : null;
+    if (typeof cr?.getRandomValues !== "function")
+      throw new Error("crypto.getRandomValues must be defined");
+    if (bytesLength > 65536)
+      throw new RangeError(`"bytesLength" expected <= 65536, got ${bytesLength}`);
+    return cr.getRandomValues(new Uint8Array(bytesLength));
+  }
+  var oidNist = (suffix) => ({
+    // Current NIST hashAlgs suffixes used here fit in one DER subidentifier octet.
+    // Larger suffix values would need base-128 OID encoding and a different length byte.
+    oid: Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2, suffix])
+  });
+
+  // node_modules/@noble/hashes/_md.js
+  var HashMD = class {
+    blockLen;
+    outputLen;
+    canXOF = false;
+    padOffset;
+    isLE;
+    // For partial updates less than block size
+    buffer;
+    view;
+    finished = false;
+    length = 0;
+    pos = 0;
+    destroyed = false;
+    constructor(blockLen, outputLen, padOffset, isLE2) {
+      this.blockLen = blockLen;
+      this.outputLen = outputLen;
+      this.padOffset = padOffset;
+      this.isLE = isLE2;
+      this.buffer = new Uint8Array(blockLen);
+      this.view = createView(this.buffer);
+    }
+    update(data) {
+      aexists(this);
+      abytes(data);
+      const { view, buffer, blockLen } = this;
+      const len = data.length;
+      let processed = false;
+      for (let pos = 0; pos < len; ) {
+        const take = Math.min(blockLen - this.pos, len - pos);
+        if (take === blockLen) {
+          const dataView = createView(data);
+          for (; blockLen <= len - pos; pos += blockLen)
+            this.process(dataView, pos);
+          processed = true;
+          continue;
+        }
+        buffer.set(pos === 0 && take === len ? data : data.subarray(pos, pos + take), this.pos);
+        this.pos += take;
+        pos += take;
+        if (this.pos === blockLen) {
+          this.process(view, 0);
+          this.pos = 0;
+          processed = true;
+        }
+      }
+      this.length += data.length;
+      if (processed)
+        this.roundClean();
+      return this;
+    }
+    digestInto(out) {
+      aexists(this);
+      aoutput(out, this);
+      this.finished = true;
+      const { buffer, view, blockLen, isLE: isLE2 } = this;
+      let { pos } = this;
+      buffer[pos++] = 128;
+      buffer.fill(0, pos);
+      if (this.padOffset > blockLen - pos) {
+        this.process(view, 0);
+        buffer.fill(0);
+      }
+      setU64FromNum(view, blockLen - 8, this.length * 8, isLE2);
+      this.process(view, 0);
+      this.roundClean();
+      const oview = out === buffer ? view : createView(out);
+      const len = this.outputLen;
+      const outLen = len / 4;
+      const state = this.get();
+      if (len % 4 || outLen > state.length)
+        throw new Error("invalid outputLen");
+      for (let i = 0; i < outLen; i++)
+        oview.setUint32(4 * i, state[i], isLE2);
+    }
+    digest() {
+      const { buffer, outputLen } = this;
+      this.digestInto(buffer);
+      const res = buffer.slice(0, outputLen);
+      this.destroy();
+      return res;
+    }
+    _cloneIntoMeta(to) {
+      const { buffer, length, finished, destroyed, pos } = this;
+      to.destroyed = destroyed;
+      to.finished = finished;
+      to.length = length;
+      to.pos = pos;
+      if (pos)
+        to.buffer.set(buffer);
+      return to;
+    }
+    clone() {
+      return this._cloneInto();
+    }
+  };
+  var SHA512_IV = /* @__PURE__ */ Uint32Array.from([
+    1779033703,
+    4089235720,
+    3144134277,
+    2227873595,
+    1013904242,
+    4271175723,
+    2773480762,
+    1595750129,
+    1359893119,
+    2917565137,
+    2600822924,
+    725511199,
+    528734635,
+    4215389547,
+    1541459225,
+    327033209
+  ]);
+
+  // node_modules/@noble/hashes/sha2.js
+  var K512 = /* @__PURE__ */ (() => split([
+    "0x428a2f98d728ae22",
+    "0x7137449123ef65cd",
+    "0xb5c0fbcfec4d3b2f",
+    "0xe9b5dba58189dbbc",
+    "0x3956c25bf348b538",
+    "0x59f111f1b605d019",
+    "0x923f82a4af194f9b",
+    "0xab1c5ed5da6d8118",
+    "0xd807aa98a3030242",
+    "0x12835b0145706fbe",
+    "0x243185be4ee4b28c",
+    "0x550c7dc3d5ffb4e2",
+    "0x72be5d74f27b896f",
+    "0x80deb1fe3b1696b1",
+    "0x9bdc06a725c71235",
+    "0xc19bf174cf692694",
+    "0xe49b69c19ef14ad2",
+    "0xefbe4786384f25e3",
+    "0x0fc19dc68b8cd5b5",
+    "0x240ca1cc77ac9c65",
+    "0x2de92c6f592b0275",
+    "0x4a7484aa6ea6e483",
+    "0x5cb0a9dcbd41fbd4",
+    "0x76f988da831153b5",
+    "0x983e5152ee66dfab",
+    "0xa831c66d2db43210",
+    "0xb00327c898fb213f",
+    "0xbf597fc7beef0ee4",
+    "0xc6e00bf33da88fc2",
+    "0xd5a79147930aa725",
+    "0x06ca6351e003826f",
+    "0x142929670a0e6e70",
+    "0x27b70a8546d22ffc",
+    "0x2e1b21385c26c926",
+    "0x4d2c6dfc5ac42aed",
+    "0x53380d139d95b3df",
+    "0x650a73548baf63de",
+    "0x766a0abb3c77b2a8",
+    "0x81c2c92e47edaee6",
+    "0x92722c851482353b",
+    "0xa2bfe8a14cf10364",
+    "0xa81a664bbc423001",
+    "0xc24b8b70d0f89791",
+    "0xc76c51a30654be30",
+    "0xd192e819d6ef5218",
+    "0xd69906245565a910",
+    "0xf40e35855771202a",
+    "0x106aa07032bbd1b8",
+    "0x19a4c116b8d2d0c8",
+    "0x1e376c085141ab53",
+    "0x2748774cdf8eeb99",
+    "0x34b0bcb5e19b48a8",
+    "0x391c0cb3c5c95a63",
+    "0x4ed8aa4ae3418acb",
+    "0x5b9cca4f7763e373",
+    "0x682e6ff3d6b2b8a3",
+    "0x748f82ee5defb2fc",
+    "0x78a5636f43172f60",
+    "0x84c87814a1f0ab72",
+    "0x8cc702081a6439ec",
+    "0x90befffa23631e28",
+    "0xa4506cebde82bde9",
+    "0xbef9a3f7b2c67915",
+    "0xc67178f2e372532b",
+    "0xca273eceea26619c",
+    "0xd186b8c721c0c207",
+    "0xeada7dd6cde0eb1e",
+    "0xf57d4f7fee6ed178",
+    "0x06f067aa72176fba",
+    "0x0a637dc5a2c898a6",
+    "0x113f9804bef90dae",
+    "0x1b710b35131c471b",
+    "0x28db77f523047d84",
+    "0x32caab7b40c72493",
+    "0x3c9ebe0a15c9bebc",
+    "0x431d67c49c100d4c",
+    "0x4cc5d4becb3e42b6",
+    "0x597f299cfc657e2a",
+    "0x5fcb6fab3ad6faec",
+    "0x6c44198c4a475817"
+  ].map((n) => BigInt(n))))();
+  var SHA512_Kh = /* @__PURE__ */ (() => K512[0])();
+  var SHA512_Kl = /* @__PURE__ */ (() => K512[1])();
+  var SHA512_W_H = /* @__PURE__ */ new Uint32Array(80);
+  var SHA512_W_L = /* @__PURE__ */ new Uint32Array(80);
+  var SHA2_64B = class extends HashMD {
+    // We cannot use array here since array allows indexing by variable
+    // which means optimizer/compiler cannot use registers.
+    // h -- high 32 bits, l -- low 32 bits
+    // Numeric initializers matter: starting the fields as `undefined` changes
+    // V8's field representation and slows hashing down (measured on sha256).
+    Ah = 0;
+    Al = 0;
+    Bh = 0;
+    Bl = 0;
+    Ch = 0;
+    Cl = 0;
+    Dh = 0;
+    Dl = 0;
+    Eh = 0;
+    El = 0;
+    Fh = 0;
+    Fl = 0;
+    Gh = 0;
+    Gl = 0;
+    Hh = 0;
+    Hl = 0;
+    constructor(outputLen, IV) {
+      super(128, outputLen, 16, false);
+      this.Ah = IV[0] | 0;
+      this.Al = IV[1] | 0;
+      this.Bh = IV[2] | 0;
+      this.Bl = IV[3] | 0;
+      this.Ch = IV[4] | 0;
+      this.Cl = IV[5] | 0;
+      this.Dh = IV[6] | 0;
+      this.Dl = IV[7] | 0;
+      this.Eh = IV[8] | 0;
+      this.El = IV[9] | 0;
+      this.Fh = IV[10] | 0;
+      this.Fl = IV[11] | 0;
+      this.Gh = IV[12] | 0;
+      this.Gl = IV[13] | 0;
+      this.Hh = IV[14] | 0;
+      this.Hl = IV[15] | 0;
+    }
+    // prettier-ignore
+    get() {
+      const { Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl } = this;
+      return [Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl];
+    }
+    // prettier-ignore
+    set(Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl) {
+      this.Ah = Ah | 0;
+      this.Al = Al | 0;
+      this.Bh = Bh | 0;
+      this.Bl = Bl | 0;
+      this.Ch = Ch | 0;
+      this.Cl = Cl | 0;
+      this.Dh = Dh | 0;
+      this.Dl = Dl | 0;
+      this.Eh = Eh | 0;
+      this.El = El | 0;
+      this.Fh = Fh | 0;
+      this.Fl = Fl | 0;
+      this.Gh = Gh | 0;
+      this.Gl = Gl | 0;
+      this.Hh = Hh | 0;
+      this.Hl = Hl | 0;
+    }
+    _cloneInto(to) {
+      (to ||= new this.constructor()).set(...this.get());
+      return this._cloneIntoMeta(to);
+    }
+    process(view, offset) {
+      for (let i = 0; i < 16; i++, offset += 4) {
+        SHA512_W_H[i] = view.getUint32(offset);
+        SHA512_W_L[i] = view.getUint32(offset += 4);
+      }
+      for (let i = 16; i < 80; i++) {
+        const W15h = SHA512_W_H[i - 15] | 0;
+        const W15l = SHA512_W_L[i - 15] | 0;
+        const s0h = rotrSH(W15h, W15l, 1) ^ rotrSH(W15h, W15l, 8) ^ shrSH(W15h, W15l, 7);
+        const s0l = rotrSL(W15h, W15l, 1) ^ rotrSL(W15h, W15l, 8) ^ shrSL(W15h, W15l, 7);
+        const W2h = SHA512_W_H[i - 2] | 0;
+        const W2l = SHA512_W_L[i - 2] | 0;
+        const s1h = rotrSH(W2h, W2l, 19) ^ rotrBH(W2h, W2l, 61) ^ shrSH(W2h, W2l, 6);
+        const s1l = rotrSL(W2h, W2l, 19) ^ rotrBL(W2h, W2l, 61) ^ shrSL(W2h, W2l, 6);
+        const SUMl = add4L(s0l, s1l, SHA512_W_L[i - 7], SHA512_W_L[i - 16]);
+        const SUMh = add4H(SUMl, s0h, s1h, SHA512_W_H[i - 7], SHA512_W_H[i - 16]);
+        SHA512_W_H[i] = SUMh | 0;
+        SHA512_W_L[i] = SUMl | 0;
+      }
+      let { Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl } = this;
+      for (let i = 0; i < 80; i++) {
+        const sigma1h = rotrSH(Eh, El, 14) ^ rotrSH(Eh, El, 18) ^ rotrBH(Eh, El, 41);
+        const sigma1l = rotrSL(Eh, El, 14) ^ rotrSL(Eh, El, 18) ^ rotrBL(Eh, El, 41);
+        const CHIh = Eh & Fh ^ ~Eh & Gh;
+        const CHIl = El & Fl ^ ~El & Gl;
+        const T1ll = add5L(Hl, sigma1l, CHIl, SHA512_Kl[i], SHA512_W_L[i]);
+        const T1h = add5H(T1ll, Hh, sigma1h, CHIh, SHA512_Kh[i], SHA512_W_H[i]);
+        const T1l = T1ll | 0;
+        const sigma0h = rotrSH(Ah, Al, 28) ^ rotrBH(Ah, Al, 34) ^ rotrBH(Ah, Al, 39);
+        const sigma0l = rotrSL(Ah, Al, 28) ^ rotrBL(Ah, Al, 34) ^ rotrBL(Ah, Al, 39);
+        const MAJh = Ah & Bh ^ Ah & Ch ^ Bh & Ch;
+        const MAJl = Al & Bl ^ Al & Cl ^ Bl & Cl;
+        Hh = Gh | 0;
+        Hl = Gl | 0;
+        Gh = Fh | 0;
+        Gl = Fl | 0;
+        Fh = Eh | 0;
+        Fl = El | 0;
+        ({ h: Eh, l: El } = add(Dh | 0, Dl | 0, T1h | 0, T1l | 0));
+        Dh = Ch | 0;
+        Dl = Cl | 0;
+        Ch = Bh | 0;
+        Cl = Bl | 0;
+        Bh = Ah | 0;
+        Bl = Al | 0;
+        const All = add3L(T1l, sigma0l, MAJl);
+        Ah = add3H(All, T1h, sigma0h, MAJh);
+        Al = All | 0;
+      }
+      ({ h: Ah, l: Al } = add(this.Ah | 0, this.Al | 0, Ah | 0, Al | 0));
+      ({ h: Bh, l: Bl } = add(this.Bh | 0, this.Bl | 0, Bh | 0, Bl | 0));
+      ({ h: Ch, l: Cl } = add(this.Ch | 0, this.Cl | 0, Ch | 0, Cl | 0));
+      ({ h: Dh, l: Dl } = add(this.Dh | 0, this.Dl | 0, Dh | 0, Dl | 0));
+      ({ h: Eh, l: El } = add(this.Eh | 0, this.El | 0, Eh | 0, El | 0));
+      ({ h: Fh, l: Fl } = add(this.Fh | 0, this.Fl | 0, Fh | 0, Fl | 0));
+      ({ h: Gh, l: Gl } = add(this.Gh | 0, this.Gl | 0, Gh | 0, Gl | 0));
+      ({ h: Hh, l: Hl } = add(this.Hh | 0, this.Hl | 0, Hh | 0, Hl | 0));
+      this.set(Ah, Al, Bh, Bl, Ch, Cl, Dh, Dl, Eh, El, Fh, Fl, Gh, Gl, Hh, Hl);
+    }
+    roundClean() {
+      clean(SHA512_W_H, SHA512_W_L);
+    }
+    destroy() {
+      this.destroyed = true;
+      clean(this.buffer);
+      this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    }
+  };
+  var _SHA512 = class extends SHA2_64B {
+    constructor() {
+      super(64, SHA512_IV);
+    }
+  };
+  var sha512 = /* @__PURE__ */ createHasher(
+    () => new _SHA512(),
+    /* @__PURE__ */ oidNist(3)
+  );
+
+  // node_modules/@noble/curves/utils.js
+  function aarray(item, title2, inner = () => {
+  }) {
+    if (!Array.isArray(item))
+      throw new TypeError(`"${title2}" expected array, got type=${typeof item}`);
+    for (let i = 0; i < item.length; i++)
+      inner(item[i], `${title2}[${i}]`);
+    return item;
+  }
+  var abytes2 = (value, length, title2) => abytes(value, length, title2);
+  var anumber2 = anumber;
+  function aobject2(value, title2 = "object") {
+    if (value === null || typeof value !== "object" || Array.isArray(value))
+      throw new TypeError(title2 === "object" ? "expected valid options object" : `"${title2}" expected object, got type=${typeof value}`);
+    return value;
+  }
+  function afunction(value, title2) {
+    if (typeof value !== "function")
+      throw new TypeError(`"${title2}" is invalid: expected function, got ${typeof value}`);
+    return value;
+  }
+  var bytesToHex2 = bytesToHex;
+  var concatBytes2 = (...arrays) => concatBytes(...arrays);
+  var hexToBytes2 = (hex) => hexToBytes(hex);
+  var isBytes2 = isBytes;
+  var randomBytes2 = (bytesLength) => randomBytes(bytesLength);
+  var _0n = /* @__PURE__ */ BigInt(0);
+  var _1n = /* @__PURE__ */ BigInt(1);
+  var atitle2 = (title2) => title2 ? `"${title2}" ` : "";
+  function abool2(value, title2 = "") {
+    if (typeof value !== "boolean")
+      throw new TypeError(atitle2(title2) + "expected boolean, got type=" + typeof value);
+    return value;
+  }
+  function abignumber(n) {
+    if (typeof n === "bigint") {
+      if (!isPosBig(n))
+        throw new RangeError("positive bigint expected, got " + n);
+    } else
+      anumber2(n);
+    return n;
+  }
+  function asafenumber(value, title2 = "") {
+    if (typeof value !== "number") {
+      const prefix = title2 && `"${title2}" `;
+      throw new TypeError(prefix + "expected number, got type=" + typeof value);
+    }
+    if (!Number.isSafeInteger(value)) {
+      const prefix = title2 && `"${title2}" `;
+      throw new RangeError(prefix + "expected safe integer, got " + value);
+    }
+  }
+  function hexToNumber(hex) {
+    if (typeof hex !== "string")
+      throw new TypeError("hex string expected, got " + typeof hex);
+    return hex === "" ? _0n : BigInt("0x" + hex);
+  }
+  function bytesToNumberBE(bytes) {
+    return hexToNumber(bytesToHex(bytes));
+  }
+  function bytesToNumberLE(bytes) {
+    return hexToNumber(bytesToHex(copyBytes(abytes(bytes)).reverse()));
+  }
+  function numberToBytesBE(n, len) {
+    anumber(len);
+    if (len === 0)
+      throw new Error("zero output length is invalid");
+    n = abignumber(n);
+    const expectedLen = len * 2;
+    const hex = n.toString(16);
+    if (hex.length > expectedLen)
+      throw new RangeError("number is too large");
+    return hexToBytes(hex.padStart(expectedLen, "0"));
+  }
+  function numberToBytesLE(n, len) {
+    return numberToBytesBE(n, len).reverse();
+  }
+  function copyBytes(bytes) {
+    return Uint8Array.from(abytes2(bytes));
+  }
+  function isPosBig(n) {
+    return typeof n === "bigint" && _0n <= n;
+  }
+  function inRange(n, min, max) {
+    return isPosBig(n) && isPosBig(min) && isPosBig(max) && min <= n && n < max;
+  }
+  function aInRange(title2, n, min, max) {
+    if (!inRange(n, min, max))
+      throw new RangeError("expected valid " + title2 + ": " + min + " <= n < " + max + ", got " + n);
+  }
+  function bitLen(n) {
+    if (n < _0n)
+      throw new Error("expected non-negative bigint, got " + n);
+    return n === _0n ? 0 : n.toString(2).length;
+  }
+  var bitMask = (n) => {
+    asafenumber(n, "n");
+    return (_1n << BigInt(n)) - _1n;
+  };
+  function validateObject(object, fields = {}, optFields = {}, title2 = "object") {
+    aobject2(object, title2);
+    aobject2(fields, "fields");
+    aobject2(optFields, "optFields");
+    function checkField(fieldName, expectedType, isOpt) {
+      const label = title2 === "object" ? `param "${String(fieldName)}"` : `"${title2}.${String(fieldName)}"`;
+      const val = object[fieldName];
+      if (!Object.hasOwn(object, fieldName) && (isOpt ? val !== void 0 : expectedType !== "function")) {
+        throw new TypeError(`${label} is invalid: expected own property`);
+      }
+      if (isOpt && val === void 0)
+        return;
+      const current = typeof val;
+      if (current !== expectedType || val === null)
+        throw new TypeError(`${label} is invalid: expected ${expectedType}, got ${current}`);
+    }
+    const iter = (f, isOpt) => Object.entries(f).forEach(([k, v]) => checkField(k, v, isOpt));
+    iter(fields, false);
+    iter(optFields, true);
+  }
+
+  // node_modules/@noble/curves/abstract/modular.js
+  var _0n2 = /* @__PURE__ */ BigInt(0);
+  var _1n2 = /* @__PURE__ */ BigInt(1);
+  var _2n = /* @__PURE__ */ BigInt(2);
+  var _3n = /* @__PURE__ */ BigInt(3);
+  var _4n = /* @__PURE__ */ BigInt(4);
+  var _5n = /* @__PURE__ */ BigInt(5);
+  var _7n = /* @__PURE__ */ BigInt(7);
+  var _8n = /* @__PURE__ */ BigInt(8);
+  var _9n = /* @__PURE__ */ BigInt(9);
+  var _15n = /* @__PURE__ */ BigInt(15);
+  var _16n = /* @__PURE__ */ BigInt(16);
+  var POW_WINDOWED_MIN = /* @__PURE__ */ BigInt("0x10000000000000000");
+  function mod(a, b) {
+    if (b <= _0n2)
+      throw new Error("mod: expected positive modulus, got " + b);
+    const result2 = a % b;
+    return result2 >= _0n2 ? result2 : b + result2;
+  }
+  function pow(num, power, modulo) {
+    if (modulo <= _1n2)
+      throw new Error("pow: expected modulus > 1, got " + modulo);
+    if (typeof power !== "bigint")
+      throw new TypeError("invalid exponent: expected bigint, got " + typeof power);
+    if (power < _0n2)
+      throw new Error("invalid exponent, negatives unsupported");
+    if (power === _0n2)
+      return _1n2;
+    if (power === _1n2)
+      return num;
+    let d = num % modulo;
+    if (d < _0n2)
+      d += modulo;
+    if (power < POW_WINDOWED_MIN) {
+      let p2 = _1n2;
+      while (power > _0n2) {
+        if (power & _1n2)
+          p2 = p2 * d % modulo;
+        d = d * d % modulo;
+        power >>= _1n2;
+      }
+      return p2;
+    }
+    const digits = [];
+    while (power > _0n2) {
+      digits.push(Number(power & _15n));
+      power >>= _4n;
+    }
+    const table = new Array(16);
+    table[0] = _1n2;
+    table[1] = d;
+    for (let i = 2; i < 16; i++)
+      table[i] = table[i - 1] * d % modulo;
+    let p = table[digits[digits.length - 1]];
+    for (let w = digits.length - 2; w >= 0; w--) {
+      p = p * p % modulo;
+      p = p * p % modulo;
+      p = p * p % modulo;
+      p = p * p % modulo;
+      const digit = digits[w];
+      if (digit !== 0)
+        p = p * table[digit] % modulo;
+    }
+    return p;
+  }
+  function pow2(x, power, modulo) {
+    if (modulo <= _1n2)
+      throw new Error("pow2: expected modulus > 1, got " + modulo);
+    if (power < _0n2)
+      throw new Error("pow2: expected non-negative exponent, got " + power);
+    let res = x;
+    while (power-- > _0n2) {
+      res *= res;
+      res %= modulo;
+    }
+    return res;
+  }
+  function invert(number, modulo) {
+    if (number === _0n2)
+      throw new Error("invert: expected non-zero number");
+    if (modulo <= _1n2)
+      throw new Error("invert: expected modulus > 1, got " + modulo);
+    let a = mod(number, modulo);
+    let b = modulo;
+    let x = _0n2, u = _1n2;
+    while (a !== _0n2) {
+      const q = b / a;
+      const r = b - a * q;
+      const m = x - u * q;
+      b = a, a = r, x = u, u = m;
+    }
+    const gcd = b;
+    if (gcd !== _1n2)
+      throw new Error("invert: does not exist");
+    return mod(x, modulo);
+  }
+  function assertIsSquare(Fp2, root, n) {
+    const F2 = Fp2;
+    if (!F2.eql(F2.sqr(root), n))
+      throw new Error("Cannot find square root");
+  }
+  function aoddModulus(order, fnName) {
+    if ((order & _1n2) === _0n2)
+      throw new Error(fnName + ": expected odd modulus, got " + order);
+  }
+  function sqrt3mod4(Fp2, n) {
+    const F2 = Fp2;
+    const p1div4 = (F2.ORDER + _1n2) / _4n;
+    const root = F2.pow(n, p1div4);
+    assertIsSquare(F2, root, n);
+    return root;
+  }
+  function sqrt5mod8(Fp2, n) {
+    const F2 = Fp2;
+    const p5div8 = (F2.ORDER - _5n) / _8n;
+    const n2 = F2.mul(n, _2n);
+    const v = F2.pow(n2, p5div8);
+    const nv = F2.mul(n, v);
+    const i = F2.mul(F2.mul(nv, _2n), v);
+    const root = F2.mul(nv, F2.sub(i, F2.ONE));
+    assertIsSquare(F2, root, n);
+    return root;
+  }
+  function sqrt9mod16(P) {
+    const Fp_ = Field(P);
+    const tn = tonelliShanks(P);
+    const c1 = tn(Fp_, Fp_.neg(Fp_.ONE));
+    const c2 = tn(Fp_, c1);
+    const c3 = tn(Fp_, Fp_.neg(c1));
+    const c4 = (P + _7n) / _16n;
+    return ((Fp2, n) => {
+      const F2 = Fp2;
+      let tv1 = F2.pow(n, c4);
+      let tv2 = F2.mul(tv1, c1);
+      const tv3 = F2.mul(tv1, c2);
+      const tv4 = F2.mul(tv1, c3);
+      const e1 = F2.eql(F2.sqr(tv2), n);
+      const e2 = F2.eql(F2.sqr(tv3), n);
+      tv1 = F2.cmov(tv1, tv2, e1);
+      tv2 = F2.cmov(tv4, tv3, e2);
+      const e3 = F2.eql(F2.sqr(tv2), n);
+      const root = F2.cmov(tv1, tv2, e3);
+      assertIsSquare(F2, root, n);
+      return root;
+    });
+  }
+  function tonelliShanks(P) {
+    if (P < _3n)
+      throw new Error("sqrt is not defined for small field");
+    aoddModulus(P, "tonelliShanks");
+    let Q2 = P - _1n2;
+    let S = 0;
+    while (Q2 % _2n === _0n2) {
+      Q2 /= _2n;
+      S++;
+    }
+    let Z = _2n;
+    const _Fp = Field(P);
+    while (FpLegendre(_Fp, Z) === 1) {
+      if (Z++ > 1e3)
+        throw new Error("Cannot find square root: probably non-prime P");
+    }
+    if (S === 1)
+      return sqrt3mod4;
+    let cc = _Fp.pow(Z, Q2);
+    const Q1div2 = (Q2 + _1n2) / _2n;
+    return function tonelliSlow(Fp2, n) {
+      const F2 = Fp2;
+      if (F2.is0(n))
+        return n;
+      if (FpLegendre(F2, n) !== 1)
+        throw new Error("Cannot find square root");
+      let M = S;
+      let c = F2.mul(F2.ONE, cc);
+      let t = F2.pow(n, Q2);
+      let R = F2.pow(n, Q1div2);
+      while (!F2.eql(t, F2.ONE)) {
+        if (F2.is0(t))
+          throw new Error("Cannot find square root: probably non-prime P");
+        let i = 1;
+        let t_tmp = F2.sqr(t);
+        while (!F2.eql(t_tmp, F2.ONE)) {
+          i++;
+          t_tmp = F2.sqr(t_tmp);
+          if (i === M)
+            throw new Error("Cannot find square root");
+        }
+        const exponent = _1n2 << BigInt(M - i - 1);
+        const b = F2.pow(c, exponent);
+        M = i;
+        c = F2.sqr(b);
+        t = F2.mul(t, c);
+        R = F2.mul(R, b);
+      }
+      return R;
+    };
+  }
+  function FpSqrt(P) {
+    aoddModulus(P, "Fp.sqrt");
+    if (P % _4n === _3n)
+      return sqrt3mod4;
+    if (P % _8n === _5n)
+      return sqrt5mod8;
+    if (P % _16n === _9n)
+      return sqrt9mod16(P);
+    return tonelliShanks(P);
+  }
+  var isNegativeLE = (num, modulo) => (mod(num, modulo) & _1n2) === _1n2;
+  var FIELD_FIELDS = [
+    "create",
+    "isValid",
+    "is0",
+    "neg",
+    "inv",
+    "sqrt",
+    "sqr",
+    "eql",
+    "add",
+    "sub",
+    "mul",
+    "pow",
+    "div",
+    "addN",
+    "subN",
+    "mulN",
+    "sqrN"
+  ];
+  function validateField(field) {
+    aobject2(field, "field");
+    if (typeof field.ORDER !== "bigint")
+      throw new TypeError('param "ORDER" is invalid: expected bigint, got ' + typeof field.ORDER);
+    asafenumber(field.BYTES, "BYTES");
+    asafenumber(field.BITS, "BITS");
+    for (const name of FIELD_FIELDS)
+      afunction(field[name], "field." + name);
+    if (field.BYTES < 1 || field.BITS < 1)
+      throw new Error("invalid field: expected BYTES/BITS > 0");
+    if (field.ORDER <= _1n2)
+      throw new Error("invalid field: expected ORDER > 1, got " + field.ORDER);
+    return field;
+  }
+  function FpInvertBatch(Fp2, nums, passZero = false) {
+    validateField(Fp2);
+    aarray(nums, "nums");
+    abool2(passZero, "passZero");
+    const F2 = Fp2;
+    const inverted = new Array(nums.length).fill(passZero ? F2.ZERO : void 0);
+    const multipliedAcc = nums.reduce((acc, num, i) => {
+      if (F2.is0(num))
+        return acc;
+      inverted[i] = acc;
+      return F2.mul(acc, num);
+    }, F2.ONE);
+    const invertedAcc = F2.inv(multipliedAcc);
+    nums.reduceRight((acc, num, i) => {
+      if (F2.is0(num))
+        return acc;
+      inverted[i] = F2.mul(acc, inverted[i]);
+      return F2.mul(acc, num);
+    }, invertedAcc);
+    return inverted;
+  }
+  function FpLegendre(Fp2, n) {
+    validateField(Fp2);
+    const F2 = Fp2;
+    aoddModulus(F2.ORDER, "FpLegendre");
+    const p1mod2 = (F2.ORDER - _1n2) / _2n;
+    const powered = F2.pow(n, p1mod2);
+    const yes = F2.eql(powered, F2.ONE);
+    const zero = F2.eql(powered, F2.ZERO);
+    const no = F2.eql(powered, F2.neg(F2.ONE));
+    if (!yes && !zero && !no)
+      throw new Error("invalid Legendre symbol result");
+    return yes ? 1 : zero ? 0 : -1;
+  }
+  function nLength(n, nBitLength) {
+    if (nBitLength !== void 0)
+      anumber2(nBitLength);
+    if (n <= _0n2)
+      throw new Error("invalid n length: expected positive n, got " + n);
+    if (nBitLength !== void 0 && nBitLength < 1)
+      throw new Error("invalid n length: expected positive bit length, got " + nBitLength);
+    const bits = bitLen(n);
+    if (nBitLength !== void 0 && nBitLength < bits)
+      throw new Error(`invalid n length: expected nBitLength (${nBitLength}) >= bitLen(n) (${bits})`);
+    const _nBitLength = nBitLength !== void 0 ? nBitLength : bits;
+    const nByteLength = Math.ceil(_nBitLength / 8);
+    return { nBitLength: _nBitLength, nByteLength };
+  }
+  var FIELD_SQRT = /* @__PURE__ */ new WeakMap();
+  var _Field = class {
+    ORDER;
+    BITS;
+    BYTES;
+    isLE;
+    ZERO = _0n2;
+    ONE = _1n2;
+    _lengths;
+    _mod;
+    constructor(ORDER, opts = {}) {
+      if (ORDER <= _1n2)
+        throw new Error("invalid field: expected ORDER > 1, got " + ORDER);
+      let _nbitLength = void 0;
+      this.isLE = false;
+      if (opts != null && typeof opts === "object") {
+        if (typeof opts.BITS === "number")
+          _nbitLength = opts.BITS;
+        if (typeof opts.sqrt === "function")
+          Object.defineProperty(this, "sqrt", { value: opts.sqrt, enumerable: true });
+        if (typeof opts.isLE === "boolean")
+          this.isLE = opts.isLE;
+        if (opts.allowedLengths)
+          this._lengths = Object.freeze(opts.allowedLengths.slice());
+        if (typeof opts.modFromBytes === "boolean")
+          this._mod = opts.modFromBytes;
+      }
+      const { nBitLength, nByteLength } = nLength(ORDER, _nbitLength);
+      if (nByteLength > 2048)
+        throw new Error("invalid field: expected ORDER of <= 2048 bytes");
+      this.ORDER = ORDER;
+      this.BITS = nBitLength;
+      this.BYTES = nByteLength;
+      Object.freeze(this);
+    }
+    create(num) {
+      return mod(num, this.ORDER);
+    }
+    isValid(num) {
+      if (typeof num !== "bigint")
+        throw new TypeError("invalid field element: expected bigint, got " + typeof num);
+      return _0n2 <= num && num < this.ORDER;
+    }
+    is0(num) {
+      return num === _0n2;
+    }
+    // is valid and invertible
+    isValidNot0(num) {
+      return !this.is0(num) && this.isValid(num);
+    }
+    isOdd(num) {
+      return (num & _1n2) === _1n2;
+    }
+    neg(num) {
+      return mod(-num, this.ORDER);
+    }
+    eql(lhs, rhs) {
+      return lhs === rhs;
+    }
+    sqr(num) {
+      return mod(num * num, this.ORDER);
+    }
+    add(lhs, rhs) {
+      return mod(lhs + rhs, this.ORDER);
+    }
+    sub(lhs, rhs) {
+      return mod(lhs - rhs, this.ORDER);
+    }
+    mul(lhs, rhs) {
+      return mod(lhs * rhs, this.ORDER);
+    }
+    pow(num, power) {
+      return pow(num, power, this.ORDER);
+    }
+    div(lhs, rhs) {
+      return mod(lhs * invert(rhs, this.ORDER), this.ORDER);
+    }
+    // Same as above, but doesn't normalize
+    sqrN(num) {
+      return num * num;
+    }
+    addN(lhs, rhs) {
+      return lhs + rhs;
+    }
+    subN(lhs, rhs) {
+      return lhs - rhs;
+    }
+    mulN(lhs, rhs) {
+      return lhs * rhs;
+    }
+    inv(num) {
+      return invert(num, this.ORDER);
+    }
+    sqrt(num) {
+      let sqrt = FIELD_SQRT.get(this);
+      if (!sqrt)
+        FIELD_SQRT.set(this, sqrt = FpSqrt(this.ORDER));
+      return sqrt(this, num);
+    }
+    toBytes(num) {
+      return this.isLE ? numberToBytesLE(num, this.BYTES) : numberToBytesBE(num, this.BYTES);
+    }
+    fromBytes(bytes, skipValidation = false) {
+      abytes2(bytes);
+      const { _lengths: allowedLengths, BYTES, isLE: isLE2, ORDER, _mod: modFromBytes } = this;
+      if (allowedLengths) {
+        if (bytes.length < 1 || !allowedLengths.includes(bytes.length) || bytes.length > BYTES) {
+          throw new Error("Field.fromBytes: expected " + allowedLengths + " bytes, got " + bytes.length);
+        }
+        const padded = new Uint8Array(BYTES);
+        padded.set(bytes, isLE2 ? 0 : padded.length - bytes.length);
+        bytes = padded;
+      }
+      if (bytes.length !== BYTES)
+        throw new Error("Field.fromBytes: expected " + BYTES + " bytes, got " + bytes.length);
+      let scalar = isLE2 ? bytesToNumberLE(bytes) : bytesToNumberBE(bytes);
+      if (modFromBytes)
+        scalar = mod(scalar, ORDER);
+      if (!skipValidation) {
+        if (!this.isValid(scalar))
+          throw new Error("invalid field element: outside of range 0..ORDER");
+      }
+      return scalar;
+    }
+    // TODO: we don't need it here, move out to separate fn
+    invertBatch(lst) {
+      return FpInvertBatch(this, lst, true);
+    }
+    // We can't move this out because Fp6, Fp12 implement it
+    // and it's unclear what to return in there.
+    cmov(a, b, condition) {
+      abool2(condition, "condition");
+      return condition ? b : a;
+    }
+  };
+  function Field(ORDER, opts = {}) {
+    Object.freeze(_Field.prototype);
+    return new _Field(ORDER, opts);
+  }
+
+  // node_modules/@noble/curves/abstract/curve.js
+  var _0n3 = /* @__PURE__ */ BigInt(0);
+  var _1n3 = /* @__PURE__ */ BigInt(1);
+  var _4n2 = /* @__PURE__ */ BigInt(4);
+  var BLIND_BYTES = 16;
+  var BLIND_BITS = 128;
+  var FW_WINDOW = 5;
+  var TABLE_BYTES_MAX = /* @__PURE__ */ (() => 2 ** 31)();
+  function validatePointCons(Point) {
+    const pc = Point;
+    if (typeof pc !== "function")
+      throw new TypeError('"Point" expected constructor, got type=' + typeof Point);
+    afunction(pc.fromAffine, "Point.fromAffine");
+    afunction(pc.fromBytes, "Point.fromBytes");
+    afunction(pc.fromHex, "Point.fromHex");
+    aobject2(pc.BASE, "Point.BASE");
+    aobject2(pc.ZERO, "Point.ZERO");
+    validateField(pc.Fp);
+    validateField(pc.Fn);
+  }
+  function normalizeZ(c, points) {
+    validatePointCons(c);
+    validateMSMPoints(points, c);
+    const invertedZs = FpInvertBatch(c.Fp, points.map((p) => p.Z));
+    return points.map((p, i) => c.fromAffine(p.toAffine(invertedZs[i])));
+  }
+  function validateW(W, bits, min = 1) {
+    if (!Number.isSafeInteger(W) || W < min || W > bits)
+      throw new Error("invalid window size, expected [" + min + ".." + bits + "], got W=" + W);
+  }
+  function validateTableBytes(numPoints, fpBytes) {
+    const bytes = numPoints * (4 * fpBytes + 128);
+    if (bytes > TABLE_BYTES_MAX)
+      throw new Error("invalid window size: table would need ~" + Math.ceil(bytes / 2 ** 20) + " MiB, max " + TABLE_BYTES_MAX / 2 ** 20 + " MiB");
+  }
+  function probeRandomBytes(randomBytes4, length) {
+    if (randomBytes4 === void 0)
+      return void 0;
+    afunction(randomBytes4, "randomBytes");
+    try {
+      const probe = randomBytes4(length);
+      if (!isBytes2(probe) || probe.length !== length)
+        return void 0;
+    } catch {
+      return void 0;
+    }
+    return randomBytes4;
+  }
+  function validateMSMPoints(points, c) {
+    aarray(points, "points");
+    points.forEach((p, i) => {
+      if (!(p instanceof c))
+        throw new Error("invalid point at index " + i);
+    });
+  }
+  function validateMSMScalars(scalars, field, maxScalar) {
+    if (!Array.isArray(scalars))
+      throw new Error("array of scalars expected");
+    scalars.forEach((s, i) => {
+      const ok = maxScalar === void 0 ? field.isValid(s) : isPosBig(s) && s < maxScalar;
+      if (!ok)
+        throw new Error("invalid scalar at index " + i);
+    });
+  }
+  var pointWindowSizes = /* @__PURE__ */ new WeakMap();
+  function getWindowSize(P) {
+    return pointWindowSizes.get(P) || 1;
+  }
+  function oddMultiples(p, size) {
+    const dbl = p.double();
+    const t = [p];
+    for (let j = 1; j < size; j++)
+      t.push(t[j - 1].add(dbl));
+    return t;
+  }
+  function wnafDigits(n, W) {
+    const size = 2 ** W;
+    const half = size / 2;
+    const mask = BigInt(size - 1);
+    const d = [];
+    while (n > _0n3) {
+      let w = 0;
+      if (n & _1n3) {
+        w = Number(n & mask);
+        if (w >= half)
+          w -= size;
+        n -= BigInt(w);
+      }
+      d.push(w);
+      n >>= _1n3;
+    }
+    return d;
+  }
+  function signedWindowDigits(n, W, windows) {
+    const size = 2 ** W;
+    const half = size / 2;
+    const mask = BigInt(size - 1);
+    const shiftBy = BigInt(W);
+    const d = [];
+    for (let w = 0; w < windows; w++) {
+      let v = Number(n & mask);
+      n >>= shiftBy;
+      if (v > half) {
+        v -= size;
+        n += _1n3;
+      }
+      d.push(v);
+    }
+    if (n !== _0n3)
+      throw new Error("invalid wnaf");
+    return d;
+  }
+  function wnafWalk(zero, tables, digits) {
+    let max = 0;
+    for (const d of digits)
+      max = Math.max(max, d.length);
+    let acc = zero;
+    for (let bit = max - 1; bit >= 0; bit--) {
+      if (bit !== max - 1)
+        acc = acc.double();
+      for (let i = 0; i < digits.length; i++) {
+        const w = digits[i][bit];
+        if (w) {
+          const item = tables[i][Math.abs(w) - 1 >> 1];
+          acc = acc.add(w < 0 ? item.negate() : item);
+        }
+      }
+    }
+    return acc;
+  }
+  var ScalarMultiplier = class {
+    Point;
+    BASE;
+    ZERO;
+    randomBytes;
+    wnafPrecomputes = /* @__PURE__ */ new WeakMap();
+    baseCanBeBlinded;
+    bits;
+    // Parametrized with a given Point class (not individual point)
+    constructor(Point, randomBytes4) {
+      validatePointCons(Point);
+      this.randomBytes = probeRandomBytes(randomBytes4, BLIND_BYTES);
+      this.Point = Point;
+      this.BASE = Point.BASE;
+      this.ZERO = Point.ZERO;
+      this.bits = Point.Fn.BITS;
+    }
+    /**
+     * Creates a signed fixed-window wNAF precomputation table: for every window w, the
+     * multiples `[1..2^(W−1)]⋅2^(w⋅W)⋅P`, flattened. All doublings are baked into the table,
+     * so cached multiplication is additions-only. `windows = ceil(bits/W) + 1`: the extra
+     * window absorbs the final carry of signed-digit recoding.
+     * For a 256-bit curve and W=6, the table is 44⋅32 = 1408 points.
+     * @param point - Point instance
+     * @param W - window size
+     * @param bits - scalar bitlength the table must cover
+     */
+    buildWnafTable(point, W, bits) {
+      const windows = Math.ceil(bits / W) + 1;
+      const half = 2 ** (W - 1);
+      const comp = [];
+      let base = point;
+      for (let w = 0; w < windows; w++) {
+        let acc = base;
+        for (let i = 0; i < half; i++) {
+          comp.push(acc);
+          acc = acc.add(base);
+        }
+        base = comp[comp.length - 1].double();
+      }
+      return { W, bits, windows, comp };
+    }
+    /**
+     * Implements ec multiplication using precomputed signed fixed-window wNAF tables.
+     * Constant-time: fixed window count with one table addition per window — zero digits feed
+     * the fake accumulator — and no doublings; the lookup scans the whole window slice.
+     * Scalar bounds are validated by the public entry points ({@link ScalarMultiplier.mulCT},
+     * {@link ScalarMultiplier.mulCTBlinded}, {@link ScalarMultiplier.mulUnsafe});
+     * signedWindowDigits throws if `n` exceeds the table.
+     * @returns real and fake (for const-time) points
+     */
+    wnafCachedCT(precomputes, n) {
+      const { W, windows, comp } = precomputes;
+      const half = 2 ** (W - 1);
+      const digits = signedWindowDigits(n, W, windows);
+      let p = this.ZERO;
+      let f = this.BASE;
+      for (let w = 0; w < windows; w++) {
+        const digit = digits[w];
+        const start = w * half;
+        const idx = Math.abs(digit) - 1;
+        let sel = comp[start];
+        for (let i = 1; i < half; i++)
+          sel = i === idx ? comp[start + i] : sel;
+        const neg = sel.negate();
+        if (digit === 0)
+          f = f.add(comp[start]);
+        else
+          p = p.add(digit < 0 ? neg : sel);
+      }
+      return { p, f };
+    }
+    // Cache key is point identity plus (W, bits); at most two entries exist per point (public-width
+    // `Fn.BITS` and blinded `Fn.BITS + BLIND_BITS`). Callers must not reuse the same point with
+    // incompatible `transform(...)` layouts and expect a separate cache entry.
+    getWnafPrecomputes(W, point, bits, transform) {
+      let entries = this.wnafPrecomputes.get(point);
+      let comp = entries?.find((entry) => entry.W === W && entry.bits === bits);
+      if (!comp) {
+        comp = this.buildWnafTable(point, W, bits);
+        if (typeof transform === "function")
+          comp = { ...comp, comp: transform(comp.comp) };
+        if (!entries) {
+          entries = [];
+          this.wnafPrecomputes.set(point, entries);
+        }
+        entries.push(comp);
+      }
+      return comp;
+    }
+    assertPoint(point) {
+      if (!(point instanceof this.Point))
+        throw new TypeError('"point" expected Point instance, got type=' + typeof point);
+    }
+    // Shared prologue of the constant-time entry points. Rejects scalar 0: in key/signature-style
+    // callers a zero scalar means broken upstream plumbing, and concrete Points already reject it.
+    // Uses inRange instead of Fn.isValidNot0: validateField() only certifies the arithmetic subset.
+    validateMulInput(point, scalar) {
+      this.assertPoint(point);
+      if (!inRange(scalar, _1n3, this.Point.Fn.ORDER))
+        throw new Error("invalid scalar");
+    }
+    // Constant-time dispatch shared by mulCT / mulCTBlinded. Un-precomputed points (W===1, e.g.
+    // ECDH peer keys) skip building a throwaway cached table in favor of a small fixed-window
+    // multiply. `n` must be < 2^bits.
+    runCT(point, n, bits, transform) {
+      const W = getWindowSize(point);
+      if (W === 1)
+        return this.fixedWindowCT(point, n, bits);
+      return this.wnafCachedCT(this.getWnafPrecomputes(W, point, bits, transform), n);
+    }
+    mulCT(point, scalar, transform) {
+      this.validateMulInput(point, scalar);
+      return this.runCT(point, scalar, this.bits, transform);
+    }
+    mulCTBlinded(point, scalar, transform) {
+      this.validateMulInput(point, scalar);
+      if (this.randomBytes === void 0)
+        throw new Error("randomBytes is required for scalar blinding");
+      const bits = this.Point.Fn.BITS + BLIND_BITS;
+      const blind = this.randomBytes(BLIND_BYTES);
+      if (!isBytes2(blind) || blind.length !== BLIND_BYTES)
+        throw new Error("randomBytes returned invalid byte array");
+      blind[0] = blind[0] & 63 | 128;
+      const n = scalar + bytesToNumberBE(blind) * this.Point.Fn.ORDER;
+      return this.runCT(point, n, bits, transform);
+    }
+    /**
+     * Constant-time multiplication `n*point` for an un-precomputed point, via a small fixed window.
+     * A cached wNAF table only pays off when reused; a flat 2^FW_WINDOW table (`size-1` adds) is
+     * far cheaper to build for a single use. The point-operation sequence is independent of `n`:
+     * build the table, then per window exactly FW_WINDOW doublings, a data-oblivious scan over
+     * every table entry, and one addition (adds the identity when the window digit is 0 — never
+     * skipped).
+     *
+     * `n` must be `< 2^bits`. Assumes complete addition (adding the identity costs the same as any
+     * add), which holds for the Weierstrass/Edwards point types used here. The table is left in
+     * projective form (no normalizeZ): normalizing this small a table costs more than the
+     * mixed-add savings it would buy for a single multiply.
+     * @returns real point `p`; `f` duplicates it only to match {@link wnafCachedCT}'s return shape
+     * (this path needs no fake accumulator — its op-count is already scalar-independent).
+     */
+    fixedWindowCT(point, n, bits) {
+      const W = FW_WINDOW;
+      const size = 1 << W;
+      const mask = bitMask(W);
+      const table = new Array(size);
+      table[0] = this.ZERO;
+      for (let i = 1; i < size; i++)
+        table[i] = table[i - 1].add(point);
+      const windows = Math.ceil(bits / W);
+      let acc = this.ZERO;
+      for (let window2 = windows - 1; window2 >= 0; window2--) {
+        if (window2 !== windows - 1)
+          for (let d = 0; d < W; d++)
+            acc = acc.double();
+        const digit = Number(n >> BigInt(window2 * W) & mask);
+        let sel = table[0];
+        for (let i = 1; i < size; i++)
+          sel = i === digit ? table[i] : sel;
+        acc = acc.add(sel);
+      }
+      return { p: acc, f: acc };
+    }
+    shouldBlind(point, cofactor) {
+      if (this.randomBytes === void 0)
+        return false;
+      if (cofactor === _1n3)
+        return true;
+      if (point !== this.BASE)
+        return false;
+      if (this.baseCanBeBlinded === void 0)
+        this.baseCanBeBlinded = this.mulUnsafe(this.BASE, this.Point.Fn.ORDER).is0();
+      return this.baseCanBeBlinded;
+    }
+    mulSecret(point, scalar, cofactor, transform) {
+      return this.shouldBlind(point, cofactor) ? this.mulCTBlinded(point, scalar, transform) : this.mulCT(point, scalar, transform);
+    }
+    mulUnsafe(point, scalar, transform) {
+      this.assertPoint(point);
+      if (!isPosBig(scalar))
+        throw new Error("invalid scalar");
+      const W = getWindowSize(point);
+      if (W === 1 || scalar >= this.Point.Fn.ORDER)
+        return mulAddUnsafe(this.Point, [point], [scalar], true);
+      const precomputes = this.getWnafPrecomputes(W, point, this.bits, transform);
+      return this.wnafCachedCT(precomputes, scalar).p;
+    }
+    // Remembers the window size used for precomputed wNAF multiplication of the given point
+    // and drops any previously built tables. Usually only the base point is precomputed.
+    // W=1 resets the point to the un-precomputed (table-less) paths.
+    // W is additionally capped so tables stay under ~2 GiB ({@link TABLE_BYTES_MAX}).
+    setWindowSize(point, W) {
+      this.assertPoint(point);
+      validateW(W, this.bits);
+      const windows = Math.ceil((this.bits + BLIND_BITS) / W) + 1;
+      validateTableBytes(windows * 2 ** (W - 1), this.Point.Fp.BYTES);
+      pointWindowSizes.set(point, W);
+      this.wnafPrecomputes.delete(point);
+    }
+    // True when a window size is set: tables themselves are built lazily on first multiply.
+    hasWindowSize(point) {
+      return getWindowSize(point) !== 1;
+    }
+  };
+  function mulAddUnsafe(c, points, scalars, allowOversized = false) {
+    validatePointCons(c);
+    validateMSMPoints(points, c);
+    abool2(allowOversized, "allowOversized");
+    validateMSMScalars(scalars, c.Fn, allowOversized ? c.Fn.ORDER ** _4n2 : void 0);
+    if (points.length !== scalars.length)
+      throw new Error("arrays of points and scalars must have equal length");
+    const tables = points.map((p) => oddMultiples(p, 4));
+    const digits = scalars.map((n) => wnafDigits(n, 4));
+    return wnafWalk(c.ZERO, tables, digits);
+  }
+  function createField(order, field, isLE2) {
+    if (field) {
+      if (field.ORDER !== order)
+        throw new Error("Field.ORDER must match order: Fp == p, Fn == n");
+      validateField(field);
+      return field;
+    } else {
+      return Field(order, { isLE: isLE2 });
+    }
+  }
+  function createCurveFields(type, CURVE, curveOpts = {}, FpFnLE) {
+    if (type !== "weierstrass" && type !== "edwards")
+      throw new Error('expected curve type "weierstrass" or "edwards"');
+    if (FpFnLE === void 0)
+      FpFnLE = type === "edwards";
+    if (!CURVE || typeof CURVE !== "object")
+      throw new Error(`expected valid ${type} CURVE object`);
+    validateObject(curveOpts);
+    for (const p of ["p", "n", "h"]) {
+      const val = CURVE[p];
+      if (!(isPosBig(val) && val !== _0n3))
+        throw new Error(`CURVE.${p} must be positive bigint`);
+    }
+    const Fp2 = createField(CURVE.p, curveOpts.Fp, FpFnLE);
+    const Fn = createField(CURVE.n, curveOpts.Fn, FpFnLE);
+    const _b = type === "weierstrass" ? "b" : "d";
+    const params = ["Gx", "Gy", "a", _b];
+    for (const p of params) {
+      if (!Fp2.isValid(CURVE[p]))
+        throw new Error(`CURVE.${p} must be valid field element of CURVE.Fp`);
+    }
+    CURVE = Object.freeze(Object.assign({}, CURVE));
+    return { CURVE, Fp: Fp2, Fn };
+  }
+  function createKeygen(randomSecretKey, getPublicKey) {
+    return function keygen(seed) {
+      const secretKey = randomSecretKey(seed);
+      return { secretKey, publicKey: getPublicKey(secretKey) };
+    };
+  }
+
+  // node_modules/@noble/curves/abstract/edwards.js
+  var _0n4 = /* @__PURE__ */ BigInt(0);
+  var _1n4 = /* @__PURE__ */ BigInt(1);
+  var _2n2 = /* @__PURE__ */ BigInt(2);
+  var _4n3 = /* @__PURE__ */ BigInt(4);
+  var _8n2 = /* @__PURE__ */ BigInt(8);
+  function isEdValidXY(Fp2, CURVE, x, y) {
+    const x2 = Fp2.sqr(x);
+    const y2 = Fp2.sqr(y);
+    const left = Fp2.add(Fp2.mul(CURVE.a, x2), y2);
+    const right = Fp2.add(Fp2.ONE, Fp2.mul(CURVE.d, Fp2.mul(x2, y2)));
+    return Fp2.eql(left, right);
+  }
+  function edwards(params, extraOpts = {}) {
+    validateObject(extraOpts, {}, {}, "extraOpts");
+    const opts = extraOpts;
+    const validated = createCurveFields("edwards", params, opts, opts.FpFnLE);
+    const { Fp: Fp2, Fn } = validated;
+    let CURVE = validated.CURVE;
+    const { h: cofactor } = CURVE;
+    if (FpLegendre(Fp2, CURVE.a) !== 1)
+      throw new Error("edwards: CURVE.a must be a square in Fp for complete addition formulas");
+    if (FpLegendre(Fp2, CURVE.d) !== -1)
+      throw new Error("edwards: CURVE.d must be a non-square in Fp for complete addition formulas");
+    validateObject(opts, {}, { uvRatio: "function", randomBytes: "function" });
+    const randomBytes4 = opts.randomBytes === void 0 ? randomBytes2 : opts.randomBytes;
+    const MASK = _2n2 << BigInt(Fp2.BYTES * 8) - _1n4;
+    function isOdd(n) {
+      if (!Fp2.isOdd)
+        throw new Error("Field does not have .isOdd()");
+      return Fp2.isOdd(n);
+    }
+    const uvRatio2 = opts.uvRatio === void 0 ? (u, v) => {
+      try {
+        return { isValid: true, value: Fp2.sqrt(Fp2.div(u, v)) };
+      } catch (e) {
+        return { isValid: false, value: _0n4 };
+      }
+    } : opts.uvRatio;
+    if (!isEdValidXY(Fp2, CURVE, CURVE.Gx, CURVE.Gy))
+      throw new Error("bad curve params: generator point");
+    const mulA = Fp2.eql(CURVE.a, Fp2.neg(Fp2.ONE)) ? (x) => Fp2.neg(x) : Fp2.eql(CURVE.a, Fp2.ONE) ? (x) => x : (x) => Fp2.mul(CURVE.a, x);
+    function acoord(title2, n, banZero = false) {
+      const min = banZero ? _1n4 : _0n4;
+      aInRange("coordinate " + title2, n, min, MASK);
+      return n;
+    }
+    function aedpoint(other) {
+      if (!(other instanceof Point))
+        throw new Error("EdwardsPoint expected");
+    }
+    class Point {
+      static BASE = new Point(CURVE.Gx, CURVE.Gy, Fp2.ONE, Fp2.mul(CURVE.Gx, CURVE.Gy));
+      static ZERO = new Point(Fp2.ZERO, Fp2.ONE, Fp2.ONE, Fp2.ZERO);
+      static Fp = Fp2;
+      static Fn = Fn;
+      X;
+      Y;
+      Z;
+      T;
+      constructor(X, Y, Z, T) {
+        this.X = acoord("x", X);
+        this.Y = acoord("y", Y);
+        this.Z = acoord("z", Z, true);
+        this.T = acoord("t", T);
+        Object.freeze(this);
+      }
+      static CURVE() {
+        return CURVE;
+      }
+      /**
+       * Create one extended Edwards point from affine coordinates.
+       * Does NOT validate that the point is on-curve or torsion-free.
+       * Use `.assertValidity()` on adversarial inputs.
+       */
+      static fromAffine(p) {
+        if (p instanceof Point)
+          throw new Error("extended point not allowed");
+        const { x, y } = p || {};
+        acoord("x", x);
+        acoord("y", y);
+        return new Point(x, y, Fp2.ONE, Fp2.mul(x, y));
+      }
+      // Uses algo from RFC8032 5.1.3.
+      static fromBytes(bytes, zip215 = false) {
+        const len = Fp2.BYTES;
+        const { a, d } = CURVE;
+        bytes = copyBytes(abytes2(bytes, len, "point"));
+        abool2(zip215, "zip215");
+        const normed = copyBytes(bytes);
+        const lastByte = bytes[len - 1];
+        normed[len - 1] = lastByte & ~128;
+        const y = bytesToNumberLE(normed);
+        const max = zip215 ? MASK : Fp2.ORDER;
+        aInRange("point.y", y, _0n4, max);
+        const y2 = Fp2.sqr(y);
+        const u = Fp2.sub(y2, Fp2.ONE);
+        const v = Fp2.sub(Fp2.mulN(d, y2), a);
+        let { isValid, value: x } = uvRatio2(u, v);
+        if (!isValid)
+          throw new Error("bad point: invalid y coordinate");
+        const isXOdd = isOdd(x);
+        const isLastByteOdd = (lastByte & 128) !== 0;
+        if (!zip215 && Fp2.is0(x) && isLastByteOdd)
+          throw new Error("bad point: x=0 and x_0=1");
+        if (isLastByteOdd !== isXOdd)
+          x = Fp2.neg(x);
+        return Point.fromAffine({ x, y });
+      }
+      static fromHex(hex, zip215 = false) {
+        return Point.fromBytes(hexToBytes2(hex), zip215);
+      }
+      get x() {
+        return this.toAffine().x;
+      }
+      get y() {
+        return this.toAffine().y;
+      }
+      precompute(windowSize = 6, isLazy = true) {
+        wnaf.setWindowSize(this, windowSize);
+        if (!isLazy)
+          this.multiply(_2n2);
+        return this;
+      }
+      // Useful in fromAffine() - not for fromBytes(), which always created valid points.
+      assertValidity() {
+        const p = this;
+        const { a, d } = CURVE;
+        if (p.is0())
+          throw new Error("bad point: ZERO");
+        const { X, Y, Z, T } = p;
+        const X2 = Fp2.sqr(X);
+        const Y2 = Fp2.sqr(Y);
+        const Z2 = Fp2.sqr(Z);
+        const Z4 = Fp2.sqr(Z2);
+        const aX2 = Fp2.mul(X2, a);
+        const left = Fp2.mul(Fp2.add(aX2, Y2), Z2);
+        const right = Fp2.add(Z4, Fp2.mul(d, Fp2.mul(X2, Y2)));
+        if (!Fp2.eql(left, right))
+          throw new Error("bad point: equation left != right (1)");
+        const XY = Fp2.mul(X, Y);
+        const ZT = Fp2.mul(Z, T);
+        if (!Fp2.eql(XY, ZT))
+          throw new Error("bad point: equation left != right (2)");
+      }
+      // Compare one point to another.
+      equals(other) {
+        aedpoint(other);
+        const { X: X1, Y: Y1, Z: Z1 } = this;
+        const { X: X2, Y: Y2, Z: Z2 } = other;
+        const X1Z2 = Fp2.mul(X1, Z2);
+        const X2Z1 = Fp2.mul(X2, Z1);
+        const Y1Z2 = Fp2.mul(Y1, Z2);
+        const Y2Z1 = Fp2.mul(Y2, Z1);
+        return Fp2.eql(X1Z2, X2Z1) && Fp2.eql(Y1Z2, Y2Z1);
+      }
+      is0() {
+        return this.equals(Point.ZERO);
+      }
+      negate() {
+        return new Point(Fp2.neg(this.X), this.Y, this.Z, Fp2.neg(this.T));
+      }
+      // Fast algo for doubling Extended Point.
+      // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#doubling-dbl-2008-hwcd
+      // Cost: 4M + 4S + 1*a + 6add + 1*2.
+      double() {
+        const { X: X1, Y: Y1, Z: Z1 } = this;
+        const A = Fp2.sqr(X1);
+        const B2 = Fp2.sqr(Y1);
+        const C = Fp2.mul(Fp2.sqr(Z1), _2n2);
+        const D2 = mulA(A);
+        const x1y1 = Fp2.addN(X1, Y1);
+        const E = Fp2.sub(Fp2.subN(Fp2.sqr(x1y1), A), B2);
+        const G = Fp2.addN(D2, B2);
+        const F2 = Fp2.subN(G, C);
+        const H = Fp2.subN(D2, B2);
+        const X3 = Fp2.mul(E, F2);
+        const Y3 = Fp2.mul(G, H);
+        const T3 = Fp2.mul(E, H);
+        const Z3 = Fp2.mul(F2, G);
+        return new Point(X3, Y3, Z3, T3);
+      }
+      // Fast algo for adding 2 Extended Points.
+      // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#addition-add-2008-hwcd
+      // Cost: 9M + 1*a + 1*d + 7add.
+      add(other) {
+        aedpoint(other);
+        const { d } = CURVE;
+        const { X: X1, Y: Y1, Z: Z1, T: T1 } = this;
+        const { X: X2, Y: Y2, Z: Z2, T: T2 } = other;
+        const A = Fp2.mul(X1, X2);
+        const B2 = Fp2.mul(Y1, Y2);
+        const C = Fp2.mul(Fp2.mulN(T1, d), T2);
+        const D2 = Fp2.mul(Z1, Z2);
+        const E = Fp2.sub(Fp2.subN(Fp2.mulN(Fp2.addN(X1, Y1), Fp2.addN(X2, Y2)), A), B2);
+        const F2 = Fp2.subN(D2, C);
+        const G = Fp2.addN(D2, C);
+        const H = Fp2.sub(B2, mulA(A));
+        const X3 = Fp2.mul(E, F2);
+        const Y3 = Fp2.mul(G, H);
+        const T3 = Fp2.mul(E, H);
+        const Z3 = Fp2.mul(F2, G);
+        return new Point(X3, Y3, Z3, T3);
+      }
+      subtract(other) {
+        aedpoint(other);
+        return this.add(other.negate());
+      }
+      // Constant-time multiplication.
+      multiply(scalar) {
+        if (!Fn.isValidNot0(scalar))
+          throw new RangeError("invalid scalar: expected 1 <= sc < curve.n");
+        const { p, f } = wnaf.mulSecret(this, scalar, cofactor, normalize);
+        return normalize([p, f])[0];
+      }
+      // Non-constant-time multiplication. Uses double-and-add algorithm.
+      // It's faster, but should only be used when you don't care about
+      // an exposed private key e.g. sig verification.
+      // Keeps the same subgroup-scalar contract: 0 is allowed for public-scalar callers, but
+      // n and larger values are rejected instead of being reduced mod n to the identity point.
+      multiplyUnsafe(scalar) {
+        if (!Fn.isValid(scalar))
+          throw new RangeError("invalid scalar: expected 0 <= sc < curve.n");
+        if (scalar === _0n4)
+          return Point.ZERO;
+        if (this.is0() || scalar === _1n4)
+          return this;
+        return wnaf.mulUnsafe(this, scalar, normalize);
+      }
+      // Checks if point is of small order.
+      // If you add something to small order point, you will have "dirty"
+      // point with torsion component.
+      // Clears cofactor and checks if the result is 0.
+      isSmallOrder() {
+        return this.clearCofactor().is0();
+      }
+      // Multiplies point by curve order and checks if the result is 0.
+      // Returns `false` is the point is dirty.
+      isTorsionFree() {
+        return wnaf.mulUnsafe(this, CURVE.n).is0();
+      }
+      // Converts Extended point to default (x, y) coordinates.
+      // Can accept precomputed Z^-1 - for example, from invertBatch.
+      toAffine(invertedZ) {
+        const p = this;
+        let iz = invertedZ;
+        if (iz != null && typeof iz !== "bigint")
+          throw new TypeError('"invertedZ" expected bigint, got type=' + typeof iz);
+        const { X, Y, Z } = p;
+        const is0 = p.is0();
+        if (iz == null)
+          iz = is0 ? Fp2.create(_8n2) : Fp2.inv(Z);
+        const x = Fp2.mul(X, iz);
+        const y = Fp2.mul(Y, iz);
+        const zz = Fp2.mul(Z, iz);
+        if (is0)
+          return { x: Fp2.ZERO, y: Fp2.ONE };
+        if (!Fp2.eql(zz, Fp2.ONE))
+          throw new Error("invZ was invalid");
+        return { x, y };
+      }
+      clearCofactor() {
+        if (cofactor === _1n4)
+          return this;
+        if (cofactor === _2n2)
+          return this.double();
+        if (cofactor === _4n3)
+          return this.double().double();
+        if (cofactor === _8n2)
+          return this.double().double().double();
+        return this.multiplyUnsafe(cofactor);
+      }
+      toBytes() {
+        const { x, y } = this.toAffine();
+        const bytes = Fp2.toBytes(y);
+        bytes[bytes.length - 1] |= isOdd(x) ? 128 : 0;
+        return bytes;
+      }
+      toHex() {
+        return bytesToHex2(this.toBytes());
+      }
+      toString() {
+        return `<Point ${this.is0() ? "ZERO" : this.toHex()}>`;
+      }
+    }
+    const normalize = (points) => normalizeZ(Point, points);
+    const wnaf = new ScalarMultiplier(Point, randomBytes4);
+    if (wnaf.bits >= 6)
+      Point.BASE.precompute(6);
+    Object.freeze(Point.prototype);
+    Object.freeze(Point);
+    return Point;
+  }
+  function eddsa(Point, cHash, eddsaOpts = {}) {
+    validatePointCons(Point);
+    if (typeof cHash !== "function")
+      throw new Error('"hash" function param is required');
+    const hash = cHash;
+    const opts = eddsaOpts;
+    validateObject(opts, {}, {
+      adjustScalarBytes: "function",
+      randomBytes: "function",
+      domain: "function",
+      prehash: "function",
+      zip215: "boolean",
+      mapToCurve: "function",
+      toMontgomery: "function",
+      toMontgomerySecret: "function"
+    });
+    const { prehash } = opts;
+    const { BASE, Fp: Fp2, Fn } = Point;
+    const outputLen = hash.outputLen;
+    const expectedLen = 2 * Fp2.BYTES;
+    if (outputLen !== void 0) {
+      asafenumber(outputLen, "hash.outputLen");
+      if (outputLen !== expectedLen)
+        throw new Error(`hash.outputLen must be ${expectedLen}, got ${outputLen}`);
+    }
+    const randomBytes4 = opts.randomBytes === void 0 ? randomBytes2 : opts.randomBytes;
+    const toMontgomery2 = opts.toMontgomery;
+    const toMontgomerySecret2 = opts.toMontgomerySecret;
+    const adjustScalarBytes2 = opts.adjustScalarBytes === void 0 ? (bytes) => bytes : opts.adjustScalarBytes;
+    const domain = opts.domain === void 0 ? (data, ctx, phflag) => {
+      abool2(phflag, "phflag");
+      if (ctx.length || phflag)
+        throw new Error("Contexts/pre-hash are not supported");
+      return data;
+    } : opts.domain;
+    function modN_LE(hash2) {
+      return Fn.create(bytesToNumberLE(hash2));
+    }
+    function getPrivateScalar(key) {
+      const len = lengths.secretKey;
+      abytes2(key, lengths.secretKey, "secretKey");
+      const hashed = abytes2(hash(key), 2 * len, "hashedSecretKey");
+      const head = adjustScalarBytes2(hashed.slice(0, len));
+      const prefix = hashed.slice(len, 2 * len);
+      const scalar = modN_LE(head);
+      return { head, prefix, scalar };
+    }
+    function getExtendedPublicKey(secretKey) {
+      const { head, prefix, scalar } = getPrivateScalar(secretKey);
+      const point = BASE.multiply(scalar);
+      const pointBytes = point.toBytes();
+      return { head, prefix, scalar, point, pointBytes };
+    }
+    function getPublicKey(secretKey) {
+      return getExtendedPublicKey(secretKey).pointBytes;
+    }
+    function hashDomainToScalar(context = Uint8Array.of(), ...msgs) {
+      const msg = concatBytes2(...msgs);
+      return modN_LE(hash(domain(msg, abytes2(context, void 0, "context"), !!prehash)));
+    }
+    function sign(msg, secretKey, options = {}) {
+      validateObject(options, {}, {}, "options");
+      msg = copyBytes(abytes2(msg, void 0, "message"));
+      if (prehash)
+        msg = prehash(msg);
+      const { prefix, scalar, pointBytes } = getExtendedPublicKey(secretKey);
+      const r = hashDomainToScalar(options.context, prefix, msg);
+      const R = BASE.multiply(r).toBytes();
+      const k = hashDomainToScalar(options.context, R, pointBytes, msg);
+      const s = Fn.create(r + k * scalar);
+      if (!Fn.isValid(s))
+        throw new Error("sign failed: invalid s");
+      const rs = concatBytes2(R, Fn.toBytes(s));
+      return abytes2(rs, lengths.signature, "result");
+    }
+    const verifyOpts = {
+      zip215: opts.zip215
+    };
+    function verify(sig, msg, publicKey, options = verifyOpts) {
+      validateObject(options);
+      const { context } = options;
+      const zip215 = options.zip215 === void 0 ? !!verifyOpts.zip215 : options.zip215;
+      const len = lengths.signature;
+      sig = abytes2(sig, len, "signature");
+      msg = abytes2(msg, void 0, "message");
+      publicKey = abytes2(publicKey, lengths.publicKey, "publicKey");
+      if (zip215 !== void 0)
+        abool2(zip215, "zip215");
+      if (prehash)
+        msg = prehash(msg);
+      const mid = len / 2;
+      const r = sig.subarray(0, mid);
+      const s = bytesToNumberLE(sig.subarray(mid, len));
+      let A, R, SB;
+      try {
+        A = Point.fromBytes(publicKey, zip215);
+        R = Point.fromBytes(r, zip215);
+        SB = BASE.multiplyUnsafe(s);
+      } catch (error2) {
+        return false;
+      }
+      if (!zip215 && A.isSmallOrder())
+        return false;
+      const k = hashDomainToScalar(context, r, publicKey, msg);
+      const RkA = R.add(A.multiplyUnsafe(k));
+      return RkA.subtract(SB).clearCofactor().is0();
+    }
+    const _size = Fp2.BYTES;
+    const lengths = {
+      secretKey: _size,
+      publicKey: _size,
+      signature: 2 * _size,
+      seed: _size
+    };
+    function randomSecretKey(seed) {
+      seed = seed === void 0 ? randomBytes4(lengths.seed) : seed;
+      return abytes2(seed, lengths.seed, "seed");
+    }
+    function isValidSecretKey(key) {
+      return isBytes2(key) && key.length === lengths.secretKey;
+    }
+    function isValidPublicKey(key, zip215) {
+      try {
+        return !!Point.fromBytes(key, zip215 === void 0 ? verifyOpts.zip215 : zip215);
+      } catch (error2) {
+        return false;
+      }
+    }
+    const utils = {
+      getExtendedPublicKey,
+      randomSecretKey,
+      isValidSecretKey,
+      isValidPublicKey,
+      /** Converts an Edwards public key to a companion Montgomery public key. */
+      toMontgomery(publicKey) {
+        if (toMontgomery2 === void 0)
+          throw new Error("Montgomery conversion is not supported for this curve");
+        return toMontgomery2(Point.fromBytes(publicKey));
+      },
+      toMontgomerySecret(secretKey) {
+        if (toMontgomerySecret2 === void 0)
+          throw new Error("Montgomery conversion is not supported for this curve");
+        return toMontgomerySecret2(secretKey);
+      }
+    };
+    Object.freeze(lengths);
+    Object.freeze(utils);
+    return Object.freeze({
+      keygen: createKeygen(randomSecretKey, getPublicKey),
+      getPublicKey,
+      sign,
+      verify,
+      utils,
+      Point,
+      lengths
+    });
+  }
+
+  // node_modules/@noble/curves/abstract/fft.js
+  function checkU32(n, title2 = "n") {
+    if (typeof n !== "number")
+      throw new TypeError(`wrong u32 integer "${title2}": expected number, got type=${typeof n}`);
+    if (!Number.isSafeInteger(n) || n < 0 || n > 4294967295)
+      throw new RangeError(`wrong u32 integer "${title2}": expected 0..4294967295, got ${n}`);
+    return n;
+  }
+  function isPowerOfTwo(x) {
+    checkU32(x, "x");
+    return (x & x - 1) === 0 && x !== 0;
+  }
+  function reverseBits(n, bits) {
+    checkU32(n);
+    if (typeof bits !== "number")
+      throw new TypeError('"bits" expected number, got type=' + typeof bits);
+    if (!Number.isSafeInteger(bits) || bits < 0 || bits > 32)
+      throw new Error(`expected integer 0 <= bits <= 32, got ${bits}`);
+    let reversed = 0;
+    for (let i = 0; i < bits; i++, n >>>= 1)
+      reversed = reversed << 1 | n & 1;
+    return reversed >>> 0;
+  }
+  function log2(n) {
+    checkU32(n);
+    return 31 - Math.clz32(n);
+  }
+  function bitReversalInplace(values) {
+    if (!values || typeof values !== "object" || typeof values.length !== "number")
+      throw new TypeError('"values" expected array-like, got type=' + typeof values);
+    const n = values.length;
+    if (!isPowerOfTwo(n))
+      throw new Error("expected positive power-of-two length, got " + n);
+    const bits = log2(n);
+    for (let i = 0; i < n; i++) {
+      const j = reverseBits(i, bits);
+      if (i < j) {
+        const tmp = values[i];
+        values[i] = values[j];
+        values[j] = tmp;
+      }
+    }
+    return values;
+  }
+  var FFTCore = (F2, coreOpts) => {
+    validateObject(coreOpts, { N: "number", roots: "object", dit: "boolean" }, { invertButterflies: "boolean", skipStages: "number", brp: "boolean" }, "coreOpts");
+    const { N: N2, roots, dit, invertButterflies = false, skipStages = 0, brp = true } = coreOpts;
+    checkU32(N2, "coreOpts.N");
+    const bits = log2(N2);
+    if (!isPowerOfTwo(N2))
+      throw new Error("FFT: Polynomial size should be power of two");
+    checkU32(skipStages, "coreOpts.skipStages");
+    const maxSkipStages = bits === 0 ? 0 : bits - 1;
+    if (skipStages > maxSkipStages)
+      throw new Error(`FFT: wrong skipStages: expected 0 <= skipStages <= ${maxSkipStages}`);
+    if (roots.length !== N2)
+      throw new Error(`FFT: wrong roots length: expected ${N2}, got ${roots.length}`);
+    const isDit = dit !== invertButterflies;
+    return (values) => {
+      if (values.length !== N2)
+        throw new Error("FFT: wrong Polynomial length");
+      if (dit && brp)
+        bitReversalInplace(values);
+      for (let i = 0, g = 1; i < bits - skipStages; i++) {
+        const s = dit ? i + 1 + skipStages : bits - i;
+        const m = 1 << s;
+        const m2 = m >> 1;
+        const stride = N2 >> s;
+        for (let k = 0; k < N2; k += m) {
+          for (let j = 0, grp = g++; j < m2; j++) {
+            const rootPos = invertButterflies ? dit ? N2 - grp : grp : j * stride;
+            const i0 = k + j;
+            const i1 = k + j + m2;
+            const omega = roots[rootPos];
+            const b = values[i1];
+            const a = values[i0];
+            if (isDit) {
+              const t = F2.mul(b, omega);
+              values[i0] = F2.add(a, t);
+              values[i1] = F2.sub(a, t);
+            } else if (invertButterflies) {
+              values[i0] = F2.add(b, a);
+              values[i1] = F2.mul(F2.sub(b, a), omega);
+            } else {
+              values[i0] = F2.add(a, b);
+              values[i1] = F2.mul(F2.sub(a, b), omega);
+            }
+          }
+        }
+      }
+      if (!dit && brp)
+        bitReversalInplace(values);
+      return values;
+    };
+  };
+
+  // node_modules/@noble/curves/ed25519.js
+  var _1n5 = /* @__PURE__ */ BigInt(1);
+  var _2n3 = /* @__PURE__ */ BigInt(2);
+  var _5n2 = /* @__PURE__ */ BigInt(5);
+  var _8n3 = /* @__PURE__ */ BigInt(8);
+  var ed25519_CURVE_p = /* @__PURE__ */ BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed");
+  var ed25519_CURVE = /* @__PURE__ */ (() => ({
+    p: ed25519_CURVE_p,
+    n: BigInt("0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed"),
+    h: _8n3,
+    a: BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec"),
+    d: BigInt("0x52036cee2b6ffe738cc740797779e89800700a4d4141d8ab75eb4dca135978a3"),
+    Gx: BigInt("0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a"),
+    Gy: BigInt("0x6666666666666666666666666666666666666666666666666666666666666658")
+  }))();
+  function ed25519_pow_2_252_3(x) {
+    const _10n = BigInt(10), _20n = BigInt(20), _40n = BigInt(40), _80n = BigInt(80);
+    const P = ed25519_CURVE_p;
+    const x2 = x * x % P;
+    const b2 = x2 * x % P;
+    const b4 = pow2(b2, _2n3, P) * b2 % P;
+    const b5 = pow2(b4, _1n5, P) * x % P;
+    const b10 = pow2(b5, _5n2, P) * b5 % P;
+    const b20 = pow2(b10, _10n, P) * b10 % P;
+    const b40 = pow2(b20, _20n, P) * b20 % P;
+    const b80 = pow2(b40, _40n, P) * b40 % P;
+    const b160 = pow2(b80, _80n, P) * b80 % P;
+    const b240 = pow2(b160, _80n, P) * b80 % P;
+    const b250 = pow2(b240, _10n, P) * b10 % P;
+    const pow_p_5_8 = pow2(b250, _2n3, P) * x % P;
+    return { pow_p_5_8, b2 };
+  }
+  function adjustScalarBytes(bytes) {
+    bytes[0] &= 248;
+    bytes[31] &= 127;
+    bytes[31] |= 64;
+    return bytes;
+  }
+  var ED25519_SQRT_M1 = /* @__PURE__ */ BigInt("19681161376707505956807079304988542015446066515923890162744021073123829784752");
+  function uvRatio(u, v) {
+    const P = ed25519_CURVE_p;
+    const v3 = mod(v * v * v, P);
+    const v7 = mod(v3 * v3 * v, P);
+    const pow3 = ed25519_pow_2_252_3(u * v7).pow_p_5_8;
+    let x = mod(u * v3 * pow3, P);
+    const vx2 = mod(v * x * x, P);
+    const root1 = x;
+    const root2 = mod(x * ED25519_SQRT_M1, P);
+    const useRoot1 = vx2 === u;
+    const useRoot2 = vx2 === mod(-u, P);
+    const noRoot = vx2 === mod(-u * ED25519_SQRT_M1, P);
+    if (useRoot1)
+      x = root1;
+    if (useRoot2 || noRoot)
+      x = root2;
+    if (isNegativeLE(x, P))
+      x = mod(-x, P);
+    return { isValid: useRoot1 || useRoot2, value: x };
+  }
+  var ed25519_Point = /* @__PURE__ */ edwards(ed25519_CURVE, { uvRatio });
+  var Fp = /* @__PURE__ */ (() => ed25519_Point.Fp)();
+  function toMontgomery(point) {
+    const { y } = point;
+    return Fp.toBytes(Fp.div(_1n5 + y, _1n5 - y));
+  }
+  function toMontgomerySecret(secretKey) {
+    const size = ed25519_Point.Fp.BYTES;
+    abytes(secretKey, size);
+    return adjustScalarBytes(sha512(secretKey.subarray(0, size))).subarray(0, size);
+  }
+  function ed(opts) {
+    return eddsa(ed25519_Point, sha512, Object.assign({ adjustScalarBytes, toMontgomery, toMontgomerySecret, zip215: true }, opts));
+  }
+  var ed25519 = /* @__PURE__ */ ed({});
+
+  // node_modules/@noble/hashes/sha3.js
+  var _0n5 = BigInt(0);
+  var _1n6 = BigInt(1);
+  var _2n4 = BigInt(2);
+  var _7n2 = BigInt(7);
+  var _256n = BigInt(256);
+  var _0x71n = BigInt(113);
+  var SHA3_PI = [];
+  var SHA3_ROTL = [];
+  var _SHA3_IOTA = [];
+  for (let round = 0, R = _1n6, x = 1, y = 0; round < 24; round++) {
+    [x, y] = [y, (2 * x + 3 * y) % 5];
+    SHA3_PI.push(2 * (5 * y + x));
+    SHA3_ROTL.push((round + 1) * (round + 2) / 2 % 64);
+    let t = _0n5;
+    for (let j = 0; j < 7; j++) {
+      R = (R << _1n6 ^ (R >> _7n2) * _0x71n) % _256n;
+      if (R & _2n4)
+        t ^= _1n6 << (_1n6 << BigInt(j)) - _1n6;
+    }
+    _SHA3_IOTA.push(t);
+  }
+  var IOTAS = split(_SHA3_IOTA, true);
+  var SHA3_IOTA_H = IOTAS[0];
+  var SHA3_IOTA_L = IOTAS[1];
+  var rotlSH = (h, l, s) => h << s | l >>> 32 - s;
+  var rotlSL = (h, l, s) => l << s | h >>> 32 - s;
+  var rotlBH = (h, l, s) => l << s - 32 | h >>> 64 - s;
+  var rotlBL = (h, l, s) => h << s - 32 | l >>> 64 - s;
+  var rotlH = (h, l, s) => s > 32 ? rotlBH(h, l, s) : rotlSH(h, l, s);
+  var rotlL = (h, l, s) => s > 32 ? rotlBL(h, l, s) : rotlSL(h, l, s);
+  var B = new Uint32Array(5 * 2);
+  function keccakP(s, rounds = 24) {
+    if (!(s instanceof Uint32Array))
+      throw new TypeError('"s" expected Uint32Array(50), got type=' + typeof s);
+    if (s.length !== 50)
+      throw new RangeError('"s" expected Uint32Array(50), got length=' + s.length);
+    anumber(rounds, "rounds");
+    if (rounds < 1 || rounds > 24)
+      throw new Error('"rounds" expected integer 1..24');
+    for (let round = 24 - rounds; round < 24; round++) {
+      for (let x = 0; x < 10; x++)
+        B[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
+      for (let x = 0; x < 10; x += 2) {
+        const idx1 = (x + 8) % 10;
+        const idx0 = (x + 2) % 10;
+        const B0 = B[idx0];
+        const B1 = B[idx0 + 1];
+        const Th = rotlH(B0, B1, 1) ^ B[idx1];
+        const Tl = rotlL(B0, B1, 1) ^ B[idx1 + 1];
+        for (let y = 0; y < 50; y += 10) {
+          s[x + y] ^= Th;
+          s[x + y + 1] ^= Tl;
+        }
+      }
+      let curH = s[2];
+      let curL = s[3];
+      for (let t = 0; t < 24; t++) {
+        const shift = SHA3_ROTL[t];
+        const Th = rotlH(curH, curL, shift);
+        const Tl = rotlL(curH, curL, shift);
+        const PI = SHA3_PI[t];
+        curH = s[PI];
+        curL = s[PI + 1];
+        s[PI] = Th;
+        s[PI + 1] = Tl;
+      }
+      for (let y = 0; y < 50; y += 10) {
+        const b0 = s[y], b1 = s[y + 1], b2 = s[y + 2], b3 = s[y + 3];
+        s[y] ^= ~s[y + 2] & s[y + 4];
+        s[y + 1] ^= ~s[y + 3] & s[y + 5];
+        s[y + 2] ^= ~s[y + 4] & s[y + 6];
+        s[y + 3] ^= ~s[y + 5] & s[y + 7];
+        s[y + 4] ^= ~s[y + 6] & s[y + 8];
+        s[y + 5] ^= ~s[y + 7] & s[y + 9];
+        s[y + 6] ^= ~s[y + 8] & b0;
+        s[y + 7] ^= ~s[y + 9] & b1;
+        s[y + 8] ^= ~b0 & b2;
+        s[y + 9] ^= ~b1 & b3;
+      }
+      s[0] ^= SHA3_IOTA_H[round];
+      s[1] ^= SHA3_IOTA_L[round];
+    }
+    clean(B);
+  }
+  var Keccak = class _Keccak {
+    state;
+    pos = 0;
+    posOut = 0;
+    finished = false;
+    state32;
+    destroyed = false;
+    blockLen;
+    suffix;
+    outputLen;
+    canXOF;
+    enableXOF = false;
+    rounds;
+    // NOTE: we accept arguments in bytes instead of bits here.
+    constructor(blockLen, suffix, outputLen, enableXOF = false, rounds = 24) {
+      anumber(blockLen, "blockLen");
+      anumber(suffix, "suffix");
+      anumber(rounds, "rounds");
+      abool(enableXOF, "enableXOF");
+      this.blockLen = blockLen;
+      this.suffix = suffix;
+      this.outputLen = outputLen;
+      this.enableXOF = enableXOF;
+      this.canXOF = enableXOF;
+      this.rounds = rounds;
+      anumber(outputLen, "outputLen");
+      if (!(0 < blockLen && blockLen < 200))
+        throw new Error('"blockLen" must be 1..199');
+      this.state = new Uint8Array(200);
+      this.state32 = u32(this.state);
+    }
+    clone() {
+      return this._cloneInto();
+    }
+    keccak() {
+      swap32IfBE(this.state32);
+      keccakP(this.state32, this.rounds);
+      swap32IfBE(this.state32);
+      this.posOut = 0;
+      this.pos = 0;
+    }
+    update(data) {
+      aexists(this);
+      abytes(data);
+      const { blockLen, state, state32 } = this;
+      const len = data.length;
+      const canUseU32 = blockLen % 4 === 0 && data.byteOffset % 4 === 0;
+      const blockLen32 = blockLen / 4;
+      const data32 = canUseU32 && len >= blockLen ? u32(data) : void 0;
+      for (let pos = 0; pos < len; ) {
+        if (data32 !== void 0 && this.pos === 0 && pos % 4 === 0 && len - pos >= blockLen) {
+          for (let i = 0, o = pos / 4; i < blockLen32; i++)
+            state32[i] ^= data32[o + i];
+          pos += blockLen;
+          this.pos = blockLen;
+          this.keccak();
+          continue;
+        }
+        const take = Math.min(blockLen - this.pos, len - pos);
+        for (let i = 0; i < take; i++)
+          state[this.pos++] ^= data[pos++];
+        if (this.pos === blockLen)
+          this.keccak();
+      }
+      return this;
+    }
+    finish() {
+      if (this.finished)
+        return;
+      this.finished = true;
+      const { state, suffix, pos, blockLen } = this;
+      state[pos] ^= suffix;
+      if ((suffix & 128) !== 0 && pos === blockLen - 1)
+        this.keccak();
+      state[blockLen - 1] ^= 128;
+      this.keccak();
+    }
+    writeInto(out) {
+      aexists(this, false);
+      abytes(out);
+      this.finish();
+      const bufferOut = this.state;
+      const { blockLen } = this;
+      for (let pos = 0, len = out.length; pos < len; ) {
+        if (this.posOut >= blockLen)
+          this.keccak();
+        const take = Math.min(blockLen - this.posOut, len - pos);
+        out.set(bufferOut.subarray(this.posOut, this.posOut + take), pos);
+        this.posOut += take;
+        pos += take;
+      }
+      return out;
+    }
+    xofInto(out) {
+      if (!this.enableXOF)
+        throw new Error("XOF is not enabled");
+      return this.writeInto(out);
+    }
+    xof(bytes) {
+      anumber(bytes);
+      return this.xofInto(new Uint8Array(bytes));
+    }
+    digestInto(out) {
+      aoutput(out, this);
+      if (this.finished)
+        throw new Error("digest() was already called");
+      this.writeInto(out.length === this.outputLen ? out : out.subarray(0, this.outputLen));
+      this.destroy();
+    }
+    digest() {
+      const out = new Uint8Array(this.outputLen);
+      this.digestInto(out);
+      return out;
+    }
+    destroy() {
+      this.destroyed = true;
+      clean(this.state);
+    }
+    _cloneInto(to) {
+      const { blockLen, suffix, outputLen, rounds, enableXOF } = this;
+      to ||= new _Keccak(blockLen, suffix, outputLen, enableXOF, rounds);
+      to.blockLen = blockLen;
+      to.state32.set(this.state32);
+      to.pos = this.pos;
+      to.posOut = this.posOut;
+      to.finished = this.finished;
+      to.rounds = rounds;
+      to.suffix = suffix;
+      to.outputLen = outputLen;
+      to.enableXOF = enableXOF;
+      to.canXOF = this.canXOF;
+      to.destroyed = this.destroyed;
+      return to;
+    }
+  };
+  var genShake = (suffix, blockLen, outputLen, info = {}) => createHasher((opts = {}) => {
+    opts = checkOpts({}, opts);
+    return new Keccak(blockLen, suffix, opts.dkLen === void 0 ? outputLen : opts.dkLen, true);
+  }, info);
+  var shake128 = /* @__PURE__ */ genShake(31, 168, 16, /* @__PURE__ */ oidNist(11));
+  var shake256 = /* @__PURE__ */ genShake(31, 136, 32, /* @__PURE__ */ oidNist(12));
+
+  // node_modules/@noble/post-quantum/utils.js
+  var abytesDoc = abytes;
+  var randomBytes3 = randomBytes;
+  function aarray2(item, title2, inner = () => {
+  }) {
+    if (!Array.isArray(item))
+      throw new TypeError(`"${title2}" expected array, got type=${typeof item}`);
+    for (let i = 0; i < item.length; i++)
+      inner(item[i], `${title2}[${i}]`);
+    return item;
+  }
+  function aobject3(value, title2 = "object") {
+    if (value === null || typeof value !== "object" || Array.isArray(value))
+      throw new TypeError(title2 === "object" ? "expected valid options object" : `"${title2}" expected object, got type=${typeof value}`);
+    return value;
+  }
+  function equalBytes(a, b) {
+    a = abytes(a);
+    b = abytes(b);
+    if (a.length !== b.length)
+      return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++)
+      diff |= a[i] ^ b[i];
+    return diff === 0;
+  }
+  function validateOpts(opts) {
+    if (isBytes(opts))
+      throw new TypeError('"opts" expected object, got Uint8Array');
+    aobject3(opts, "opts");
+    const proto = Object.getPrototypeOf(opts);
+    if (proto !== null && proto !== Object.prototype)
+      throw new TypeError('"opts" expected a plain object');
+  }
+  var VER_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+    "context"
+  ]);
+  var SIG_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+    "context",
+    "extraEntropy"
+  ]);
+  function checkOptKeys(opts, allowed) {
+    validateOpts(opts);
+    const normalized = Object.assign(/* @__PURE__ */ Object.create(null), opts);
+    for (const [k, v] of Object.entries(normalized)) {
+      if (v === void 0)
+        continue;
+      if (!allowed.includes(k))
+        throw new TypeError('unexpected option "' + String(k) + '"; expected one of: ' + allowed.join(", "));
+    }
+    return Object.freeze(normalized);
+  }
+  function validateVerOpts(opts, allowed = VER_OPT_KEYS) {
+    const normalized = checkOptKeys(opts, allowed);
+    if (normalized.context !== void 0)
+      abytes(normalized.context, void 0, "opts.context");
+    return normalized;
+  }
+  function validateSigOpts(opts, allowed = SIG_OPT_KEYS) {
+    const normalized = checkOptKeys(opts, allowed);
+    if (normalized.context !== void 0)
+      abytes(normalized.context, void 0, "opts.context");
+    if (normalized.extraEntropy !== false && normalized.extraEntropy !== void 0)
+      abytes(normalized.extraEntropy, void 0, "opts.extraEntropy");
+    return normalized;
+  }
+  function splitCoder(label, ...lengths) {
+    const getLength = (c) => typeof c === "number" ? c : c.bytesLen;
+    const bytesLen = lengths.reduce((sum, a) => sum + getLength(a), 0);
+    return {
+      bytesLen,
+      encode: (bufs) => {
+        const res = new Uint8Array(bytesLen);
+        for (let i = 0, pos = 0; i < lengths.length; i++) {
+          const c = lengths[i];
+          const l = getLength(c);
+          const b = typeof c === "number" ? bufs[i] : c.encode(bufs[i]);
+          abytes(b, l, label);
+          res.set(b, pos);
+          if (typeof c !== "number")
+            b.fill(0);
+          pos += l;
+        }
+        return res;
+      },
+      decode: (buf) => {
+        abytes(buf, bytesLen, label);
+        const res = [];
+        for (const c of lengths) {
+          const l = getLength(c);
+          const b = buf.subarray(0, l);
+          res.push(typeof c === "number" ? b : c.decode(b));
+          buf = buf.subarray(l);
+        }
+        return res;
+      }
+    };
+  }
+  function vecCoder(c, vecLen) {
+    const coder = c;
+    const bytesLen = vecLen * coder.bytesLen;
+    return {
+      bytesLen,
+      encode: (u) => {
+        const uArr = aarray2(u, "u");
+        if (uArr.length !== vecLen)
+          throw new RangeError(`vecCoder.encode: wrong length=${uArr.length}. Expected: ${vecLen}`);
+        const res = new Uint8Array(bytesLen);
+        for (let i = 0, pos = 0; i < uArr.length; i++) {
+          const b = coder.encode(uArr[i]);
+          res.set(b, pos);
+          b.fill(0);
+          pos += b.length;
+        }
+        return res;
+      },
+      decode: (a) => {
+        abytes(a, bytesLen);
+        const r = [];
+        for (let i = 0; i < a.length; i += coder.bytesLen)
+          r.push(coder.decode(a.subarray(i, i + coder.bytesLen)));
+        return r;
+      }
+    };
+  }
+  function cleanBytes(...list) {
+    for (const t of list) {
+      if (Array.isArray(t))
+        for (const b of t)
+          b.fill(0);
+      else
+        t.fill(0);
+    }
+  }
+  function getMask(bits) {
+    anumber(bits, "bits");
+    if (bits > 32)
+      throw new RangeError('"bits" expected <= 32, got ' + bits);
+    return bits === 32 ? 4294967295 : ~(-1 << bits) >>> 0;
+  }
+  var EMPTY = /* @__PURE__ */ Uint8Array.of();
+  function getMessage(msg, ctx = EMPTY) {
+    abytes(msg, void 0, "msg");
+    abytes(ctx, void 0, "ctx");
+    if (ctx.length > 255)
+      throw new RangeError("context should be 255 bytes or less");
+    return concatBytes(new Uint8Array([0, ctx.length]), ctx, msg);
+  }
+  var oidNistP = /* @__PURE__ */ Uint8Array.from([6, 9, 96, 134, 72, 1, 101, 3, 4, 2]);
+  var XOF_OID_OUTPUT_LEN = /* @__PURE__ */ (() => ({
+    "060960864801650304020b": 32,
+    // id-shake128, SHAKE128(M, 256)
+    "060960864801650304020c": 64
+    // id-shake256, SHAKE256(M, 512)
+  }))();
+  function checkHash(hash, requiredStrength = 0) {
+    if (typeof hash !== "function" || typeof hash.create !== "function")
+      throw new TypeError('"hash" expected hash function, got type=' + typeof hash);
+    ahash(hash);
+    anumber(requiredStrength, "requiredStrength");
+    const oid = hash.oid;
+    abytes(oid, void 0, "hash.oid");
+    if (!equalBytes(oid.subarray(0, 10), oidNistP))
+      throw new Error('"hash.oid" is invalid: expected NIST hash');
+    const xofLen = XOF_OID_OUTPUT_LEN[bytesToHex(oid)];
+    if (xofLen !== void 0 && hash.outputLen !== xofLen) {
+      throw new Error("Pre-hash XOF output length must be " + xofLen + " bytes for this OID, got: " + hash.outputLen);
+    }
+    const collisionResistance = hash.outputLen * 8 / 2;
+    if (requiredStrength > collisionResistance) {
+      throw new Error("Pre-hash security strength too low: " + collisionResistance + ", required: " + requiredStrength);
+    }
+  }
+  function getMessagePrehash(hash, msg, ctx = EMPTY) {
+    checkHash(hash);
+    abytes(msg, void 0, "msg");
+    abytes(ctx, void 0, "ctx");
+    if (ctx.length > 255)
+      throw new RangeError("context should be 255 bytes or less");
+    const hashed = hash(msg);
+    return concatBytes(new Uint8Array([1, ctx.length]), ctx, hash.oid, hashed);
+  }
+
+  // node_modules/@noble/post-quantum/_crystals.js
+  var genCrystals = (opts) => {
+    const { newPoly: newPoly2, N: N2, Q: Q2, F: F2, ROOT_OF_UNITY: ROOT_OF_UNITY2, brvBits, isKyber } = opts;
+    const mod2 = (a, modulo = Q2) => {
+      const result2 = a % modulo | 0;
+      return (result2 >= 0 ? result2 | 0 : modulo + result2 | 0) | 0;
+    };
+    const smod = (a, modulo = Q2) => {
+      const r = mod2(a, modulo) | 0;
+      return (r > modulo >> 1 ? r - modulo | 0 : r) | 0;
+    };
+    function getZettas() {
+      const out = newPoly2(N2);
+      for (let i = 0; i < N2; i++) {
+        const b = reverseBits(i, brvBits);
+        const p = BigInt(ROOT_OF_UNITY2) ** BigInt(b) % BigInt(Q2);
+        out[i] = Number(p) | 0;
+      }
+      return out;
+    }
+    const nttZetas = getZettas();
+    const inv = (_a) => {
+      throw new Error("not implemented");
+    };
+    const field = isKyber ? {
+      add: (a, b) => {
+        const r = a + b | 0;
+        return r >= Q2 ? r - Q2 | 0 : r;
+      },
+      sub: (a, b) => {
+        const r = a - b | 0;
+        return r < 0 ? r + Q2 | 0 : r;
+      },
+      mul: (a, b) => mod2((a | 0) * (b | 0)) | 0,
+      inv
+    } : {
+      add: (a, b) => mod2((a | 0) + (b | 0)) | 0,
+      sub: (a, b) => mod2((a | 0) - (b | 0)) | 0,
+      mul: (a, b) => mod2((a | 0) * (b | 0)) | 0,
+      inv
+    };
+    const nttOpts = {
+      N: N2,
+      roots: nttZetas,
+      invertButterflies: true,
+      skipStages: isKyber ? 1 : 0,
+      brp: false
+    };
+    const dif = FFTCore(field, { dit: false, ...nttOpts });
+    const dit = FFTCore(field, { dit: true, ...nttOpts });
+    const NTT = {
+      encode: (r) => {
+        return dif(r);
+      },
+      decode: (r) => {
+        dit(r);
+        for (let i = 0; i < r.length; i++)
+          r[i] = mod2(F2 * r[i]);
+        return r;
+      }
+    };
+    const bitsCoder = (d, c) => {
+      for (let i = 0, bufLen = 0; i < N2; i++) {
+        bufLen += d;
+        if (bufLen > 32)
+          getMask(bufLen);
+        bufLen %= 8;
+      }
+      const mask = getMask(d);
+      const bytesLen = d * (N2 / 8);
+      return {
+        bytesLen,
+        encode: (poly_) => {
+          const poly = poly_;
+          const r = new Uint8Array(bytesLen);
+          for (let i = 0, buf = 0, bufLen = 0, pos = 0; i < poly.length; i++) {
+            buf |= (c.encode(poly[i]) & mask) << bufLen;
+            bufLen += d;
+            for (; bufLen >= 8; bufLen -= 8, buf >>= 8)
+              r[pos++] = buf & 255;
+          }
+          return r;
+        },
+        decode: (bytes) => {
+          const r = newPoly2(N2);
+          for (let i = 0, buf = 0, bufLen = 0, pos = 0; i < bytes.length; i++) {
+            buf |= bytes[i] << bufLen;
+            bufLen += 8;
+            for (; bufLen >= d; bufLen -= d, buf >>= d)
+              r[pos++] = c.decode(buf & mask);
+          }
+          return r;
+        }
+      };
+    };
+    return {
+      mod: mod2,
+      smod,
+      nttZetas,
+      NTT: {
+        encode: (r) => NTT.encode(r),
+        decode: (r) => NTT.decode(r)
+      },
+      bitsCoder
+    };
+  };
+  var createXofShake = (shake) => (seed, blockLen) => {
+    if (!blockLen)
+      blockLen = shake.blockLen;
+    const _seed = new Uint8Array(seed.length + 2);
+    _seed.set(seed);
+    const seedLen = seed.length;
+    const buf = new Uint8Array(blockLen);
+    let h = shake.create({});
+    let calls = 0;
+    let xofs = 0;
+    return {
+      stats: () => ({ calls, xofs }),
+      get: (x, y) => {
+        _seed[seedLen + 0] = x;
+        _seed[seedLen + 1] = y;
+        h.destroy();
+        h = shake.create({}).update(_seed);
+        calls++;
+        return () => {
+          xofs++;
+          return h.xofInto(buf);
+        };
+      },
+      clean: () => {
+        h.destroy();
+        cleanBytes(buf, _seed);
+      }
+    };
+  };
+  var XOF128 = /* @__PURE__ */ createXofShake(shake128);
+  var XOF256 = /* @__PURE__ */ createXofShake(shake256);
+
+  // node_modules/@noble/post-quantum/ml-dsa.js
+  var INTERNAL_SIG_OPT_KEYS = /* @__PURE__ */ Object.freeze([
+    "extraEntropy",
+    "externalMu"
+  ]);
+  var INTERNAL_VER_OPT_KEYS = /* @__PURE__ */ Object.freeze(["externalMu"]);
+  function validateInternalOpts(opts, allowed) {
+    const normalized = checkOptKeys(opts, allowed);
+    if (normalized.externalMu !== void 0)
+      abool2(normalized.externalMu, "opts.externalMu");
+    return normalized;
+  }
+  var N = 256;
+  var Q = 8380417;
+  var ROOT_OF_UNITY = 1753;
+  var F = 8347681;
+  var D = 13;
+  var GAMMA2_1 = Math.floor((Q - 1) / 88) | 0;
+  var GAMMA2_2 = Math.floor((Q - 1) / 32) | 0;
+  var PARAMS = /* @__PURE__ */ (() => Object.freeze({
+    2: Object.freeze({
+      K: 4,
+      L: 4,
+      D,
+      GAMMA1: 2 ** 17,
+      GAMMA2: GAMMA2_1,
+      TAU: 39,
+      ETA: 2,
+      OMEGA: 80
+    }),
+    3: Object.freeze({
+      K: 6,
+      L: 5,
+      D,
+      GAMMA1: 2 ** 19,
+      GAMMA2: GAMMA2_2,
+      TAU: 49,
+      ETA: 4,
+      OMEGA: 55
+    }),
+    5: Object.freeze({
+      K: 8,
+      L: 7,
+      D,
+      GAMMA1: 2 ** 19,
+      GAMMA2: GAMMA2_2,
+      TAU: 60,
+      ETA: 2,
+      OMEGA: 75
+    })
+  }))();
+  var newPoly = (n) => new Int32Array(n);
+  var crystals = /* @__PURE__ */ genCrystals({
+    N,
+    Q,
+    F,
+    ROOT_OF_UNITY,
+    newPoly,
+    isKyber: false,
+    brvBits: 8
+  });
+  var id = (n) => n;
+  var polyCoder = (d, compress = id, verify = id) => crystals.bitsCoder(d, {
+    encode: (i) => compress(verify(i)),
+    decode: (i) => verify(compress(i))
+  });
+  var polyAdd = (a_, b_) => {
+    const a = a_;
+    const b = b_;
+    for (let i = 0; i < a.length; i++)
+      a[i] = crystals.mod(a[i] + b[i]);
+    return a;
+  };
+  var polySub = (a_, b_) => {
+    const a = a_;
+    const b = b_;
+    for (let i = 0; i < a.length; i++)
+      a[i] = crystals.mod(a[i] - b[i]);
+    return a;
+  };
+  var polyShiftl = (p_) => {
+    const p = p_;
+    for (let i = 0; i < N; i++)
+      p[i] <<= D;
+    return p;
+  };
+  var polyChknorm = (p_, B2) => {
+    const p = p_;
+    for (let i = 0; i < N; i++)
+      if (Math.abs(crystals.smod(p[i])) >= B2)
+        return true;
+    return false;
+  };
+  var MultiplyNTTs = (a_, b_) => {
+    const a = a_;
+    const b = b_;
+    const c = newPoly(N);
+    for (let i = 0; i < a.length; i++)
+      c[i] = crystals.mod(a[i] * b[i]);
+    return c;
+  };
+  function RejNTTPoly(xof_) {
+    const xof = xof_;
+    const r = newPoly(N);
+    for (let j = 0; j < N; ) {
+      const b = xof();
+      if (b.length % 3)
+        throw new Error("RejNTTPoly: unaligned block");
+      for (let i = 0; j < N && i <= b.length - 3; i += 3) {
+        const t = (b[i + 0] | b[i + 1] << 8 | b[i + 2] << 16) & 8388607;
+        if (t < Q)
+          r[j++] = t;
+      }
+    }
+    return r;
+  }
+  function getDilithium(opts_) {
+    const opts = opts_;
+    const { K, L, GAMMA1, GAMMA2, TAU, ETA, OMEGA } = opts;
+    const { CRH_BYTES, TR_BYTES, C_TILDE_BYTES, XOF128: XOF1282, XOF256: XOF2562, securityLevel } = opts;
+    if (![2, 4].includes(ETA))
+      throw new Error("Wrong ETA");
+    if (![1 << 17, 1 << 19].includes(GAMMA1))
+      throw new Error("Wrong GAMMA1");
+    if (![GAMMA2_1, GAMMA2_2].includes(GAMMA2))
+      throw new Error("Wrong GAMMA2");
+    const BETA = TAU * ETA;
+    const decompose = (r) => {
+      const rPlus = crystals.mod(r);
+      const r0 = crystals.smod(rPlus, 2 * GAMMA2) | 0;
+      if (rPlus - r0 === Q - 1)
+        return { r1: 0 | 0, r0: r0 - 1 | 0 };
+      const r1 = Math.floor((rPlus - r0) / (2 * GAMMA2)) | 0;
+      return { r1, r0 };
+    };
+    const HighBits = (r) => decompose(r).r1;
+    const LowBits = (r) => decompose(r).r0;
+    const MakeHint = (z, r) => {
+      const res0 = z <= GAMMA2 || z > Q - GAMMA2 || z === Q - GAMMA2 && r === 0 ? 0 : 1;
+      return res0;
+    };
+    const HINT_M = Math.floor((Q - 1) / (2 * GAMMA2));
+    const UseHint = (h, r) => {
+      const { r1, r0 } = decompose(r);
+      if (h === 1)
+        return r0 > 0 ? crystals.mod(r1 + 1, HINT_M) | 0 : crystals.mod(r1 - 1, HINT_M) | 0;
+      return r1 | 0;
+    };
+    const Power2Round = (r) => {
+      const rPlus = crystals.mod(r);
+      const r0 = crystals.smod(rPlus, 2 ** D) | 0;
+      return { r1: Math.floor((rPlus - r0) / 2 ** D) | 0, r0 };
+    };
+    const hintCoder = {
+      bytesLen: OMEGA + K,
+      encode: (h_) => {
+        const h = h_;
+        if (h === false)
+          throw new Error("hint.encode: hint is false");
+        const res = new Uint8Array(OMEGA + K);
+        for (let i = 0, k = 0; i < K; i++) {
+          for (let j = 0; j < N; j++)
+            if (h[i][j] !== 0)
+              res[k++] = j;
+          res[OMEGA + i] = k;
+        }
+        return res;
+      },
+      decode: (buf) => {
+        const h = [];
+        let k = 0;
+        for (let i = 0; i < K; i++) {
+          const hi = newPoly(N);
+          if (buf[OMEGA + i] < k || buf[OMEGA + i] > OMEGA)
+            return false;
+          for (let j = k; j < buf[OMEGA + i]; j++) {
+            if (j > k && buf[j] <= buf[j - 1])
+              return false;
+            hi[buf[j]] = 1;
+          }
+          k = buf[OMEGA + i];
+          h.push(hi);
+        }
+        for (let j = k; j < OMEGA; j++)
+          if (buf[j] !== 0)
+            return false;
+        return h;
+      }
+    };
+    const ETACoder = polyCoder(ETA === 2 ? 3 : 4, (i) => ETA - i, (i) => {
+      if (!(-ETA <= i && i <= ETA))
+        throw new Error(`malformed key s1/s3 ${i} outside of ETA range [${-ETA}, ${ETA}]`);
+      return i;
+    });
+    const T0Coder = polyCoder(13, (i) => (1 << D - 1) - i);
+    const T1Coder = polyCoder(10);
+    const ZCoder = polyCoder(GAMMA1 === 1 << 17 ? 18 : 20, (i) => crystals.smod(GAMMA1 - i));
+    const W1Coder = polyCoder(GAMMA2 === GAMMA2_1 ? 6 : 4);
+    const W1Vec = vecCoder(W1Coder, K);
+    const publicCoder = splitCoder("publicKey", 32, vecCoder(T1Coder, K));
+    const secretCoder = splitCoder("secretKey", 32, 32, TR_BYTES, vecCoder(ETACoder, L), vecCoder(ETACoder, K), vecCoder(T0Coder, K));
+    const sigCoder = splitCoder("signature", C_TILDE_BYTES, vecCoder(ZCoder, L), hintCoder);
+    const CoefFromHalfByte = ETA === 2 ? (n) => n < 15 ? 2 - n % 5 : false : (n) => n < 9 ? 4 - n : false;
+    function RejBoundedPoly(xof_) {
+      const xof = xof_;
+      const r = newPoly(N);
+      for (let j = 0; j < N; ) {
+        const b = xof();
+        for (let i = 0; j < N && i < b.length; i += 1) {
+          const d1 = CoefFromHalfByte(b[i] & 15);
+          const d2 = CoefFromHalfByte(b[i] >> 4 & 15);
+          if (d1 !== false)
+            r[j++] = d1;
+          if (j < N && d2 !== false)
+            r[j++] = d2;
+        }
+      }
+      return r;
+    }
+    const SampleInBall = (seed) => {
+      const pre = newPoly(N);
+      const s = shake256.create({}).update(seed);
+      const buf = new Uint8Array(shake256.blockLen);
+      s.xofInto(buf);
+      const masks = buf.slice(0, 8);
+      for (let i = N - TAU, pos = 8, maskPos = 0, maskBit = 0; i < N; i++) {
+        let b = i + 1;
+        for (; b > i; ) {
+          b = buf[pos++];
+          if (pos < shake256.blockLen)
+            continue;
+          s.xofInto(buf);
+          pos = 0;
+        }
+        pre[i] = pre[b];
+        pre[b] = 1 - ((masks[maskPos] >> maskBit++ & 1) << 1);
+        if (maskBit >= 8) {
+          maskPos++;
+          maskBit = 0;
+        }
+      }
+      return pre;
+    };
+    const polyPowerRound = (p_) => {
+      const p = p_;
+      const res0 = newPoly(N);
+      const res1 = newPoly(N);
+      for (let i = 0; i < p.length; i++) {
+        const { r0, r1 } = Power2Round(p[i]);
+        res0[i] = r0;
+        res1[i] = r1;
+      }
+      return { r0: res0, r1: res1 };
+    };
+    const polyUseHint = (u_, h_) => {
+      const u = u_;
+      const h = h_;
+      for (let i = 0; i < N; i++)
+        u[i] = UseHint(h[i], u[i]);
+      return u;
+    };
+    const polyMakeHint = (a_, b_) => {
+      const a = a_;
+      const b = b_;
+      const v = newPoly(N);
+      let cnt = 0;
+      for (let i = 0; i < N; i++) {
+        const h = MakeHint(a[i], b[i]);
+        v[i] = h;
+        cnt += h;
+      }
+      return { v, cnt };
+    };
+    const signRandBytes = 32;
+    const seedCoder = splitCoder("seed", 32, 64, 32);
+    const internal = Object.freeze({
+      info: Object.freeze({ type: "internal-ml-dsa" }),
+      lengths: Object.freeze({
+        secretKey: secretCoder.bytesLen,
+        publicKey: publicCoder.bytesLen,
+        seed: 32,
+        signature: sigCoder.bytesLen,
+        signRand: signRandBytes
+      }),
+      keygen: (seed) => {
+        const seedDst = new Uint8Array(32 + 2);
+        const randSeed = seed === void 0;
+        if (randSeed)
+          seed = randomBytes3(32);
+        abytesDoc(seed, 32, "seed");
+        seedDst.set(seed);
+        if (randSeed)
+          cleanBytes(seed);
+        seedDst[32] = K;
+        seedDst[33] = L;
+        const [rho, rhoPrime, K_] = seedCoder.decode(shake256(seedDst, { dkLen: seedCoder.bytesLen }));
+        const xofPrime = XOF2562(rhoPrime);
+        const s1 = [];
+        for (let i = 0; i < L; i++)
+          s1.push(RejBoundedPoly(xofPrime.get(i & 255, i >> 8 & 255)));
+        const s2 = [];
+        for (let i = L; i < L + K; i++)
+          s2.push(RejBoundedPoly(xofPrime.get(i & 255, i >> 8 & 255)));
+        const s1Hat = s1.map((i) => crystals.NTT.encode(i.slice()));
+        const t0 = [];
+        const t1 = [];
+        const xof = XOF1282(rho);
+        const t = newPoly(N);
+        for (let i = 0; i < K; i++) {
+          cleanBytes(t);
+          for (let j = 0; j < L; j++) {
+            const aij = RejNTTPoly(xof.get(j, i));
+            polyAdd(t, MultiplyNTTs(aij, s1Hat[j]));
+          }
+          crystals.NTT.decode(t);
+          const { r0, r1 } = polyPowerRound(polyAdd(t, s2[i]));
+          t0.push(r0);
+          t1.push(r1);
+        }
+        const publicKey = publicCoder.encode([rho, t1]);
+        const tr = shake256(publicKey, { dkLen: TR_BYTES });
+        const secretKey = secretCoder.encode([rho, K_, tr, s1, s2, t0]);
+        xof.clean();
+        xofPrime.clean();
+        cleanBytes(rho, rhoPrime, K_, s1, s2, s1Hat, t, t0, t1, tr, seedDst);
+        return {
+          publicKey,
+          secretKey
+        };
+      },
+      getPublicKey: (secretKey) => {
+        const [rho, _K, _tr, s1, s2, _t0] = secretCoder.decode(secretKey);
+        const xof = XOF1282(rho);
+        const s1Hat = s1.map((p) => crystals.NTT.encode(p.slice()));
+        const t1 = [];
+        const tmp = newPoly(N);
+        for (let i = 0; i < K; i++) {
+          tmp.fill(0);
+          for (let j = 0; j < L; j++) {
+            const aij = RejNTTPoly(xof.get(j, i));
+            polyAdd(tmp, MultiplyNTTs(aij, s1Hat[j]));
+          }
+          crystals.NTT.decode(tmp);
+          polyAdd(tmp, s2[i]);
+          const { r1 } = polyPowerRound(tmp);
+          t1.push(r1);
+        }
+        xof.clean();
+        cleanBytes(tmp, s1Hat, _t0, s1, s2);
+        return publicCoder.encode([rho, t1]);
+      },
+      // NOTE: random is optional.
+      sign: (msg, secretKey, opts2 = {}) => {
+        opts2 = validateSigOpts(opts2, INTERNAL_SIG_OPT_KEYS);
+        opts2 = validateInternalOpts(opts2, INTERNAL_SIG_OPT_KEYS);
+        const { extraEntropy: random, externalMu = false } = opts2;
+        if (externalMu)
+          abytesDoc(msg, CRH_BYTES, "mu");
+        const ownRnd = random === false || random === void 0;
+        const rnd = random === false ? new Uint8Array(32) : random === void 0 ? randomBytes3(signRandBytes) : random;
+        abytesDoc(rnd, 32, "extraEntropy");
+        const decoded = (() => {
+          try {
+            return secretCoder.decode(secretKey);
+          } catch (error2) {
+            if (ownRnd)
+              cleanBytes(rnd);
+            throw error2;
+          }
+        })();
+        const [rho, _K, tr, s1, s2, t0] = decoded;
+        const A = [];
+        const xof = XOF1282(rho);
+        for (let i = 0; i < K; i++) {
+          const pv = [];
+          for (let j = 0; j < L; j++)
+            pv.push(RejNTTPoly(xof.get(j, i)));
+          A.push(pv);
+        }
+        xof.clean();
+        for (let i = 0; i < L; i++)
+          crystals.NTT.encode(s1[i]);
+        for (let i = 0; i < K; i++) {
+          crystals.NTT.encode(s2[i]);
+          crystals.NTT.encode(t0[i]);
+        }
+        const mu = externalMu ? msg : (
+          // 6: µ ← H(tr||M, 512)
+          //    ▷ Compute message representative µ
+          shake256.create({ dkLen: CRH_BYTES }).update(tr).update(msg).digest()
+        );
+        const rhoprime = shake256.create({ dkLen: CRH_BYTES }).update(_K).update(rnd).update(mu).digest();
+        if (ownRnd)
+          cleanBytes(rnd);
+        abytesDoc(rhoprime, CRH_BYTES);
+        const x256 = XOF2562(rhoprime, ZCoder.bytesLen);
+        main_loop: for (let kappa = 0; ; ) {
+          const y = [];
+          for (let i = 0; i < L; i++, kappa++)
+            y.push(ZCoder.decode(x256.get(kappa & 255, kappa >> 8)()));
+          const z = y.map((i) => crystals.NTT.encode(i.slice()));
+          const w = [];
+          for (let i = 0; i < K; i++) {
+            const wi = newPoly(N);
+            for (let j = 0; j < L; j++)
+              polyAdd(wi, MultiplyNTTs(A[i][j], z[j]));
+            crystals.NTT.decode(wi);
+            w.push(wi);
+          }
+          const w1 = w.map((j) => j.map(HighBits));
+          const cTilde = shake256.create({ dkLen: C_TILDE_BYTES }).update(mu).update(W1Vec.encode(w1)).digest();
+          const cHat = crystals.NTT.encode(SampleInBall(cTilde));
+          const cs1 = s1.map((i) => MultiplyNTTs(i, cHat));
+          for (let i = 0; i < L; i++) {
+            polyAdd(crystals.NTT.decode(cs1[i]), y[i]);
+            if (polyChknorm(cs1[i], GAMMA1 - BETA)) {
+              cleanBytes(cTilde, cs1, cHat, w1, w, z, y);
+              continue main_loop;
+            }
+          }
+          let cnt = 0;
+          const h = [];
+          for (let i = 0; i < K; i++) {
+            const cs2 = crystals.NTT.decode(MultiplyNTTs(s2[i], cHat));
+            const r0 = polySub(w[i], cs2).map(LowBits);
+            if (polyChknorm(r0, GAMMA2 - BETA)) {
+              cleanBytes(cTilde, cs1, cHat, w1, w, z, y, h, cs2, r0);
+              continue main_loop;
+            }
+            const ct0 = crystals.NTT.decode(MultiplyNTTs(t0[i], cHat));
+            if (polyChknorm(ct0, GAMMA2)) {
+              cleanBytes(cTilde, cs1, cHat, w1, w, z, y, h, cs2, r0, ct0);
+              continue main_loop;
+            }
+            polyAdd(r0, ct0);
+            const hint = polyMakeHint(r0, w1[i]);
+            h.push(hint.v);
+            cnt += hint.cnt;
+          }
+          if (cnt > OMEGA) {
+            cleanBytes(cTilde, cs1, cHat, w1, w, z, y, h);
+            continue;
+          }
+          x256.clean();
+          const res = sigCoder.encode([cTilde, cs1, h]);
+          cleanBytes(cTilde, cs1, h, cHat, w1, w, z, y, rhoprime, s1, s2, t0, ...A);
+          if (!externalMu)
+            cleanBytes(mu);
+          return res;
+        }
+        throw new Error("Unreachable code path reached, report this error");
+      },
+      verify: (sig, msg, publicKey, opts2 = {}) => {
+        opts2 = validateInternalOpts(opts2, INTERNAL_VER_OPT_KEYS);
+        const { externalMu = false } = opts2;
+        if (externalMu)
+          abytesDoc(msg, CRH_BYTES, "mu");
+        const [rho, t1] = publicCoder.decode(publicKey);
+        const tr = shake256(publicKey, { dkLen: TR_BYTES });
+        if (sig.length !== sigCoder.bytesLen)
+          return false;
+        const [cTilde, z, h] = sigCoder.decode(sig);
+        if (h === false)
+          return false;
+        for (let i = 0; i < L; i++)
+          if (polyChknorm(z[i], GAMMA1 - BETA))
+            return false;
+        const mu = externalMu ? msg : (
+          // 7: µ ← H(tr||M, 512)
+          shake256.create({ dkLen: CRH_BYTES }).update(tr).update(msg).digest()
+        );
+        const c = crystals.NTT.encode(SampleInBall(cTilde));
+        const zNtt = z.map((i) => i.slice());
+        for (let i = 0; i < L; i++)
+          crystals.NTT.encode(zNtt[i]);
+        const wTick1 = [];
+        const xof = XOF1282(rho);
+        for (let i = 0; i < K; i++) {
+          const ct12d = MultiplyNTTs(crystals.NTT.encode(polyShiftl(t1[i])), c);
+          const Az = newPoly(N);
+          for (let j = 0; j < L; j++) {
+            const aij = RejNTTPoly(xof.get(j, i));
+            polyAdd(Az, MultiplyNTTs(aij, zNtt[j]));
+          }
+          const wApprox = crystals.NTT.decode(polySub(Az, ct12d));
+          wTick1.push(polyUseHint(wApprox, h[i]));
+        }
+        xof.clean();
+        const c2 = shake256.create({ dkLen: C_TILDE_BYTES }).update(mu).update(W1Vec.encode(wTick1)).digest();
+        for (const t of h) {
+          const sum = t.reduce((acc, i) => acc + i, 0);
+          if (!(sum <= OMEGA))
+            return false;
+        }
+        for (const t of z)
+          if (polyChknorm(t, GAMMA1 - BETA))
+            return false;
+        return equalBytes(cTilde, c2);
+      }
+    });
+    return Object.freeze({
+      info: Object.freeze({ type: "ml-dsa" }),
+      internal,
+      securityLevel,
+      keygen: internal.keygen,
+      lengths: internal.lengths,
+      getPublicKey: internal.getPublicKey,
+      sign: (msg, secretKey, opts2 = {}) => {
+        opts2 = validateSigOpts(opts2);
+        const M = getMessage(msg, opts2.context);
+        const res = internal.sign(M, secretKey, {
+          extraEntropy: opts2.extraEntropy,
+          externalMu: false
+        });
+        cleanBytes(M);
+        return res;
+      },
+      verify: (sig, msg, publicKey, opts2 = {}) => {
+        opts2 = validateVerOpts(opts2);
+        abytesDoc(sig, void 0, "signature");
+        return internal.verify(sig, getMessage(msg, opts2.context), publicKey, { externalMu: false });
+      },
+      prehash: (hash) => {
+        checkHash(hash, securityLevel);
+        const rawHash = hash;
+        return Object.freeze({
+          info: Object.freeze({ type: "hashml-dsa" }),
+          securityLevel,
+          lengths: internal.lengths,
+          keygen: internal.keygen,
+          getPublicKey: internal.getPublicKey,
+          sign: (msg, secretKey, opts2 = {}) => {
+            opts2 = validateSigOpts(opts2);
+            const M = getMessagePrehash(rawHash, msg, opts2.context);
+            const res = internal.sign(M, secretKey, {
+              extraEntropy: opts2.extraEntropy,
+              externalMu: false
+            });
+            cleanBytes(M);
+            return res;
+          },
+          verify: (sig, msg, publicKey, opts2 = {}) => {
+            opts2 = validateVerOpts(opts2);
+            abytesDoc(sig, void 0, "signature");
+            return internal.verify(sig, getMessagePrehash(rawHash, msg, opts2.context), publicKey, {
+              externalMu: false
+            });
+          }
+        });
+      }
+    });
+  }
+  var ml_dsa44 = /* @__PURE__ */ (() => getDilithium({
+    ...PARAMS[2],
+    CRH_BYTES: 64,
+    TR_BYTES: 64,
+    C_TILDE_BYTES: 32,
+    XOF128,
+    XOF256,
+    securityLevel: 128
+  }))();
+
+  // lab.mjs
+  var el = (id2) => document.getElementById(id2);
+  for (let i = 0; i < 34; i++) el("waves").innerHTML += '<ellipse cx="160" cy="115" rx="146" ry="' + (15 + i * 1.75) + '" transform="rotate(' + (i * 2 - 38) + ' 160 115)" stroke="' + (i < 17 ? "#23b7ae" : "#65efcf") + '" opacity=".54"/>';
+  var raw = el("raw");
+  var flip = el("flip");
+  var result = el("result");
+  var heading = el("statusText");
+  var note = el("note");
+  var revision = 0;
+  var changed = false;
+  function reset() {
+    revision++;
+    changed = false;
+    flip.disabled = true;
+    flip.textContent = "Flip one bit";
+    heading.textContent = "Ready";
+    result.replaceChildren();
+    note.textContent = "";
+  }
+  raw.oninput = reset;
+  function base58(a) {
+    let x = 0n, s = "";
+    for (const v of a) x = x * 256n + BigInt(v);
+    while (x) {
+      s = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"[Number(x % 58n)] + s;
+      x /= 58n;
+    }
+    for (const v of a) {
+      if (v) break;
+      s = "1" + s;
+    }
+    return s;
+  }
+  function check(ok) {
+    if (!ok) throw Error("Malformed or unsupported transaction. Use legacy or v0 wire bytes.");
+  }
+  function parse(a) {
+    let p = 0;
+    function take(n2) {
+      check(p + n2 <= a.length);
+      let bytes = a.slice(p, p + n2);
+      p += n2;
+      return bytes;
+    }
+    const byte = () => take(1)[0];
+    function count() {
+      let n2 = byte();
+      if (n2 < 128) return n2;
+      let h = byte();
+      check(h > 0 && h < 128);
+      return (n2 & 127) + 128 * h;
+    }
+    let n = count();
+    check(n > 0 && n <= 19);
+    const signatures = Array.from({ length: n }, () => take(64)), msg = a.slice(p), v = msg[0] === 128;
+    if (v) byte();
+    check(byte() === n && byte() < n);
+    const readonly = byte(), size = count();
+    check(size >= n + readonly);
+    const keys = Array.from({ length: size }, () => take(32));
+    take(32);
+    let indices = [], instructions = count();
+    for (let i = 0; i < instructions; i++) {
+      let program = byte();
+      check(program > 0 && program < size);
+      indices.push(...take(count()));
+      take(count());
+    }
+    let total = size;
+    if (v) {
+      let tables = count();
+      while (tables--) {
+        take(32);
+        total += take(count()).length + take(count()).length;
+      }
+    }
+    check(total <= 256 && indices.every((i) => i < total) && p === a.length);
+    return { msg, signatures, keys, v };
+  }
+  function error(e) {
+    heading.textContent = "Unable to verify";
+    result.textContent = e.name === "NotSupportedError" || !globalThis.crypto?.subtle ? "Open in a modern browser with Ed25519 support on HTTPS or localhost." : e.message;
+    flip.disabled = true;
+  }
+  async function run() {
+    const id2 = ++revision;
+    result.replaceChildren();
+    heading.textContent = "Checking\u2026";
+    flip.disabled = true;
+    try {
+      let s = raw.value.replace(/\s/g, "");
+      check(s.length <= 1644);
+      let bytes = Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      check(bytes.length <= 1232);
+      let { msg, signatures, keys, v } = parse(bytes);
+      if (changed) msg[msg.length - 1] ^= 1;
+      let rows = [], valid = 0;
+      for (let [i, sig] of signatures.entries()) {
+        let key = keys[i];
+        let ok = ed25519.verify(sig, msg, key, { zip215: false });
+        valid += Number(ok);
+        rows.push([(i ? "SIGNER " + (i + 1) : "FEE PAYER") + " \xB7 " + (ok ? "VALID" : "INVALID"), base58(keys[i])]);
+      }
+      let hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", msg)), (x) => x.toString(16).padStart(2, "0")).join("");
+      if (id2 !== revision) return;
+      heading.textContent = valid + " / " + signatures.length + " verified" + (changed ? " \xB7 modified" : "");
+      heading.style.color = valid === signatures.length ? "#78efca" : "#ff9d99";
+      rows.unshift(["FORMAT / MESSAGE", (v ? "Version 0" : "Legacy") + " \xB7 " + msg.length + " bytes"]);
+      rows.push(["SHA-256", hash]);
+      for (let [label, val] of rows) {
+        let l = document.createElement("small"), c = document.createElement("code");
+        l.textContent = label;
+        c.textContent = val;
+        result.append(l, c);
+      }
+      flip.disabled = false;
+    } catch (e) {
+      if (id2 === revision) error(e);
+    }
+  }
+  flip.onclick = () => {
+    changed = !changed;
+    flip.textContent = changed ? "Restore original" : "Flip one bit";
+    run();
+  };
+  el("verify").onclick = () => {
+    changed = false;
+    flip.textContent = "Flip one bit";
+    run();
+  };
+  async function demo() {
+    reset();
+    let id2 = revision;
+    try {
+      let pair = ed25519.keygen();
+      let pub = pair.publicKey;
+      let msg = Uint8Array.of(1, 0, 1, 3, ...pub, ...crypto.getRandomValues(new Uint8Array(32)), ...new Uint8Array(32), ...crypto.getRandomValues(new Uint8Array(32)), 1, 2, 2, 0, 1, 12, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
+      let sig = ed25519.sign(msg, pair.secretKey);
+      if (id2 !== revision) return;
+      raw.value = btoa(String.fromCharCode(1, ...sig, ...msg));
+      note.textContent = "Local example \xB7 1 lamport transfer with a temporary key and synthetic blockhash.";
+      run();
+    } catch (e) {
+      if (id2 === revision) error(e);
+    }
+  }
+  el("sample").onclick = demo;
+  demo();
+  var intro = document.querySelector("section p");
+  var title = document.querySelector("h1");
+  var tag = document.querySelector("section small");
+  var original = [intro.textContent, title.textContent, tag.textContent];
+  function switchTab(hybrid) {
+    el("inspector").hidden = hybrid;
+    el("hybrid").hidden = !hybrid;
+    el("tx").classList.toggle("active", !hybrid);
+    el("pq").classList.toggle("active", hybrid);
+    [intro.textContent, title.textContent, tag.textContent] = hybrid ? ["Compare Solana\u2019s elliptic curve signature scheme with lattice-based ML-DSA-44 on the same message.", "One message, two keys.", "02  /  POST-QUANTUM LAB"] : original;
+  }
+  el("tx").onclick = () => switchTab(false);
+  el("pq").onclick = () => switchTab(true);
+  var encode = (s) => new TextEncoder().encode(s);
+  el("connect").onclick = async () => {
+    const proof = el("proof"), wallet = window.phantom?.solana;
+    if (!wallet?.isPhantom) {
+      proof.textContent = "Open this page in the Phantom browser or enable the Phantom extension.";
+      return;
+    }
+    try {
+      const { publicKey } = await wallet.connect();
+      const message2 = encode("Elliptic Curve Labs local ownership test on " + location.origin + "\nNo transaction. Nonce " + crypto.randomUUID());
+      const { signature } = await wallet.signMessage(message2, "utf8");
+      const key = publicKey.toBytes();
+      proof.textContent = ed25519.verify(signature, message2, key, { zip215: false }) ? "Verified \xB7 " + publicKey.toString() : "Invalid signature";
+    } catch {
+      proof.textContent = "Challenge canceled or unavailable.";
+    }
+  };
+  var record;
+  var message = el("message");
+  var pairs = el("pairs");
+  message.oninput = () => {
+    pairs.textContent = "Message changed. Verify again or sign a new pair.";
+  };
+  async function compare(create) {
+    const input = message.value, data = encode(input);
+    message.disabled = el("sign").disabled = el("recheck").disabled = true;
+    try {
+      if (create) {
+        const pair = ed25519.keygen();
+        const ed3 = ed25519.sign(data, pair.secretKey);
+        const { publicKey: publicKey2, secretKey } = ml_dsa44.keygen();
+        try {
+          record = { ed: ed3, key: pair.publicKey, publicKey: publicKey2, pq: ml_dsa44.sign(data, secretKey) };
+        } finally {
+          secretKey.fill(0);
+        }
+      }
+      const { ed: ed2, key, publicKey, pq } = record;
+      const a = ed25519.verify(ed2, data, key, { zip215: false }), b = ml_dsa44.verify(pq, data, publicKey);
+      pairs.innerHTML = "<h2>" + (a && b ? "Both verified" : "Verification failed") + "</h2>";
+      for (const [name, sig, ok] of [["Ed25519", ed2, a], ["ML-DSA-44", pq, b]]) {
+        pairs.innerHTML += "<strong>" + name + " \xB7 " + sig.length + ' B</strong><meter min="0" max="' + pq.length + '" value="' + sig.length + '"></meter><small>' + (ok ? "VALID" : "INVALID") + "</small>";
+      }
+    } catch {
+      pairs.textContent = "Signing or verification failed. Try a browser with Ed25519 support.";
+    } finally {
+      message.disabled = el("sign").disabled = false;
+      el("recheck").disabled = !record;
+    }
+  }
+  el("sign").onclick = () => compare(true);
+  el("recheck").onclick = () => compare(false);
+})();
 /*! Bundled license information:
 
 @noble/curves/utils.js:

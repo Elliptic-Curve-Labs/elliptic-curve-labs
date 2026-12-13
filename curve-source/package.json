@@ -1,0 +1,15 @@
+{
+  "name": "elliptic-curve-lab-browser-build",
+  "private": true,
+  "scripts": {
+    "build": "esbuild lab.mjs --bundle --platform=browser --format=iife --target=es2022 --legal-comments=eof --outfile=../public/curve-lab.js",
+    "verify": "npm run build && git diff --exit-code HEAD -- ../public/curve-lab.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/post-quantum": "0.7.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

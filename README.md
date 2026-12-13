@@ -1,5 +1,22 @@
 # Elliptic Curve Labs
 
+## Verify the standalone signature lab
+
+The page served from `public/curve.html` loads [public/curve-lab.js](public/curve-lab.js). This readable, unminified bundle is built from [curve-source/lab.mjs](curve-source/lab.mjs). Module boundary comments identify bundled dependencies. The standalone build uses its own [version and integrity lock](curve-source/package-lock.json).
+
+From the repository root, run:
+
+```sh
+cd curve-source
+npm ci
+npm run verify
+```
+
+Verification rebuilds the browser script and compares its bytes with the committed artifact. Inspect the source and locked dependencies to review behavior. The standalone lab verifies transaction bytes locally. Its optional wallet challenge asks the injected Phantom provider to connect and sign a message. The provider has its own network and privacy behavior. These statements apply to the standalone lab only.
+
+The public history begins with an imported snapshot. This repository does not claim an independent security audit of the application. Reproducibility checks establish how the browser bundle was produced.
+
+
 [ellipticlabs.online](https://ellipticlabs.online/) · [Signature lab](https://ellipticlabs.online/curve) · [Post-quantum tools](https://ellipticlabs.online/quantum)
 
 Explore Ed25519 and post-quantum signatures in a browser. Inspect public Solana addresses, derive associated token addresses and verify serialized transactions. Change one bit in a demo message to see how verification responds.
