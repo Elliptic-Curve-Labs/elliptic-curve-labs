@@ -10,9 +10,16 @@ From the repository root, run:
 cd curve-source
 npm ci
 npm run verify
+npm test
 ```
 
 Verification rebuilds the browser script and compares its bytes with the committed artifact. Inspect the source and locked dependencies to review behavior. The standalone lab verifies transaction bytes locally. Its optional wallet challenge asks the injected Phantom provider to connect and sign a message. The provider has its own network and privacy behavior. These statements apply to the standalone lab only.
+
+The artifact tests execute the checked-in browser script against a minimal DOM under Node. They check both signature results before and after editing a message and exercise malformed transaction input. They do not exercise a wallet extension or browser rendering.
+
+### Quantum key backup parameters
+
+For ML-KEM-768 and ML-DSA-65 key exports, [the backup implementation](src/lib/quantum-backup.ts) derives an AES-256-GCM key using PBKDF2-HMAC-SHA-256 with 600,000 iterations. Each export generates a 16-byte salt and a 12-byte IV using Web Crypto. The authenticated additional data encodes the format, key kind, and iteration count. These parameters describe the quantum key export format specifically.
 
 The public history begins with an imported snapshot. This repository does not claim an independent security audit of the application. Reproducibility checks establish how the browser bundle was produced.
 
