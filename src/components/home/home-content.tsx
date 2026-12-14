@@ -26,6 +26,7 @@ export function HomeContent() {
                 <InfrastructureStrip /><div className="home-hero__actions flex flex-wrap items-center justify-center gap-3">
                   <Link href="/curve" className="button-primary">Open curve lab <ArrowRight size={16} /></Link>
 
+                  <Link href="/quantum/seal" className="button-secondary">Batch Seal <ArrowRight size={16} /></Link>
                   <Link href="#research-lab" className="button-secondary">Launch research lab <ArrowRight size={16} /></Link>
                   <Link href="/toolkit" className="button-secondary">Cryptographic Toolkit <ArrowRight size={16} /></Link>
                   <Link href="/quantum/rotation" className="button-secondary">Quantum Key Rotation <ArrowRight size={16} /></Link>
